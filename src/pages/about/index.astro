@@ -1,235 +1,44 @@
 ---
-import { Button, Collapse, Spoiler, Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
-import Substats from '@/components/about/Substats.astro'
-import ToolSection from '@/components/about/ToolSection.astro'
+import { profile, repositoryUrl } from '@/site-config'
 
 const headings = [
-  { depth: 2, slug: 'hobbies', text: '兴趣爱好' },
-  { depth: 2, slug: 'tools', text: '常用工具' },
-  { depth: 2, slug: 'social-networks', text: '社交网络' },
-  { depth: 2, slug: 'gossips', text: '碎碎念' },
-  { depth: 2, slug: 'about-blog', text: '关于本站' }
+  { depth: 2, slug: 'learning', text: '学习与实践' },
+  { depth: 2, slug: 'about-blog', text: '关于本站' },
+  { depth: 2, slug: 'contact', text: '找到我' }
 ]
 ---
 
-<PageLayout title='关于' {headings} comment>
-  <p>开发者 / 设计师</p>
+<PageLayout title='关于' {headings}>
   <p>
-    你好！这里是关于我的页面。你可以在 <code>src/pages/about/index.astro</code> 中编辑这里的自我介绍、兴趣爱好、常用工具和社交链接。
+    你好，我是<strong>{profile.name}（{profile.englishName}）</strong>，目前在{profile.school}读书。
   </p>
   <p>
-    座右铭：求知若饥，虚心若愚。 <Spoiler>这里可以夹私货，比如为什么要演奏春日影！</Spoiler>
+    我还在摸索自己想长期做什么，喜欢动手试试不同的想法，也在意最后做出来的东西好不好用、好不好看。
   </p>
-  <Button title='赞助我' class='w-fit' href='/projects#sponsorship' variant='ahead' />
 
-  {/* general-talk */}
-  <h2 id='hobbies'>兴趣爱好</h2>
-  <ul>
-    <li>可以在这里写下你的兴趣爱好，例如编程、阅读、摄影或旅行。</li>
-    <li>记录生活中让你感到热爱与灵感迸发的点滴。</li>
-  </ul>
+  <h2 id='learning'>学习与实践</h2>
+  <p>
+    最近的学习围绕人工智能、软件系统优化和数据管理。做项目时，我想试试这些技术怎么用在具体的问题上，比如怎么把开源社区的活动数据画出来，或者怎么把一份行程安排放到地图上。
+  </p>
+  <p><a href='/projects'>查看项目与课程实践</a></p>
 
-  {/* tools */}
-  <h2 id='tools'>常用工具</h2>
-  <p>目前常用的软件与设备如下：</p>
-  <ToolSection
-    class='mb-5'
-    title='设计'
-    tools={[
-      {
-        name: 'Photoshop',
-        description: '图像处理',
-        href: 'https://www.adobe.com/products/photoshop',
-        icon: import('@/assets/tools/photoshop.svg?raw')
-      },
-      {
-        name: 'Illustrator',
-        description: '矢量绘图',
-        href: 'https://www.adobe.com/products/illustrator',
-        icon: import('@/assets/tools/illustrator.svg?raw')
-      },
-      {
-        name: 'After Effects',
-        description: '动态图形与特效',
-        href: 'https://www.adobe.com/products/aftereffects',
-        icon: import('@/assets/tools/aftereffects.svg?raw')
-      },
-      {
-        name: 'Premiere Pro',
-        description: '视频剪辑',
-        href: 'https://www.adobe.com/products/premiere',
-        icon: import('@/assets/tools/premiere.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='效率工具'
-    tools={[
-      {
-        name: 'Chrome',
-        description: '浏览器',
-        href: 'https://www.google.com/chrome/',
-        icon: import('@/assets/tools/chrome.svg?raw')
-      },
-      {
-        name: 'Firefox',
-        description: '浏览器',
-        href: 'https://www.mozilla.org/en-US/firefox',
-        icon: import('@/assets/tools/firefox.svg?raw')
-      },
-      {
-        name: 'Notion',
-        description: '笔记与知识库',
-        href: 'https://www.notion.so/',
-        icon: import('@/assets/tools/notion.svg?raw')
-      },
-      {
-        name: 'Typora',
-        description: 'Markdown 编辑器',
-        href: 'https://typora.io/',
-        icon: import('@/assets/tools/typora.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='开发工具'
-    tools={[
-      {
-        name: 'VS Code',
-        description: '代码编辑器',
-        href: 'https://code.visualstudio.com/',
-        icon: import('@/assets/tools/vscode.svg?raw')
-      },
-      {
-        name: 'Neovim',
-        description: '终端编辑器',
-        href: 'https://neovim.io/',
-        icon: import('@/assets/tools/neovim.svg?raw')
-      },
-      {
-        name: 'Sublime Text',
-        description: '轻量代码编辑器',
-        href: 'https://www.sublimetext.com/',
-        icon: import('@/assets/tools/sublime.svg?raw')
-      }
-    ]}
-  />
-  <ToolSection
-    class='mb-5'
-    title='系统环境'
-    tools={[
-      {
-        name: 'Arch Linux',
-        description: 'Linux 发行版',
-        href: 'https://archlinux.org/',
-        icon: import('@/assets/tools/archlinux.svg?raw')
-      },
-      {
-        name: 'Ubuntu 24.04 LTS',
-        description: 'Linux 发行版',
-        href: 'https://ubuntu.com/',
-        icon: import('@/assets/tools/ubuntu.svg?raw')
-      },
-      {
-        name: 'MacOS Tahoe',
-        description: 'MacBook Air',
-        href: 'https://www.apple.com/macos/',
-        icon: import('@/assets/tools/apple.svg?raw')
-      },
-      {
-        name: 'Windows 11',
-        description: 'Framework Laptop 16',
-        href: 'https://news.microsoft.com/windows11-general-availability/',
-        icon: import('@/assets/tools/windows11.svg?raw')
-      }
-    ]}
-  />
-
-  {/* social-networks */}
-  <h2 id='social-networks'>社交网络</h2>
-  <p>欢迎通过以下平台找到我与我交流：</p>
-  <Substats
-    stats={[
-      {
-        platform: 'GitHub',
-        icon: 'github',
-        link: 'https://github.com/cworld1',
-        text: '关注者',
-        api: 'github/cworld1'
-      },
-      {
-        platform: 'Telegram',
-        icon: 'telegram',
-        color: '#2ca5e0',
-        link: 'https://t.me/cworld0_cn',
-        text: '订阅者',
-        api: 'telegram/cworld0_cn'
-      },
-      {
-        platform: 'Steam',
-        icon: 'steam',
-        color: '#50769d',
-        link: 'https://steamcommunity.com/id/cworld',
-        text: '款游戏',
-        api: 'steamgames/76561199021278120'
-      }
-    ]}
-  />
-
-  {/* gossips */}
-  <h2 id='gossips'>碎碎念</h2>
-  <Collapse title='展开查看'>
-    这里可以放一些隐藏的小彩蛋、随想或想对访客说的话。
-  </Collapse>
-
-  {/* about-blog */}
   <h2 id='about-blog'>关于本站</h2>
-  <p>建站历程：</p>
-  <Timeline
-    events={[
-      {
-        date: '2024-04-29',
-        content:
-          '使用 <a href="https://astro.build/" target="_blank">Astro</a> 与 <a href="https://github.com/srleom/astro-theme-resume" target="_blank">Astro Theme Resume</a> 重构站点'
-      },
-      {
-        date: '2024-07-26',
-        content:
-          '将站点抽象为独立主题并发布到 <a href="https://github.com/cworld1/astro-theme-pure" target="_blank">GitHub</a>'
-      },
-      {
-        date: '2024-07-27',
-        content: '开始编写站点与主题使用文档'
-      }
-    ]}
-  />
-  <p>本站的稳定运行与个性化定制离不开以下优秀开源项目和服务提供商的支持：</p>
-  <ul>
-    <li>域名：<a href='#' target='_blank'>Vercel</a></li>
-    <li>
-      框架与主题：<a href='https://astro.build/' target='_blank'>Astro</a> + <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'>Astro Theme Pure</a
-      >
-    </li>
-    <li>
-      站点托管：<a href='https://vercel.com/' target='_blank'>Vercel</a>
-    </li>
-    <li>
-      持续集成部署（CI/CD）：<a href='https://vercel.com/workflow' target='_blank'
-        >Vercel Workflow</a
-      >
-    </li>
-    <li>评论系统：<a href='https://waline.js.org' target='_blank'>Waline</a></li>
-    <li>
-      访问统计：<a href='https://supabase.com/' target='_blank'>Supabase</a> +
-      <a href='https://waline.js.org/' target='_blank'>Waline</a>
-    </li>
-    <li>
-      其他数据统计：<a href='https://github.com/spencerwooo/substats' target='_blank'>Substats</a>
-    </li>
-  </ul>
+  <p>
+    我把值得回看的学习笔记、实现过程和项目复盘放在这里。博客使用 <a href='https://astro.build/'
+      >Astro</a
+    >
+    和 <a href='https://github.com/cworld1/astro-theme-pure'>Astro Theme Pure</a> 搭建，<a
+      href={repositoryUrl}
+    >
+      源码托管在 GitHub
+    </a>。欢迎订阅 <a href='/rss.xml'>RSS</a>。
+  </p>
+  <blockquote>一只西伯利亚的海鸥能直接飞到洱海，我想不出比这个更自由的事情。</blockquote>
+
+  <h2 id='contact'>找到我</h2>
+  <p>
+    我的 GitHub 是 <a href={profile.githubUrl} rel='me'>@{profile.githubHandle}</a
+    >。欢迎在相关仓库里交流。
+  </p>
 </PageLayout>

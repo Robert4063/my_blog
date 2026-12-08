@@ -7,6 +7,7 @@ tags:
   - Example
   - 3D
 pin: true
+draft: true
 language: 'English'
 heroImage: { src: './thumbnail.jpg', color: '#D58388' }
 ---

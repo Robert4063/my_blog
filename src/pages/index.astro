@@ -1,194 +1,94 @@
 ---
 import { Image } from 'astro:assets'
 
-import { Quote } from 'astro-pure/advanced'
 import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
-import { Button, Card, Icon, Label } from 'astro-pure/user'
+import { Button, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import ProjectCard from '@/components/home/ProjectCard.astro'
 import PostLink from '@/components/home/PostLink.astro'
 import Section from '@/components/home/Section.astro'
-import SkillLayout from '@/components/home/SkillLayout.astro'
-import config from '@/site-config'
+import ProjectSection from '@/components/projects/ProjectSection.astro'
+import config, { profile } from '@/site-config'
 
-const languages = ['Html', 'JavaScript', 'CSS', 'Shell']
-const frontend = ['TypeScript', 'Vite', 'Webpack', 'Astro']
-const backend = ['Vercel', 'Waline']
+import { featuredProjects } from '../data/projects'
 
-const MAX_POSTS = 10
 const allPosts = await getBlogCollection()
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS)
+const latestPosts = sortMDByDate(allPosts.filter((post) => !post.data.draft)).slice(0, 5)
 
 const imagePath = config.logo.src
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
 )
-if (!images[imagePath])
-  throw new Error(
-    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
-  )
+const loadImage = images[imagePath]
+if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
 <PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
-  <main class='flex w-full flex-col items-center'>
-    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
+  <main class='mx-auto w-full max-w-5xl' data-pagefind-body>
+    <section
+      id='content-header'
+      class='animate grid items-center gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_17.5rem] md:gap-14 md:py-8 md:pb-14'
+    >
+      <div class='flex flex-col gap-4'>
+        <div class='flex flex-col gap-1.5'>
+          <p class='font-medium text-primary'>{profile.englishName}</p>
+          <h1 class='text-4xl font-medium tracking-tight sm:text-5xl'>{profile.name}</h1>
+        </div>
+        <p class='text-lg text-foreground'>{profile.school}在读</p>
+        <p class='max-w-lg text-base leading-relaxed text-muted-foreground'>
+          我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
+        </p>
+        <div class='mt-1 flex flex-wrap gap-3'>
+          <a
+            href='/blog'
+            class='inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:text-background hover:opacity-85'
+            data-astro-prefetch
+          >
+            阅读博客 <span aria-hidden='true'>→</span>
+          </a>
+          <a
+            href={profile.githubUrl}
+            rel='me'
+            class='inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2 text-sm font-medium'
+          >
+            <Icon name='github' class='size-4' /> GitHub
+          </a>
+        </div>
+      </div>
       <Image
-        src={images[imagePath]()}
-        alt={config.logo.alt || '头像'}
-        class='size-28 rounded-full border object-cover p-1'
+        src={loadImage()}
+        alt={config.logo.alt || '博客头像'}
+        class='aspect-[4/3] w-full max-h-72 rounded-2xl border object-cover shadow-md md:aspect-square'
+        widths={[280, 480, 512]}
+        sizes='(min-width: 768px) 280px, calc(100vw - 2rem)'
         loading='eager'
         fetchpriority='high'
       />
-
-      <div class='flex flex-col items-center gap-y-4'>
-        <h1 class='text-3xl font-medium'>{config.author}</h1>
-        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
-          <Label title='中国'>
-            <Icon name='location' class='size-5' slot='icon' />
-          </Label>
-          <Label
-            title='源码仓库'
-            as='a'
-            href='https://github.com/cworld1/astro-theme-pure'
-            target='_blank'
-          >
-            <Icon name='github' class='size-5' slot='icon' />
-          </Label>
-        </div>
-      </div>
-
-      {/* Get template */}
-      <a
-        href='https://github.com/cworld1/astro-theme-pure'
-        target='_blank'
-        class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
-      >
-        <span class='relative flex items-center justify-center'>
-          <span
-            class='absolute size-2 animate-ping rounded-full border border-green-400 bg-green-400 opacity-75'
-          ></span>
-          <span class='size-2 rounded-full bg-green-400'></span>
-        </span>
-        <p class='font-medium text-muted-foreground'>获取主题模板</p>
-      </a>
     </section>
 
-    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
-      <Section title='关于'>
-        <p class='text-muted-foreground'>开发者 / 设计师</p>
-        <p class='text-muted-foreground'>
-          欢迎来到我的个人博客！这里记录我的技术笔记、生活随笔与项目分享。你可以在
-          src/pages/index.astro 中修改这段个人简介。
-        </p>
-        <Button title='更多关于我' class='w-fit self-end' href='/about' variant='ahead' />
-      </Section>
+    <div id='content' class='animate flex flex-col gap-y-9 pt-9'>
       {
-        allPostsByDate.length > 0 && (
+        latestPosts.length > 0 && (
           <Section title='最新文章'>
-            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
-              {allPostsByDate.map((p) => (
-                <li class='flex flex-col gap-x-2 sm:flex-row'>
-                  <PostLink post={p} />
+            <ul class='flex flex-col gap-y-2'>
+              {latestPosts.map((post) => (
+                <li>
+                  <PostLink {post} />
                 </li>
               ))}
             </ul>
-            <Button title='更多文章' class='w-fit self-end' href='/blog' variant='ahead' />
           </Section>
         )
       }
 
-      {
-        /* <Section title='Experience'>
-      <Card
-        heading='Lorem Ipsum'
-        subheading='Sit amet consectetur'
-        date='Dec 2022 - Nov 2023'
-        imagePath='/src/assets/about-astro.png'
-        altText='Lorem, ipsum dolor sit'
-        imageClass='h-12 w-auto md:-start-16'
-      >
-        <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolore debitis recusandae, ut
-            molestiae laboriosam pariatur!
-
-            <li>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestiae, pariatur!</li>
-          </li>
-        </ul>
-      </Card>
-      <Card
-        heading='Lorem Ipsum'
-        subheading='Sit amet consectetur'
-        date='Dec 2022 - Nov 2023'
-        imagePath='/src/assets/about-astro.png'
-        altText='Lorem, ipsum dolor sit'
-        imageClass='h-12 w-auto md:-start-16'
-      />
-    </Section> */
-      }
-      <Section title='教育经历'>
-        <Card
-          as='a'
-          heading='某大学 / 院校名称'
-          subheading='在这里填写你的专业、学位或在校经历。'
-          date='2021年8月 - 2025年7月'
-          href='#'
-        >
-          {
-            /* <ul class='ms-4 list-disc text-muted-foreground'>
-          <li>
-            可以在这里补充课程、社团或研究方向等详细信息。
-          </li>
-        </ul> */
-          }
-        </Card>
-      </Section>
-
-      <Section title='网站与项目'>
-        <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
-          <ProjectCard
-            href='#'
-            heading='示例项目一'
-            subheading='不要温和地走进那个良夜'
-            imagePath='/src/assets/projects/1.avif'
-          />
-          <ProjectCard
-            href='#'
-            heading='示例项目二'
-            subheading='老年应当在日暮时燃烧咆哮'
-            imagePath='/src/assets/projects/2.avif'
-          />
-          <ProjectCard
-            href='#'
-            heading='示例项目三'
-            subheading='怒斥，怒斥光明的消逝'
-            imagePath='/src/assets/projects/3.avif'
-          />
-          <ProjectCard
-            href='/projects'
-            heading='更多项目'
-            subheading='查看全部项目列表'
-            imagePath='/src/assets/projects/4.avif'
-          />
-        </div>
-      </Section>
-
-      <Section title='证书与荣誉'>
-        <Card
-          as='a'
-          heading='荣誉或证书名称'
-          subheading='可以在这里展示你的获奖经历、专业证书或其他里程碑成就。'
-          date='2024年7月'
-          href='#'
+      <Section title='项目'>
+        <ProjectSection projects={featuredProjects} />
+        <Button
+          title='全部项目与课程实践'
+          class='w-fit self-end'
+          href='/projects'
+          variant='ahead'
         />
       </Section>
-
-      <Section title='技能'>
-        <SkillLayout title='编程语言' skills={languages} />
-        <SkillLayout title='前端开发' skills={frontend} />
-        <SkillLayout title='后端与部署' skills={backend} />
-      </Section>
     </div>
-    <Quote class='mt-12' />
   </main>
 </PageLayout>

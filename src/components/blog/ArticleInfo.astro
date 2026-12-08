@@ -1,0 +1,80 @@
+---
+import { QRCode } from 'astro-pure/advanced'
+import { FormattedDate, Icon } from 'astro-pure/user'
+import config from 'virtual:config'
+
+interface Props {
+  title: string
+  publishDate: Date
+  image: string
+}
+
+const { title, publishDate, image } = Astro.props
+const url = new URL(Astro.url.pathname, Astro.site).href
+const shareLinks = {
+  weibo: {
+    label: '微博',
+    url: `https://service.weibo.com/share/share.php?${new URLSearchParams({ url, title, pic: new URL(image, url).href })}`
+  },
+  x: { label: 'X', url: `https://x.com/intent/tweet?${new URLSearchParams({ text: title, url })}` },
+  bluesky: {
+    label: 'Bluesky',
+    url: `https://bsky.app/intent/compose?${new URLSearchParams({ text: `${title}\n${url}` })}`
+  }
+}
+const buttonClass =
+  'grid size-9 cursor-pointer place-items-center rounded-lg bg-muted hover:bg-card'
+---
+
+<section
+  class='flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4'
+  aria-label='文章信息'
+>
+  <div>
+    <a class='font-medium text-foreground hover:text-primary' href='/about'>{config.author}</a>
+    <FormattedDate class='ms-2 text-sm' date={publishDate} />
+  </div>
+  <div class='flex items-center gap-2'>
+    <button type='button' class={buttonClass} aria-label='复制文章链接' data-article-url={url}>
+      <Icon class='size-5' name='link' />
+    </button>
+    <details class='relative'>
+      <summary class={buttonClass} aria-label='显示文章二维码'>
+        <Icon class='size-5' name='qrcode' />
+      </summary>
+      <QRCode
+        class='absolute end-0 top-full z-10 mt-2 box-content w-40 rounded-lg border bg-white p-3'
+        content={url}
+      />
+    </details>
+    {
+      config.content.share.map((network) => (
+        <a
+          class={buttonClass}
+          href={shareLinks[network].url}
+          aria-label={`分享到 ${shareLinks[network].label}`}
+          target='_blank'
+          rel='noopener noreferrer'
+        >
+          <Icon class='size-5' name={network} />
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  import { showToast } from 'astro-pure/utils'
+
+  const copyButton = document.querySelector<HTMLButtonElement>('button[data-article-url]')
+  copyButton?.addEventListener('click', async () => {
+    const url = copyButton.dataset.articleUrl
+    if (!url) return
+    try {
+      await navigator.clipboard.writeText(url)
+      showToast({ message: '已复制文章链接' })
+    } catch {
+      showToast({ message: '复制失败，请手动复制' })
+    }
+  })
+</script>
