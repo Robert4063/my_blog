@@ -68,21 +68,22 @@ const GET = async (context: AstroGlobal) => {
     description: config.description,
     site: import.meta.env.SITE,
     items: await Promise.all(
-      allPostsByDate.map(async (post) => ({
-        pubDate: post.data.publishDate,
-        link: `/blog/${post.id}`,
-        // `pubDate` intentionally stays on `publishDate` so aggregators do not re-flow an
-        // edited post as new. `atom:updated` lets readers that support it detect the edit.
-        customData: `<h:img src="${typeof post.data.heroImage?.src === 'string' ? post.data.heroImage?.src : post.data.heroImage?.src.src}" />
-          <enclosure url="${typeof post.data.heroImage?.src === 'string' ? post.data.heroImage?.src : post.data.heroImage?.src.src}" />${
-            post.data.updatedDate
-              ? `
-          <atom:updated>${post.data.updatedDate.toISOString()}</atom:updated>`
-              : ''
-          }`,
-        content: await renderContent(post, siteUrl),
-        ...post.data
-      }))
+      allPostsByDate.map(async (post) => {
+        const { heroImage, updatedDate, publishDate } = post.data
+        const image = typeof heroImage?.src === 'string' ? heroImage.src : heroImage?.src.src
+        const imageData = image ? `<h:img src="${image}" /><enclosure url="${image}" />` : ''
+        const dateData = updatedDate
+          ? `<atom:updated>${updatedDate.toISOString()}</atom:updated>`
+          : ''
+        return {
+          ...post.data,
+          // Keep the publication date stable when an article is edited.
+          pubDate: publishDate,
+          link: `/blog/${post.id}`,
+          customData: imageData + dateData,
+          content: await renderContent(post, siteUrl)
+        }
+      })
     )
   })
 }

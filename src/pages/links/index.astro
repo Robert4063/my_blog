@@ -4,59 +4,89 @@ import links from '@/public/links.json'
 import { Collapse, Timeline } from 'astro-pure/user'
 import PageLayout from '@/layouts/CommonPage.astro'
 import FriendList from '@/components/links/FriendList.astro'
+import { repositoryUrl } from '@/site-config'
 import config from 'virtual:config'
 
 const headings = [
-  { depth: 2, slug: 'common-links', text: '常规友链' },
-  { depth: 2, slug: 'special-links', text: '特别友链' },
-  { depth: 2, slug: 'apply-links', text: '申请友链' }
+  { depth: 2, slug: 'common-links', text: '友链列表' },
+  { depth: 2, slug: 'special-links', text: '推荐链接' },
+  { depth: 2, slug: 'apply-links', text: '交换友链' }
 ]
 
-const { friends } = links
-const linksConf = config.integ.links
-const linkEditPage = 'https://github.com/cworld1/astro-theme-pure/blob/main/public/links.json'
+const [friends, inactive, recommended] = links.friends
+const { applyTip, logbook } = config.integ.links
+const linkEditPage = `${repositoryUrl}/edit/main/public/links.json`
 ---
 
 <PageLayout title='友链' {headings} comment>
-  <p>以下友链按随机顺序排列。</p>
-  <h2 id='common-links'>常规友链</h2>
-  <FriendList list={friends[0]} />
-  <Collapse title='状态异常的友链'>
-    <FriendList list={friends[1]} />
-  </Collapse>
-  <Collapse title='友链动态日志'>
-    <Timeline events={linksConf.logbook} />
-  </Collapse>
-  <h2 id='special-links'>特别友链</h2>
-  <FriendList list={friends[2]} />
+  <h2 id='common-links'>友链列表</h2>
+  {
+    friends.link_list.length > 0 ? (
+      <FriendList list={friends} />
+    ) : (
+      <p>
+        欢迎<a href='#apply-links'>交换友链</a>。
+      </p>
+    )
+  }
+  {
+    inactive.link_list.length > 0 && (
+      <Collapse title='状态异常的友链'>
+        <FriendList list={inactive} />
+      </Collapse>
+    )
+  }
+  {
+    logbook.length > 0 && (
+      <Collapse title='友链动态'>
+        <Timeline events={logbook} />
+      </Collapse>
+    )
+  }
 
-  <h2 id='apply-links'>申请友链</h2>
-  <p>本站信息（点击复制）：</p>
-  <blockquote class='not-prose grid grid-cols-[auto_1fr] gap-x-2 break-words border-s-4 ps-4'>
+  <h2 id='special-links'>推荐链接</h2>
+  <FriendList list={recommended} />
+
+  <h2 id='apply-links'>交换友链</h2>
+  <dl class='not-prose grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 border-s-4 ps-4'>
     {
-      linksConf.applyTip.map(({ name, val }) => {
-        const value = JSON.stringify(val)
-        const message = JSON.stringify(`已复制「${val}」到剪贴板！`)
-        const script = `navigator.clipboard.writeText(${value});document.dispatchEvent(new CustomEvent('toast',{detail:{message:${message}}}))`
-        return (
-          <>
-            <span class='text-end'>{name}：</span>
-            <samp class='cursor-pointer' onclick={script}>
+      applyTip.map(({ name, val }) => (
+        <>
+          <dt class='text-end text-muted-foreground'>{name}</dt>
+          <dd class='min-w-0'>
+            <button
+              class='cursor-copy break-all text-start hover:text-primary'
+              type='button'
+              title={`复制${name}`}
+              data-link-info={val}
+            >
               {val}
-            </samp>
-          </>
-        )
-      })
+            </button>
+          </dd>
+        </>
+      ))
     }
-  </blockquote>
-
+  </dl>
   <p>
-    可通过下方留言或 <a href={linkEditPage} target='_blank'>提交 PR</a> 申请友链。申请说明：
+    申请交换友链时，请附上你的网站名称、简介、网址和头像，再到 GitHub <a href={linkEditPage}
+      >提交 PR</a
+    >。
   </p>
-  <ul>
-    <li>已在你的网站上添加了本站友链</li>
-    <li>站点可正常访问且拥有正式域名</li>
-    <li>至少五篇原创文章且最近一年有更新</li>
-    <li>站点内容不违反国家相关法律法规</li>
-  </ul>
 </PageLayout>
+
+<script>
+  import { showToast } from 'astro-pure/utils'
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-link-info]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const value = button.dataset.linkInfo
+      if (!value) return
+      try {
+        await navigator.clipboard.writeText(value)
+        showToast({ message: '已复制到剪贴板' })
+      } catch {
+        showToast({ message: '复制失败，请手动复制' })
+      }
+    })
+  })
+</script>

@@ -1,13 +1,24 @@
 import type { CardListData, Config, IntegrationUserConfig, ThemeUserConfig } from 'astro-pure/types'
 
+export const siteUrl = 'https://jhyang.net'
+const githubHandle = 'Robert4063'
+export const profile = {
+  name: '杨家辉',
+  englishName: 'Jiahui Yang',
+  school: '华东师范大学',
+  githubHandle,
+  githubUrl: `https://github.com/${githubHandle}`
+}
+export const repositoryUrl = `${profile.githubUrl}/my_blog`
+
 export const theme: ThemeUserConfig = {
   // [Basic]
   /** Title for your website. Will be used in metadata and as browser tab title. */
   title: 'JIAHUI YANG\'s BLOG',
   /** Will be used in index page & copyright declaration */
-  author: 'JIAHUI YANG',
+  author: profile.name,
   /** Description metadata for your website. Can be used in page metadata. */
-  description: '一只西伯利亚的海鸥能直接飞到洱海，我想不出比这个更自由地事情',
+  description: `${profile.name}的个人博客，记录人工智能、软件系统与数据管理的学习笔记和项目实践。`,
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.ico',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
@@ -35,24 +46,16 @@ export const theme: ThemeUserConfig = {
   npmCDN: 'https://cdn.jsdelivr.net/npm',
 
   // Still in test
-  head: [
-    /* Telegram channel */
-    // {
-    //   tag: 'meta',
-    //   attrs: { name: 'telegram:channel', content: '@cworld0_cn' },
-    //   content: ''
-    // }
-  ],
+  head: [],
   customCss: [],
 
   /** Configure the header of your site. */
   header: {
     menu: [
       { title: '博客', link: '/blog' },
-      { title: '文档', link: '/docs' },
       { title: '项目', link: '/projects' },
-      { title: '友链', link: '/links' },
-      { title: '关于', link: '/about' }
+      { title: '关于', link: '/about' },
+      { title: '友链', link: '/links' }
     ]
   },
 
@@ -61,25 +64,11 @@ export const theme: ThemeUserConfig = {
     // Year format
     year: `© ${new Date().getFullYear()}`,
     // year: `© 2019 - ${new Date().getFullYear()}`,
-    links: [
-      // Registration link
-      {
-        title: '萌ICP备114514号',
-        link: 'https://icp.gov.moe/?keyword=114514',
-        style: 'text-sm' // Uno/TW CSS class
-      },
-      // Privacy Policy link
-      {
-        title: '站点条款',
-        link: '/terms',
-        pos: 2 // position set to 2 will be appended to copyright line
-      }
-    ],
     /** Enable displaying a “Astro & Pure theme powered” link in your site’s footer. */
     credits: true,
     /** Optional details about the social media accounts for this site. */
     social: [
-      { icon: 'github', label: 'GitHub', href: 'https://github.com/cworld1/astro-theme-pure' },
+      { icon: 'github', label: 'GitHub', href: profile.githubUrl },
       { icon: 'rss', label: 'RSS', href: '/rss.xml' }
     ]
   },
@@ -102,20 +91,20 @@ export const theme: ThemeUserConfig = {
   }
 }
 
+const walineServer = process.env.WALINE_SERVER_URL?.trim()
+
 export const integ: IntegrationUserConfig = {
   // [Links]
   // https://astro-pure.js.org/docs/integrations/links
   links: {
     // Friend logbook
-    logbook: [
-      { date: '2025-03-16', content: '友链系统初始化完成。' }
-    ],
+    logbook: [],
     // Yourself link info
     applyTip: [
       { name: '名称', val: theme.title },
       { name: '简介', val: theme.description || '暂无简介' },
-      { name: '链接', val: 'https://jhyang.net/' },
-      { name: '头像', val: 'https://jhyang.net/images/avatar.png' }
+      { name: '链接', val: `${siteUrl}/` },
+      { name: '头像', val: `${siteUrl}/images/avatar.png` }
     ],
     // Cache avatars in `public/avatars/` to improve user experience.
     cacheAvatar: false
@@ -159,9 +148,8 @@ export const integ: IntegrationUserConfig = {
   },
   // Comment system
   waline: {
-    enable: true,
-    // Server service link
-    server: 'https://astro-theme-pure-waline.arthals.ink/',
+    enable: Boolean(walineServer),
+    server: walineServer,
     // Show meta info for comments
     showMeta: false,
     // Refer https://waline.js.org/en/guide/features/emoji.html
