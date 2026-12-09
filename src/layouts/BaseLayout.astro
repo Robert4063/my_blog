@@ -12,11 +12,13 @@ import '@/assets/styles/app.css'
 interface Props {
   meta: SiteMeta
   class?: string
+  reading?: boolean
 }
 
 const {
   meta: { articleDate, description = config.description, ogImage, title },
   class: className,
+  reading = false,
   ...props
 } = Astro.props
 ---
@@ -27,7 +29,10 @@ const {
     <ThemeProvider />
   </head>
 
-  <body {...props} class:list={['flex justify-center text-foreground', className]}>
+  <body
+    {...props}
+    class:list={['flex justify-center text-foreground', className, { 'reading-page': reading }]}
+  >
     <a class='site-skip-link' href='#main-content'>跳到正文</a>
     <div
       id='main-container'

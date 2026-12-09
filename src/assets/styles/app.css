@@ -206,6 +206,10 @@ time {
   overflow: visible;
 }
 
+.reading-page article #content :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 .reading-page article :is(h1, h2, h3, h4) {
   overflow-wrap: anywhere;
 }
