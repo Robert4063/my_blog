@@ -8,15 +8,11 @@ interface Props {
 }
 
 const { headings } = Astro.props
-const entries = headings.map((heading) => ({
-  ...heading,
-  text: heading.text.split(/\s+——\s+/, 1)[0]
-}))
 ---
 
 <nav class='reading-outline' aria-label='本文目录'>
   <h2>本文目录</h2>
-  <TOC headings={entries} />
+  <TOC {headings} />
 </nav>
 
 <style>
@@ -34,11 +30,10 @@ const entries = headings.map((heading) => ({
   }
 
   .reading-outline :global(toc-heading a.toc-item) {
-    display: -webkit-box;
+    display: block;
     margin-inline-start: 0.18rem;
-    overflow: hidden;
+    overflow: visible;
     overflow-wrap: anywhere;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: unset;
   }
 </style>

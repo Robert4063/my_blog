@@ -1,21 +1,27 @@
 ---
 import config from '@/site-config'
+
+interface Props {
+  legacy?: boolean
+}
+
+const { legacy = false } = Astro.props
 ---
 
-<footer class='site-footer'>
+<footer class:list={['site-footer', { 'site-footer-inset': legacy }]}>
   <div class='site-footer-row'>
     <span>{config.footer?.year} {config.author}</span>
     <nav aria-label='站点页脚'>
       <a href='/archives'>归档</a>
       <a href='/terms'>站点条款</a>
-      {(config.footer?.social ?? []).map(({ href, label }) => <a {href}>{label}</a>)}
+      {(config.footer?.social ?? []).map(({ href, label }) => <a {href} rel='me'>{label}</a>)}
     </nav>
   </div>
   {
     config.footer?.credits && (
       <p class='site-footer-credit'>
-        使用 <a href='https://astro.build/'>Astro</a> 和{' '}
-        <a href='https://github.com/cworld1/astro-theme-pure'>Astro Theme Pure</a> 构建
+        使用 <a href={legacy ? 'https://github.com/withastro/astro' : 'https://astro.build/'} target={legacy ? '_blank' : undefined}>Astro</a> 和{' '}
+        <a href='https://github.com/cworld1/astro-theme-pure' target={legacy ? '_blank' : undefined}>Astro Theme Pure</a> 构建
       </p>
     )
   }
@@ -28,6 +34,10 @@ import config from '@/site-config'
     border-block-start: 1px solid var(--rule);
     color: var(--ink-muted);
     font-size: var(--text-small);
+  }
+
+  .site-footer-inset {
+    margin-block-start: 4rem;
   }
 
   .site-footer-row,
@@ -47,7 +57,7 @@ import config from '@/site-config'
     font-size: 0.76rem;
   }
 
-  .site-footer-credit a {
+  .site-footer a {
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }

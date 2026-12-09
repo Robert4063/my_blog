@@ -6,15 +6,16 @@ import { Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BlogBaseLayout.astro'
 import { integ } from '@/site-config'
 
-interface Props extends ComponentProps<typeof PageLayout> {
+interface Props extends Omit<ComponentProps<typeof PageLayout>, 'reading'> {
   essay?: boolean
+  technical?: boolean
   hasSidebar?: boolean
 }
 
-const { essay = false, hasSidebar = false, ...props } = Astro.props
+const { essay = false, technical = false, hasSidebar = false, ...props } = Astro.props
 ---
 
-<PageLayout {...props}>
+<PageLayout {...props} reading>
   <div class:list={['reading-layout', { 'reading-with-sidebar': hasSidebar }]}>
     <a class='site-text-link reading-back' href='/blog' data-astro-prefetch>← 博客</a>
 
@@ -25,7 +26,7 @@ const { essay = false, hasSidebar = false, ...props } = Astro.props
         </div>
         <div
           id='content'
-          class:list={['reading-content', integ.typography.class, { 'essay-copy': essay }]}
+          class:list={['reading-content', integ.typography.class, { 'essay-copy': essay, 'technical-copy': technical }]}
         >
           <slot />
         </div>
@@ -203,7 +204,7 @@ const { essay = false, hasSidebar = false, ...props } = Astro.props
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: hsl(209 34% 7% / 0.54);
+      background: rgb(24 21 18 / 0.54);
     }
 
     button.sidebar-toggle {

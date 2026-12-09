@@ -7,6 +7,7 @@ import remarkMath from 'remark-math'
 
 // Local integrations
 import rehypeAutolinkHeadings from './src/plugins/rehype-auto-link-headings.ts'
+import rehypeReadableContent from './src/plugins/rehype-readable-content.ts'
 // Shiki
 import {
   addCollapse,
@@ -77,6 +78,7 @@ export default defineConfig({
     rehypePlugins: [
       [rehypeKatex, {}],
       rehypeHeadingIds,
+      rehypeReadableContent,
       [
         rehypeAutolinkHeadings,
         {

@@ -4,19 +4,11 @@ import { blogSeries } from '../../data/series'
 
 <ul class='series-list' aria-label='文章系列'>
   {
-    blogSeries.map(({ slug, title, topic, background }) => (
+    blogSeries.map(({ slug, title, topic }) => (
       <li>
         <a href={`/series/${slug}`} data-astro-prefetch>
-          <img
-            src={`/images/backgrounds/${background}.webp`}
-            width='68'
-            height='56'
-            alt=''
-            loading='lazy'
-            decoding='async'
-          />
           <span class='series-list-name'>
-            <small>{topic}</small>
+            <small><span class='topic-mark' data-topic={topic} aria-hidden='true'></span>{topic}</small>
             <strong>{title}</strong>
           </span>
           <span class='series-list-arrow' aria-hidden='true'>
@@ -35,20 +27,17 @@ import { blogSeries } from '../../data/series'
 
   .series-list a {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.85rem;
     min-block-size: 4.8rem;
     padding-block: 0.76rem;
   }
 
-  .series-list img {
-    width: 4.25rem;
-    height: 3.5rem;
-    border-radius: 0.25rem;
-    background: var(--wash);
-    object-fit: cover;
-    object-position: 82% center;
+  .series-list a:hover strong {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   .series-list-name {

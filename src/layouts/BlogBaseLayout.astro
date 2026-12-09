@@ -8,29 +8,27 @@ import config from '@/site-config'
 
 import '@fontsource-variable/noto-serif-sc'
 import '@/assets/styles/global.css'
+import '@/assets/styles/app.css'
 import '@/assets/styles/blog.css'
-
-import type { Background } from '../data/backgrounds'
 
 interface Props {
   meta: SiteMeta
-  background?: Background
+  reading?: boolean
 }
 
 const {
   meta: { articleDate, description = config.description, ogImage, title },
-  background = 'notebook'
+  reading = false
 } = Astro.props
 ---
 
 <html lang={config.locale.lang} class='blog-theme'>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
-    <link rel='stylesheet' href='/styles/page-background.css' />
     <ThemeProvider />
   </head>
 
-  <body class='page-background bg-background text-foreground' data-background={background}>
+  <body class:list={['text-foreground', { 'reading-page': reading }]}>
     <div class='site-shell'>
       <a class='site-skip-link' href='#main-content'>跳到正文</a>
       <SiteHeader />

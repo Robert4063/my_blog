@@ -1,54 +1,18 @@
 /* These styles apply to the blog list and article pages. */
 html.blog-theme {
-  --background: 42 26% 96%;
-  --foreground: 209 30% 15%;
-  --muted-foreground: 210 11% 35%;
-  --primary: 201 45% 30%;
-  --muted: 200 20% 92%;
-  --card: 42 41% 99%;
-  --border: 206 15% 82%;
-  --input: 206 15% 82%;
-  --ring: var(--primary);
-  --radius: 0.5rem;
-  --primary-contrast: 42 41% 99%;
   --font-interface:
     var(--font-satoshi, system-ui), 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
   --font-title:
     'Noto Serif SC Variable', 'Songti SC', 'Noto Serif CJK SC', 'SimSun', Georgia, serif;
   --font-code: 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
-  --text-small: 0.875rem;
-  --title-size: clamp(2.15rem, 4.6vw, 3.55rem);
+  --title-size: clamp(2rem, 4.25vw, 3.3rem);
   --section-size: clamp(1.4rem, 2.2vw, 1.78rem);
   --site-measure: 76rem;
   --site-gutter: clamp(1.25rem, 4vw, 3rem);
-  --paper: hsl(var(--background));
-  --sheet: hsl(var(--card));
-  --ink: hsl(var(--foreground));
-  --ink-muted: hsl(var(--muted-foreground));
-  --accent: hsl(var(--primary));
-  --rule: hsl(var(--border));
-  --wash: hsl(var(--muted));
-  --un-default-border-color: var(--rule);
-  color-scheme: light;
   scroll-padding-block-start: 6rem;
 }
 
-html.blog-theme.dark {
-  --background: 209 24% 11%;
-  --foreground: 40 27% 91%;
-  --muted-foreground: 200 12% 71%;
-  --primary: 199 50% 73%;
-  --muted: 207 21% 17%;
-  --card: 207 24% 14%;
-  --border: 203 16% 28%;
-  --input: 203 16% 31%;
-  --primary-contrast: 211 29% 12%;
-  color-scheme: dark;
-}
-
 html.blog-theme body {
-  color: var(--ink);
-  background: var(--paper);
   font: 400 1rem / 1.65 var(--font-interface);
   -webkit-font-smoothing: antialiased;
 }
@@ -118,53 +82,6 @@ html.blog-theme body {
     outline: none;
   }
 
-  .site-skip-link {
-    position: fixed;
-    inset-block-start: 0.75rem;
-    inset-inline-start: var(--site-gutter);
-    z-index: 60;
-    padding: 0.55rem 0.9rem;
-    color: hsl(var(--primary-contrast));
-    background: var(--accent);
-    border-radius: var(--radius);
-    transform: translateY(-160%);
-  }
-
-  .site-skip-link:focus {
-    transform: translateY(0);
-  }
-
-  .site-icon-button {
-    display: inline-flex;
-    min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid transparent;
-    border-radius: var(--radius);
-    color: var(--ink);
-  }
-
-  .site-icon-button:hover,
-  .site-icon-button[aria-expanded='true'] {
-    border-color: var(--rule);
-    background: var(--wash);
-    color: var(--accent);
-  }
-
-  .site-text-link {
-    color: var(--accent);
-    font-size: var(--text-small);
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 0.25em;
-  }
-
-  .site-text-link:hover {
-    text-decoration-color: currentColor;
-  }
-
   .page-title,
   .site-content #content-header h1 {
     color: var(--ink);
@@ -198,8 +115,7 @@ html.blog-theme body {
   }
 
   .index-tools,
-  .index-tools nav,
-  .tag-list {
+  .index-tools nav {
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem 1rem;
@@ -218,25 +134,6 @@ html.blog-theme body {
   .index-meta {
     color: var(--ink-muted);
     font-size: var(--text-small);
-  }
-
-  .tag-chip {
-    display: inline-flex;
-    min-block-size: 2.25rem;
-    align-items: center;
-    gap: 0.6rem;
-    padding-inline: 0.68rem;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--sheet);
-    color: var(--accent);
-    font-size: var(--text-small);
-    overflow-wrap: anywhere;
-  }
-
-  .tag-chip:hover {
-    border-color: var(--accent);
-    background: var(--wash);
   }
 
   .list-pagination a {
@@ -318,10 +215,37 @@ html.blog-theme body {
     border-radius: var(--radius);
   }
 
-  #content.reading-content :is(pre, table, .katex-display):not(.not-prose *) {
+  #content.reading-content :is(pre, .table-scroll, .katex-display):not(.not-prose *) {
     max-inline-size: 100%;
     overflow-x: auto;
     overflow-wrap: normal;
+  }
+
+  .technical-copy > blockquote:first-child {
+    background: var(--wash);
+    padding-block: 0.12rem;
+    font-size: var(--text-small);
+  }
+
+  .technical-copy > blockquote:first-child p::before,
+  .technical-copy > blockquote:first-child p::after {
+    content: none;
+  }
+
+  .technical-copy :is(figure, figcaption) {
+    margin-inline: 0;
+  }
+
+  .technical-copy figcaption {
+    color: var(--ink-muted);
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .technical-copy img {
+    height: auto;
+    object-fit: contain;
+    margin-block: 1.25rem 0.8rem;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -338,71 +262,4 @@ html.blog-theme body {
   .highlight-bg {
     background-color: var(--accent) !important;
   }
-}
-
-/* The shared background stylesheet supplies the illustration for each page. */
-html.blog-theme .page-background {
-  position: relative;
-  --page-art-position: center 55%;
-}
-
-html.blog-theme .page-background[data-background='notebook'] {
-  --page-art-position: center 58%;
-}
-
-html.blog-theme .page-background[data-background='map'] {
-  --page-art-position: right 55%;
-}
-
-html.blog-theme .page-background[data-background='sun-town'] {
-  --page-art-position: right 69%;
-}
-
-html.blog-theme .page-background[data-background='tavern'] {
-  --page-art-position: right 52%;
-}
-
-html.blog-theme .page-background[data-background='cobbler'] {
-  --page-art-position: right 59%;
-}
-
-html.blog-theme .page-background[data-background='snow-inn'] {
-  --page-art-position: right 50%;
-}
-
-html.blog-theme .page-background[data-background='town-lights'] {
-  --page-art-position: right 57%;
-}
-
-html.blog-theme .page-background[data-background='mountain-painting'] {
-  --page-art-position: right 61%;
-}
-
-html.blog-theme .page-background[data-background^='ts-'] {
-  --page-art-position: center 54%;
-}
-
-html.blog-theme .page-background::before {
-  position: absolute;
-  inset: 0 0 auto;
-  block-size: clamp(15rem, 34vw, 25rem);
-  background-image:
-    linear-gradient(
-      to bottom,
-      hsl(var(--background) / 0.55),
-      hsl(var(--background) / 0.72) 44%,
-      hsl(var(--background)) 100%
-    ),
-    var(--page-art);
-}
-
-html.blog-theme.dark .page-background::before {
-  background-image:
-    linear-gradient(
-      to bottom,
-      hsl(var(--background) / 0.68),
-      hsl(var(--background) / 0.82) 45%,
-      hsl(var(--background)) 100%
-    ),
-    var(--page-art);
 }

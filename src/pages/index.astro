@@ -24,16 +24,16 @@ const loadImage = images[imagePath]
 if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
-<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
+<PageLayout meta={{ title: '首页' }}>
   <main class='flex w-full flex-col items-center' data-pagefind-body>
     <section
       id='content-header'
-      class='animate mb-10 flex w-full flex-col items-center gap-y-7 text-center'
+      class='animate mb-10 flex w-full flex-col items-center gap-y-5 text-center'
     >
       <Image
         src={loadImage()}
         alt={config.logo.alt || '博客头像'}
-        class='size-28 rounded-full border object-cover p-1'
+        class='home-avatar size-28 rounded-full border object-cover p-1'
         widths={[112, 224]}
         sizes='112px'
         loading='eager'
@@ -46,18 +46,17 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
         </div>
         <div class='flex flex-wrap items-center justify-center gap-x-7 gap-y-3'>
           <p class='text-foreground'><span lang='en'>{profile.school}</span> 在读</p>
-          <a href={profile.githubUrl} rel='me' class='inline-flex items-center gap-2'>
+          <a href={profile.githubUrl} rel='me' class='home-profile-link inline-flex items-center gap-2'>
             <Icon name='github' class='size-4' /> GitHub
           </a>
         </div>
-        <span class='greek-meander-rule' aria-hidden='true'></span>
       </div>
       <p class='max-w-lg text-base leading-relaxed text-muted-foreground'>
         我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
       </p>
       <a
         href='/blog'
-        class='inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:text-background hover:opacity-85'
+        class='home-reading-link'
         data-astro-prefetch
       >
         阅读博客 <span aria-hidden='true'>→</span>
@@ -68,7 +67,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       {
         latestPosts.length > 0 && (
           <Section title='最新文章'>
-            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+            <ul class='home-latest'>
               {latestPosts.map((post) => (
                 <li>
                   <PostLink {post} />
@@ -82,9 +81,11 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       <Section title='系列'>
         <ul class='flex flex-wrap gap-2'>
           {
-            blogSeries.map(({ slug, title }) => (
+            blogSeries.map(({ slug, title, topic }) => (
               <li>
-                <Button {title} href={`/series/${slug}`} variant='ahead' />
+                <Button href={`/series/${slug}`} variant='ahead' class='home-series-link'>
+                  <span class='topic-mark' data-topic={topic} aria-hidden='true'></span>{title}
+                </Button>
               </li>
             ))
           }
@@ -103,3 +104,42 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
     </div>
   </main>
 </PageLayout>
+
+<style>
+  .home-avatar {
+    background: var(--sheet);
+  }
+
+  .home-profile-link {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .home-reading-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.82rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    color: var(--accent);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .home-reading-link:hover {
+    background: var(--wash);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .home-latest {
+    border-block-start: 1px solid var(--rule);
+  }
+
+  .home-series-link {
+    border-radius: var(--radius);
+    background: var(--sheet);
+  }
+</style>

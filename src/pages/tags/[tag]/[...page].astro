@@ -83,11 +83,11 @@ const paginationProps = {
 
 <PageLayout {meta}>
   <Button title='返回' href='/blog' variant='back' />
-  <main class='mt-6 lg:mt-10'>
+  <main class='site-index mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
-      <h1 class='mb-6 flex items-end gap-x-2 text-3xl font-medium'>
+      <h1 class='mb-6 text-3xl font-medium'>
         标签：
-        <span class='text-2xl'>#{tag}</span>
+        <span class='index-current-tag'>#{tag}</span>
       </h1>
     </div>
 
@@ -95,7 +95,7 @@ const paginationProps = {
       {
         page.data.length > 0 ? (
           <>
-            <ul class='flex flex-col gap-y-3 text-start'>
+            <ul class='index-rows flex flex-col text-start'>
               {page.data.map((post) => <PostPreview {post} detailed />)}
             </ul>
             <Paginator {...paginationProps} />

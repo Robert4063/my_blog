@@ -24,9 +24,17 @@ const { minutesRead } = remarkPluginFrontmatter
   <div class='post-row-content'>
     <div class='post-meta'>
       <FormattedDate {date} />
-      {series && <a href={'/series/' + series.slug}>{series.title}</a>}
-      {typeof minutesRead === 'string' && <span>{minutesRead}</span>}
-      {data.language && <span>{data.language}</span>}
+      {
+        series && (
+          <a href={'/series/' + series.slug}>
+            <span class='topic-mark' data-topic={series.topic} aria-hidden='true'></span>{series.title}
+          </a>
+        )
+      }
+      <span class='post-meta-details'>
+        {typeof minutesRead === 'string' && <span>{minutesRead}</span>}
+        {data.language && <span>{data.language}</span>}
+      </span>
     </div>
     <h3 class='post-title'>
       <a class='post-title-link' href={'/blog/' + id} data-astro-prefetch>
@@ -68,7 +76,7 @@ const { minutesRead } = remarkPluginFrontmatter
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0.8rem;
     align-items: start;
-    padding-block: 1.5rem;
+    padding-block: 1.35rem;
     border-block-end: 1px solid var(--rule);
   }
 
@@ -80,7 +88,7 @@ const { minutesRead } = remarkPluginFrontmatter
     display: block;
     color: var(--ink);
     overflow-wrap: anywhere;
-    font: 650 clamp(1.22rem, 2.1vw, 1.56rem) / 1.38 var(--font-title);
+    font: 650 clamp(1.22rem, 2.1vw, 1.6rem) / 1.37 var(--font-title);
     text-wrap: pretty;
   }
 
@@ -98,7 +106,7 @@ const { minutesRead } = remarkPluginFrontmatter
   }
 
   .post-meta {
-    margin-block-end: 0.45rem;
+    margin-block-end: 0.6rem;
     color: var(--ink-muted);
     font-size: 0.81rem;
   }
@@ -106,6 +114,26 @@ const { minutesRead } = remarkPluginFrontmatter
   .post-meta a,
   .post-status {
     color: var(--accent);
+  }
+
+  .post-meta a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .post-meta-details {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+  }
+
+  .post-meta-details:empty {
+    display: none;
+  }
+
+  .post-meta-details span + span {
+    padding-inline-start: 0.6rem;
+    border-inline-start: 1px solid var(--rule);
   }
 
   .post-status {

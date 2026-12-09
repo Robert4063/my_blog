@@ -34,8 +34,10 @@ const {
 const { description, heroImage, publishDate, title, updatedDate, draft, comment, language } = data
 const series = blogSeries.find(({ slug }) => slug === data.series)
 const essay = series?.topic === '哲学'
-const background = data.background ?? series?.background
+const background = data.background
 const illustration = essay && background ? `/images/backgrounds/${background}.webp` : undefined
+const hasOutline = !essay && id !== 'hello' && headings.length > 0
+const technical = series?.topic === '技术'
 const tags = data.tags.map(normalizeTag).filter((tag) => tag !== series?.title)
 const minutesRead = remarkPluginFrontmatter.minutesRead
 const socialImage = heroImage
@@ -52,11 +54,11 @@ const relatedPosts = series
 
 <PageLayout
   meta={{ articleDate, description, ogImage: socialImage, title }}
-  {background}
   {essay}
-  hasSidebar={headings.length > 0}
+  {technical}
+  hasSidebar={hasOutline}
 >
-  {!!headings.length && <ReadingOutline {headings} slot='sidebar' />}
+  {hasOutline && <ReadingOutline {headings} slot='sidebar' />}
 
   <Fragment slot='header'>
     <div class='article-kicker'>
@@ -157,7 +159,7 @@ const relatedPosts = series
   .article-meta a {
     color: var(--accent);
     text-decoration: underline;
-    text-decoration-color: var(--rule);
+    text-decoration-color: currentColor;
     text-underline-offset: 0.2em;
   }
 

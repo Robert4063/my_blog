@@ -30,7 +30,7 @@ const { description, title } = post.data
 const editPath = `https://github.com/cworld1/astro-theme-pure/edit/main/${post.filePath}`
 ---
 
-<PageLayout meta={{ description, title }} back='/docs'>
+<PageLayout meta={{ description, title }} back='/docs' class='reading-page documentation-page'>
   <Fragment slot='sidebar'>
     {!!headings.length && <TOC {headings} />}
     <DocsContents class='docs-toc block mt-3' />
@@ -69,7 +69,7 @@ const editPath = `https://github.com/cworld1/astro-theme-pure/edit/main/${post.f
       在 GitHub 上编辑
     </Button>
     {/* Show docs contents */}
-    <div class='rounded-xl border px-4 py-3 mt-3 sm:py-4 md:mt-6'>
+    <div class='docs-index-panel border px-4 py-3 mt-3 sm:py-4 md:mt-6'>
       <DocsContents />
     </div>
   </div>
@@ -77,6 +77,11 @@ const editPath = `https://github.com/cworld1/astro-theme-pure/edit/main/${post.f
 <MediumZoom />
 
 <style>
+  .docs-index-panel {
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+
   @media (min-width: 1300px) {
     :global(
       main, .bottom { transform: translateX(7.9rem); }

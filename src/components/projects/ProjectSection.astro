@@ -19,8 +19,9 @@ interface Project {
 interface Props {
   class?: string
   projects: Project[]
+  compact?: boolean
 }
-const { class: className, projects, ...props } = Astro.props
+const { class: className, projects, compact = false, ...props } = Astro.props
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/projects/*.{jpeg,jpg,png,gif,avif.webp,webp}'
 )
@@ -46,7 +47,7 @@ const projectIconSet: Record<string, IconsType> = {
         }
 
         return (
-          <div class='relative overflow-hidden rounded-xl border'>
+          <div class:list={['project-summary relative overflow-hidden border', { 'project-summary-compact': compact }]}>
             {imagePath && (
               <Image
                 class='absolute end-0 z-0 m-0 h-full w-1/2 object-cover opacity-40'
@@ -69,13 +70,13 @@ const projectIconSet: Record<string, IconsType> = {
               )}
             >
               <a
-                class='line-clamp-1 font-medium text-foreground no-underline transition-colors'
+                class='project-title font-medium text-foreground transition-colors'
                 href={project.links[0].href}
                 target='_blank'
               >
                 {project.name}
               </a>
-              <div class='line-clamp-2 leading-snug text-muted-foreground sm:h-12'>
+              <div class:list={['leading-snug text-muted-foreground', { 'sm:min-h-12': !compact }]}>
                 {project.description}
               </div>
               <div class='flex flex-row items-center gap-x-2 sm:gap-x-3'>
@@ -84,7 +85,7 @@ const projectIconSet: Record<string, IconsType> = {
                   return (
                     <a
                       href={link.href}
-                      class='rounded-full bg-muted p-1 text-muted-foreground transition-colors sm:p-1.5'
+                      class='project-action bg-muted p-1 text-muted-foreground transition-colors sm:p-1.5'
                       aria-label={link.type}
                       target='_blank'
                     >
@@ -100,3 +101,29 @@ const projectIconSet: Record<string, IconsType> = {
     }
   </div>
 </div>
+
+<style>
+  .project-summary {
+    border-color: var(--rule);
+    border-radius: var(--radius);
+    background: var(--sheet);
+  }
+
+  .project-summary-compact {
+    font-size: var(--text-small);
+  }
+
+  .project-title {
+    text-decoration: underline;
+    text-decoration-color: var(--control-rule);
+    text-underline-offset: 0.2em;
+  }
+
+  .project-title:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .project-action {
+    border-radius: var(--radius);
+  }
+</style>

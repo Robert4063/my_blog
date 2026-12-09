@@ -15,7 +15,7 @@ const meta = {
 
 <PageLayout {meta}>
   <Button title='返回' href='/blog' variant='back' />
-  <main class='mt-6 lg:mt-10'>
+  <main class='site-index mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
       <h1 class='mb-6 text-3xl font-medium'>标签</h1>
     </div>
@@ -23,17 +23,13 @@ const meta = {
     <div id='content' class='animate'>
       {
         allTags.length > 0 ? (
-          <ul class='flex flex-wrap gap-3'>
+          <ul class='tag-list'>
             {allTags.map(([tag, val]) => (
               <li>
-                <Button
-                  href={`/tags/${tag}`}
-                  variant='pill'
-                  class='items-baseline gap-x-1.5 px-3 py-1 text-base'
-                >
+                <a href={`/tags/${tag}`} class='tag-chip' data-astro-prefetch>
                   {tag}
-                  <span class='text-xs text-muted-foreground'>{val}</span>
-                </Button>
+                  <span class='tag-count'>{val}</span>
+                </a>
               </li>
             ))}
           </ul>
