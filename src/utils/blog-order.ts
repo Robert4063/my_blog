@@ -20,10 +20,11 @@ export function compareSeriesPosts(a: BlogPost, b: BlogPost) {
 }
 
 export function sortBlogPostsByDate(posts: BlogPost[]) {
-  // The theme's stable sort keeps chapter order when publication dates and pins match.
+  // The theme's stable sort keeps later chapters first when publication dates and pins match.
   posts.sort(
     (a, b) =>
-      (a.data.series ?? '').localeCompare(b.data.series ?? '') || compareChapterNumbers(a, b)
+      (a.data.series ?? '').localeCompare(b.data.series ?? '') ||
+      (b.data.seriesOrder ?? 0) - (a.data.seriesOrder ?? 0)
   )
   return sortMDByDate<'blog'>(posts)
 }
