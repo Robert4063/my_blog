@@ -10,6 +10,7 @@ import ProjectSection from '@/components/projects/ProjectSection.astro'
 import config, { profile } from '@/site-config'
 
 import { featuredProjects } from '../data/projects'
+import { blogSeries } from '../data/series'
 
 const allPosts = await getBlogCollection()
 const latestPosts = sortMDByDate(allPosts.filter((post) => !post.data.draft)).slice(0, 5)
@@ -79,6 +80,18 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
           </Section>
         )
       }
+
+      <Section title='系列'>
+        <ul class='flex flex-wrap gap-2'>
+          {
+            blogSeries.map(({ slug, title }) => (
+              <li>
+                <Button {title} href={`/series/${slug}`} variant='ahead' />
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
 
       <Section title='项目'>
         <ProjectSection projects={featuredProjects} />
