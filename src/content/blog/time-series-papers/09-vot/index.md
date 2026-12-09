@@ -6,7 +6,7 @@ series: time-series-papers
 seriesOrder: 9
 tags:
   - 时序论文阅读
-background: mountain-painting
+background: ts-spectrum
 language: '中文'
 ---
 

@@ -6,7 +6,7 @@ series: time-series-papers
 seriesOrder: 8
 tags:
   - 时序论文阅读
-background: coast
+background: ts-pathways
 language: '中文'
 ---
 
