@@ -1,10 +1,15 @@
 .page-background {
+  --page-art: url('/images/backgrounds/notebook.webp');
+  --page-art-position: 84% center;
+  --page-veil: var(--background);
+  --page-veil-center: 0.82;
+  --page-veil-edge: 0.25;
+  isolation: isolate;
+}
+
+.page-background[data-background='coast'] {
   --page-art: url('/images/backgrounds/coast.webp');
   --page-art-position: 72% center;
-  --page-veil: 210 33% 99%;
-  --page-veil-center: 0.46;
-  --page-veil-edge: 0.1;
-  isolation: isolate;
 }
 
 .page-background[data-background='notebook'] {
@@ -25,78 +30,61 @@
 .page-background[data-background='tavern'] {
   --page-art: url('/images/backgrounds/tavern.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.8;
-  --page-veil-edge: 0.24;
 }
 
 .page-background[data-background='cobbler'] {
   --page-art: url('/images/backgrounds/cobbler.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.62;
 }
 
 .page-background[data-background='snow-inn'] {
   --page-art: url('/images/backgrounds/snow-inn.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.62;
 }
 
 .page-background[data-background='town-lights'] {
   --page-art: url('/images/backgrounds/town-lights.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.72;
-  --page-veil-edge: 0.24;
 }
 
 .page-background[data-background='mountain-painting'] {
   --page-art: url('/images/backgrounds/mountain-painting.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.56;
 }
 
 .page-background[data-background='ts-attention'] {
   --page-art: url('/images/backgrounds/ts-attention.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.5;
 }
 
 .page-background[data-background='ts-matrix'] {
   --page-art: url('/images/backgrounds/ts-matrix.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.5;
 }
 
 .page-background[data-background='ts-pathways'] {
   --page-art: url('/images/backgrounds/ts-pathways.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.5;
 }
 
 .page-background[data-background='ts-world'] {
   --page-art: url('/images/backgrounds/ts-world.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.52;
 }
 
 .page-background[data-background='ts-spectrum'] {
   --page-art: url('/images/backgrounds/ts-spectrum.webp');
   --page-art-position: 84% center;
-  --page-veil-center: 0.5;
 }
 
 .dark .page-background {
-  --page-veil: 221 38% 8%;
-  --page-veil-center: 0.88;
-  --page-veil-edge: 0.63;
-}
-
-.dark .page-background[data-background='tavern'] {
-  --page-veil-center: 0.75;
-  --page-veil-edge: 0.38;
+  --page-veil: var(--background);
+  --page-veil-center: 0.9;
+  --page-veil-edge: 0.6;
 }
 
 .page-background::before {
-  /* Keep the reading area clear while letting the art show along wider margins. */
+  /* Keep the reading area paper-calm and uniform while letting art show along margins. */
   --page-veil-inset: max(0px, calc((100% - 66rem) / 2));
   --page-veil-paper: hsl(var(--page-veil) / var(--page-veil-center));
   --page-veil-margin: hsl(var(--page-veil) / var(--page-veil-edge));

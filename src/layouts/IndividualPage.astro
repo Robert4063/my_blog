@@ -34,16 +34,16 @@ const socialImage = heroImage?.src ?? config.socialCard
       )
     }
 
-    <article class='min-w-0 data-pagefind-body grow'>
+    <article class='reading-measure min-w-0 data-pagefind-body grow'>
       <div id='content-header' class='animate'>
-        <h1 class='text-2xl font-medium sm:mb-2 sm:text-3xl'>
+        <h1 class='page-title sm:mb-2'>
           {title}
         </h1>
         <div class='mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs leading-6 text-muted-foreground'>
           {
             // Language
             language && (
-              <span class='flex items-center gap-1'>
+              <span class='flex items-center gap-1 font-mono'>
                 <Icon name='earth' />
                 {language}
               </span>
@@ -52,8 +52,8 @@ const socialImage = heroImage?.src ?? config.socialCard
           {
             // Description
             description && (
-              <blockquote class='text-sm italic text-muted-foreground'>
-                <q>{description}</q>
+              <blockquote class='text-sm text-muted-foreground'>
+                {description}
               </blockquote>
             )
           }
@@ -63,7 +63,7 @@ const socialImage = heroImage?.src ?? config.socialCard
       <div
         id='content'
         class={cn(
-          'animate mt-8 max-w-none md:min-w-[45ch] overflow-x-hidden',
+          'animate mt-8 max-w-none overflow-x-hidden',
           config.integ.typography.class
         )}
       >

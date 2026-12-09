@@ -61,22 +61,26 @@ const relatedPosts = series
 >
   {!!headings.length && <TOC {headings} slot='sidebar' />}
 
-  <Hero {data} {remarkPluginFrontmatter} slot='header'>
-    <Fragment slot='description'>
-      {
-        series && (
-          <a
-            class='mt-2 inline-block text-sm text-primary not-italic hover:underline'
-            href={`/series/${series.slug}`}
-            data-astro-prefetch
-          >
-            系列 · {series.title}
-          </a>
-        )
-      }
-      {showComments && <PageInfo comment class='mt-1' />}
-    </Fragment>
-  </Hero>
+  <Fragment slot='header'>
+    {
+      series && (
+        <a class='article-series-kicker' href={`/series/${series.slug}`} data-astro-prefetch>
+          <span>{series.title}</span>
+          {data.seriesOrder !== undefined && (
+            <>
+              <span aria-hidden='true'>·</span>
+              <span class='series-num'>No.{String(data.seriesOrder).padStart(2, '0')}</span>
+            </>
+          )}
+        </a>
+      )
+    }
+    <Hero {data} {remarkPluginFrontmatter}>
+      <Fragment slot='description'>
+        {showComments && <PageInfo comment class='mt-2' />}
+      </Fragment>
+    </Hero>
+  </Fragment>
 
   <slot />
 
@@ -93,14 +97,27 @@ const relatedPosts = series
 
 {config.integ.mediumZoom.enable && <MediumZoom />}
 
-<style>
-  :global(#content-header .article-info h1) {
-    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.02em;
-    color: hsl(var(--foreground) / 1);
-    border-left: 4px solid hsl(var(--primary) / 0.85);
-    padding-left: 0.85rem;
+<script>
+  function enhanceFigureCaptions() {
+    const imgs = document.querySelectorAll<HTMLImageElement>('#content.prose img[alt^="图示"]')
+    imgs.forEach((img) => {
+      if (img.closest('figure')) return
+      const alt = img.getAttribute('alt')?.trim()
+      if (!alt) return
+      const figure = document.createElement('figure')
+      figure.className = 'prose-figure'
+      const caption = document.createElement('figcaption')
+      caption.textContent = alt
+      const parent = img.parentElement
+      if (parent && parent.tagName === 'P' && parent.childNodes.length === 1) {
+        parent.replaceWith(figure)
+      } else {
+        img.replaceWith(figure)
+      }
+      figure.appendChild(img)
+      figure.appendChild(caption)
+    })
   }
-</style>
+  enhanceFigureCaptions()
+  document.addEventListener('astro:page-load', enhanceFigureCaptions)
+</script>

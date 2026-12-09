@@ -28,9 +28,12 @@ const { title, background, posts } = Astro.props
 
 <PageLayout meta={{ title, description: `阅读《${title}》系列文章。` }} {background}>
   <Button title='返回博客' href='/blog' variant='back' />
-  <main class='mx-auto mt-8 max-w-3xl sm:mt-12' data-pagefind-body>
-    <header id='content-header' class='animate border-b pb-6'>
-      <h1 class='text-3xl font-medium sm:text-4xl'>{title}</h1>
+  <main class='reading-measure mx-auto mt-8 sm:mt-12' data-pagefind-body>
+    <header id='content-header' class='animate border-b border-border pb-6'>
+      <p class='mb-2 font-mono text-[0.8125rem] tracking-wider text-muted-foreground tabular-nums'>
+        系列 · 共 <span class='text-accent font-semibold'>{posts.length}</span> 篇
+      </p>
+      <h1 class='page-title'>{title}</h1>
     </header>
     <section id='content' class='animate mt-6' aria-label='系列文章'>
       {

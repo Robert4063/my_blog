@@ -24,25 +24,25 @@ const loadImage = images[imagePath]
 if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
-<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
+<PageLayout meta={{ title: '首页' }}>
   <main class='mx-auto w-full max-w-5xl' data-pagefind-body>
     <section
       id='content-header'
-      class='animate grid items-center gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_17.5rem] md:gap-14 md:py-8 md:pb-14'
+      class='animate grid items-center gap-8 border-b border-border pb-10 md:grid-cols-[minmax(0,1fr)_17.5rem] md:gap-14 md:py-8 md:pb-16'
     >
       <div class='flex flex-col gap-4'>
         <div class='flex flex-col gap-1.5'>
-          <p class='font-medium text-primary'>{profile.englishName}</p>
-          <h1 class='text-4xl font-medium tracking-tight sm:text-5xl'>{profile.name}</h1>
+          <p class='font-mono text-[0.8125rem] tracking-wider text-primary'>{profile.englishName}</p>
+          <h1 class='font-serif text-4xl font-semibold tracking-tight sm:text-5xl'>{profile.name}</h1>
         </div>
-        <p class='text-lg text-foreground'>{profile.school}在读</p>
-        <p class='max-w-lg text-base leading-relaxed text-muted-foreground'>
+        <p class='font-serif text-lg text-foreground/90'>{profile.school}在读</p>
+        <p class='max-w-lg text-[1.0625rem] leading-[1.85] text-muted-foreground'>
           我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
         </p>
-        <div class='mt-1 flex flex-wrap gap-3'>
+        <div class='mt-2 flex flex-wrap gap-3'>
           <a
             href='/blog'
-            class='inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:text-background hover:opacity-85'
+            class='inline-flex items-center gap-2 rounded bg-foreground px-4 py-2 text-sm font-medium text-background hover:text-background hover:opacity-85'
             data-astro-prefetch
           >
             阅读博客 <span aria-hidden='true'>→</span>
@@ -50,7 +50,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
           <a
             href={profile.githubUrl}
             rel='me'
-            class='inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2 text-sm font-medium'
+            class='inline-flex items-center gap-2 rounded border border-border bg-transparent px-4 py-2 text-sm font-medium hover:bg-muted hover:text-primary'
           >
             <Icon name='github' class='size-4' /> GitHub
           </a>
@@ -59,7 +59,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       <Image
         src={loadImage()}
         alt={config.logo.alt || '博客头像'}
-        class='aspect-[4/3] w-full max-h-72 rounded-2xl border object-cover shadow-md md:aspect-square'
+        class='rounded-card aspect-[4/3] w-full max-h-72 border border-border object-cover md:aspect-square'
         widths={[280, 480, 512]}
         sizes='(min-width: 768px) 280px, calc(100vw - 2rem)'
         loading='eager'
@@ -67,7 +67,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       />
     </section>
 
-    <div id='content' class='animate flex flex-col gap-y-9 pt-9'>
+    <div id='content' class='animate flex flex-col gap-y-16 pt-16'>
       {
         latestPosts.length > 0 && (
           <Section title='最新文章'>

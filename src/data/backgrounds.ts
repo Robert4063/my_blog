@@ -17,6 +17,7 @@ export const backgrounds = [
 export type Background = (typeof backgrounds)[number]
 
 export const sectionBackgrounds: Partial<Record<string, Background>> = {
+  about: 'map',
   archives: 'notebook',
   blog: 'notebook',
   docs: 'notebook',

@@ -19,7 +19,7 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
   <main class='mt-6 items-start gap-x-10 md:flex'>
     {/* Sidebar */}
     <aside
-      class='animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
+      class='animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-card'
       style='height:calc(100vh - 7rem);'
       id='sidebar'
     >
@@ -28,11 +28,11 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
     <div
       id='sidebar-shade'
       class='fixed top-0 start-0 w-full h-full'
-      style='display:none;background-color:#00000091;z-index:31'
+      style='display:none;background-color:hsl(var(--foreground) / 0.45);z-index:31'
     >
     </div>
 
-    <article data-pagefind-body class='min-w-0 grow'>
+    <article data-pagefind-body class='reading-measure min-w-0 grow'>
       {/* Content header */}
       <div id='content-header' class='animate'>
         <slot name='header' />
@@ -42,7 +42,7 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
       <div
         id='content'
         class={cn(
-          'max-w-none animate mt-8 md:min-w-[45ch] overflow-x-hidden',
+          'max-w-none animate mt-8 overflow-x-hidden',
           integ.typography.class
         )}
       >
@@ -51,9 +51,9 @@ const { meta, highlightColor, back = '/', ...props } = Astro.props
     </article>
   </main>
 
-  <div class='bottom mt-6 items-start gap-x-10 md:flex'>
+  <div class='bottom mt-10 items-start gap-x-10 md:flex'>
     {/* Bottom */}
-    <div class='flex-1 text-muted-foreground md:min-w-[50ch]'>
+    <div class='reading-measure flex-1 text-muted-foreground'>
       <slot name='bottom' />
     </div>
     <div class='min-w-48 basis-60'>
