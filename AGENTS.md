@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Git workflow
+
+After verifying repository changes, commit them, integrate them into `main`, and push `main` to `origin`.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
