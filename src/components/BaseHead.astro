@@ -30,27 +30,11 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.site
 <link rel='apple-touch-icon' sizes='180x180' href='/favicon/apple-touch-icon.png' />
 <link rel='manifest' href='/favicon/site.webmanifest' />
 
-{/* Font preloads (Greek Artistic Typography) */}
-<Font cssVariable='--font-hellenic-display' preload={[{ subset: 'latin', style: 'normal' }]} />
-<Font cssVariable='--font-hellenic-serif' preload={[{ subset: 'latin', style: 'normal' }]} />
-<Font cssVariable='--font-hellenic-sans' preload={[{ subset: 'latin', style: 'normal' }]} />
-<Font cssVariable='--font-hellenic-mono' />
+{/* Font preloads */}
+<Font cssVariable='--font-satoshi' preload={[{ subset: 'latin', style: 'normal' }]} />
 <style>
-  :root {
-    --font-display:
-      var(--font-hellenic-display), 'Cinzel', 'Noto Serif SC Variable', 'Songti SC', Georgia, serif;
-    --font-title:
-      var(--font-hellenic-serif), 'Cormorant Garamond', 'Noto Serif SC Variable', 'Songti SC',
-      'Noto Serif CJK SC', Georgia, serif;
-    --font-interface:
-      var(--font-hellenic-sans), 'GFS Neohellenic', 'PingFang SC', 'Hiragino Sans GB',
-      'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
-    --font-code:
-      var(--font-hellenic-mono), 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas,
-      monospace;
-  }
   body {
-    font-family: var(--font-interface);
+    font-family: var(--font-satoshi);
   }
 </style>
 

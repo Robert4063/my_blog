@@ -46,7 +46,7 @@ const projectIconSet: Record<string, IconsType> = {
         }
 
         return (
-          <div class='relative overflow-hidden rounded border border-border bg-card/85 backdrop-blur-sm transition-colors hover:border-gold/60 hover:bg-muted/80'>
+          <div class='relative overflow-hidden rounded-xl border'>
             {imagePath && (
               <Image
                 class='absolute end-0 z-0 m-0 h-full w-1/2 object-cover opacity-40'
@@ -69,7 +69,7 @@ const projectIconSet: Record<string, IconsType> = {
               )}
             >
               <a
-                class='font-hellenic-title line-clamp-1 font-semibold text-foreground no-underline transition-colors hover:text-primary'
+                class='line-clamp-1 font-medium text-foreground no-underline transition-colors'
                 href={project.links[0].href}
                 target='_blank'
               >

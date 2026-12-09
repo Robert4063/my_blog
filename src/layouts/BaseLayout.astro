@@ -1,13 +1,11 @@
 ---
-import { ThemeProvider } from 'astro-pure/components/basic'
+import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
-import SiteFooter from '@/components/SiteFooter.astro'
-import SiteHeader from '@/components/SiteHeader.astro'
 import config from '@/site-config'
 
-// Import shared Greek classical fonts & styles across every page
-import '@fontsource-variable/noto-serif-sc'
+// Import the global.css file here so that it is included on
+// all pages through the use of the <BaseLayout /> component.
 import '@/assets/styles/global.css'
 import '@/assets/styles/app.css'
 
@@ -39,29 +37,27 @@ const {
 
   <body
     {...props}
-    class:list={['page-background bg-background text-foreground', className]}
+    class:list={['page-background flex justify-center bg-background text-foreground', className]}
     data-background={background}
   >
     {
       highlightColor && (
         <div
           id='highlight-gradient'
-          class='pointer-events-none fixed start-0 top-0 z-0 h-screen w-full opacity-20'
+          class='pointer-events-none absolute start-0 top-0 z-0 h-screen w-full opacity-25'
           style={`background-image:linear-gradient(${highlightColor},transparent)`}
         />
       )
     }
-    <div class='relative z-10 flex min-h-[100dvh] w-full flex-col'>
-      <SiteHeader />
-      <div
-        id='main-container'
-        class='mx-auto flex w-full max-w-[74rem] flex-1 flex-col justify-between pt-8 sm:pt-12'
-      >
-        <div class='w-full flex-1'>
-          <slot />
-        </div>
-        <SiteFooter />
+    <div
+      id='main-container'
+      class='relative w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
+    >
+      <Header />
+      <div class='flex-1 w-full'>
+        <slot />
       </div>
+      <Footer />
     </div>
 
     {/* Set highlight color */}
@@ -70,7 +66,7 @@ const {
         --highlight-fg: color-mix(
           in srgb,
           var(--highlightColor) 40%,
-          hsl(var(--foreground) / var(--un-text-opacity, 1))
+          hsl(var(--foreground)/var(--un-text-opacity, 1))
         );
         color: var(--highlight-fg, hsl(var(--primary) / var(--un-text-opacity))) !important;
       }
@@ -81,9 +77,26 @@ const {
         ) !important;
       }
 
+      /* Extend safe area for some special screens
+       * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env
+       * https://webkit.org/blog/7929/designing-websites-for-iphone-x/
+       */
       #main-container {
-        padding-left: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left));
-        padding-right: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-right));
+        padding-top: env(safe-area-inset-top);
+        padding-left: calc(1rem + env(safe-area-inset-left));
+        padding-right: calc(1rem + env(safe-area-inset-right));
+      }
+      @media (min-width: 640px) {
+        #main-container {
+          padding-left: calc(1.75rem + env(safe-area-inset-left));
+          padding-right: calc(1.75rem + env(safe-area-inset-right));
+        }
+      }
+      @media (min-width: 1024px) {
+        #main-container {
+          padding-left: calc(2.5rem + env(safe-area-inset-left));
+          padding-right: calc(2.5rem + env(safe-area-inset-right));
+        }
       }
     </style>
   </body>

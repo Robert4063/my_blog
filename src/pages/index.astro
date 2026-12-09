@@ -24,61 +24,47 @@ const loadImage = images[imagePath]
 if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
-<PageLayout meta={{ title: '首页' }}>
+<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
   <main class='flex w-full flex-col items-center' data-pagefind-body>
     <section
       id='content-header'
-      class='animate mb-14 flex w-full flex-col items-center gap-y-6 text-center'
+      class='animate mb-10 flex w-full flex-col items-center gap-y-7 text-center'
     >
-      <div class='rounded-full border border-gold/50 p-1.5 shadow-sm'>
-        <Image
-          src={loadImage()}
-          alt={config.logo.alt || '博客头像'}
-          class='size-28 rounded-full border border-primary/25 object-cover'
-          widths={[112, 224]}
-          sizes='112px'
-          loading='eager'
-          fetchpriority='high'
-        />
-      </div>
-      <div class='flex flex-col items-center gap-y-3'>
+      <Image
+        src={loadImage()}
+        alt={config.logo.alt || '博客头像'}
+        class='size-28 rounded-full border object-cover p-1'
+        widths={[112, 224]}
+        sizes='112px'
+        loading='eager'
+        fetchpriority='high'
+      />
+      <div class='flex flex-col items-center gap-y-4'>
         <div class='flex flex-col items-center gap-1.5'>
-          <p class='font-hellenic-display text-xs font-medium uppercase tracking-[0.22em] text-gold'>
-            {profile.englishName}
-          </p>
-          <h1 class='font-hellenic-title text-4xl font-semibold tracking-wider text-foreground sm:text-5xl'>
-            {profile.name}
-          </h1>
+          <p class='font-medium text-primary'>{profile.englishName}</p>
+          <h1 class='text-3xl font-medium'>{profile.name}</h1>
         </div>
-        <div class='flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-muted-foreground'>
-          <p class='text-foreground/90'>
-            <span lang='en' class='font-hellenic-title text-base italic tracking-wide'
-              >{profile.school}</span
-            > 在读
-          </p>
-          <a
-            href={profile.githubUrl}
-            rel='me'
-            class='font-hellenic-display inline-flex items-center gap-2 text-xs tracking-[0.12em] uppercase text-primary hover:text-gold'
-          >
+        <div class='flex flex-wrap items-center justify-center gap-x-7 gap-y-3'>
+          <p class='text-foreground'><span lang='en'>{profile.school}</span> 在读</p>
+          <a href={profile.githubUrl} rel='me' class='inline-flex items-center gap-2'>
             <Icon name='github' class='size-4' /> GitHub
           </a>
         </div>
+        <span class='greek-meander-rule' aria-hidden='true'></span>
       </div>
-      <div class='greek-divider' aria-hidden='true'><span>❖</span></div>
-      <p class='font-hellenic-title max-w-xl text-base leading-[1.9] text-muted-foreground sm:text-lg'>
+      <p class='max-w-lg text-base leading-relaxed text-muted-foreground'>
         我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
       </p>
       <a
         href='/blog'
-        class='font-hellenic-title inline-flex items-center gap-2 rounded border border-gold/55 bg-primary px-6 py-2.5 text-sm font-medium tracking-[0.12em] text-card shadow-sm transition-all hover:border-gold hover:opacity-92'
+        class='inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background hover:text-background hover:opacity-85'
         data-astro-prefetch
       >
         阅读博客 <span aria-hidden='true'>→</span>
       </a>
     </section>
 
-    <div id='content' class='animate flex w-full flex-col gap-y-12 md:w-4/5 lg:w-5/6'>
+    <div id='content' class='animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
       {
         latestPosts.length > 0 && (
           <Section title='最新文章'>

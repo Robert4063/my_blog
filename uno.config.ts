@@ -78,22 +78,28 @@ const typographyConfig: TypographyOptions = {
         content: 'none'
       }
     }),
-    // Blockquote: Greek marble epigraph style
+    // Blockquote
     blockquote: {
       position: 'relative',
       overflow: 'hidden',
-      'font-family': 'var(--font-title)',
-      'font-style': 'normal',
-      'border-width': '0',
-      'border-inline-start': '2px solid hsl(var(--gold) / 1)',
-      'border-radius': `0 ${radius} ${radius} 0`,
-      'background-color': 'hsl(var(--card) / 0.85)',
-      'padding-block': '0.75rem',
-      'padding-inline': '1.35rem',
-      'box-shadow': 'none'
+      'border-width': '1px',
+      'border-inline-start-color': 'inherit',
+      'border-radius': `calc(1.5 * ${radius})`,
+      'padding-inline': '1.6rem',
+      'box-shadow': `0 5px 0 ${bgMuted}`,
+      ...(typographyCustom.blockquoteStyle === 'normal' && { 'font-style': 'normal' })
     },
     'blockquote::after': {
-      content: 'none'
+      color: fgMuted,
+      position: 'absolute',
+      content: '"”"',
+      top: '2.6rem',
+      right: '-1.4rem',
+      'font-size': '10rem',
+      'font-family':
+        '"Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif',
+      transform: 'rotate(-15deg)',
+      opacity: '0.1'
     },
     // Table
     table: { display: 'block', 'font-size': '.875em', 'overflow-x': 'auto' },
@@ -119,9 +125,8 @@ const typographyConfig: TypographyOptions = {
 }
 
 const themeColors = {
-  // Primary & Gold
+  // Primary
   primary: 'hsl(var(--primary) / <alpha-value>)',
-  gold: 'hsl(var(--gold) / <alpha-value>)',
   // Foreground & background
   foreground: 'hsl(var(--foreground) / <alpha-value>)',
   background: 'hsl(var(--background) / <alpha-value>)',

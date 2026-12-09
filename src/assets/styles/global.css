@@ -282,53 +282,40 @@ span.katex-display {
   }
 }
 
-/* [Greek Classical Ornaments — shared across BaseLayout & BlogBaseLayout] */
-.greek-meander-rule {
+/* A small meander detail shared by the homepage and both footer layouts. */
+:root {
+  --meander-ink: #9b6452;
+}
+
+html.dark {
+  --meander-ink: #c69c80;
+}
+
+.greek-meander-rule,
+#main-container > footer::before {
   display: block;
-  width: 100%;
-  height: 8px;
-  background-image: url('/images/greek-meander.svg');
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: 16px 8px;
-  opacity: 0.38;
+  inline-size: 4.5rem;
+  block-size: 0.45rem;
+  background-color: var(--meander-ink);
+  mask: url('/images/greek-meander.svg') center / 0.9rem 0.45rem repeat-x;
   pointer-events: none;
 }
 
-.dark .greek-meander-rule {
-  opacity: 0.46;
-  filter: brightness(1.3);
+#main-container > footer {
+  position: relative;
 }
 
-.greek-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  width: min(100%, 16rem);
-  color: hsl(var(--gold) / 0.88);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.25em;
-}
-
-.greek-divider::before,
-.greek-divider::after {
+#main-container > footer::before {
   content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(to right, transparent, hsl(var(--gold) / 0.55), transparent);
+  position: absolute;
+  inset-block-start: -0.85rem;
+  inset-inline: 0;
+  margin-inline: auto;
 }
 
-.font-hellenic-display {
-  font-family: var(--font-display);
-}
-
-.font-hellenic-title {
-  font-family: var(--font-title);
-}
-
-/* Greek TOC heading localization on non-blog CommonPage layouts */
-toc-heading > h2 {
-  font-family: var(--font-title);
+@media print, (forced-colors: active) {
+  .greek-meander-rule,
+  #main-container > footer::before {
+    display: none;
+  }
 }
