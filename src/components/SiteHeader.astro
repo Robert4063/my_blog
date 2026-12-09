@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-pure/user'
-import config, { profile } from '@/site-config'
+import { profile } from '@/site-config'
+import config from 'virtual:config'
 
 const pathname = Astro.url.pathname
 const menu = (config.header.menu ?? []).flatMap((item) =>
@@ -11,7 +12,7 @@ const menu = (config.header.menu ?? []).flatMap((item) =>
 <site-header class='site-header'>
   <div class='site-frame site-header-inner'>
     <a class='site-brand' href='/' aria-label={`${profile.name}的博客首页`}>
-      <img src='/favicon/favicon-32x32.png' alt='' width='32' height='32' />
+      <img src={config.favicon.href} alt='' width='32' height='32' />
       <span><strong>{profile.name}</strong><small lang='en'>{profile.englishName}</small></span>
     </a>
 
