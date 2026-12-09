@@ -45,7 +45,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
           <h1 class='text-3xl font-medium'>{profile.name}</h1>
         </div>
         <div class='flex flex-wrap items-center justify-center gap-x-7 gap-y-3'>
-          <p class='text-foreground'>{profile.school}在读</p>
+          <p class='text-foreground'><span lang='en'>{profile.school}</span> 在读</p>
           <a href={profile.githubUrl} rel='me' class='inline-flex items-center gap-2'>
             <Icon name='github' class='size-4' /> GitHub
           </a>

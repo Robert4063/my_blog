@@ -5,7 +5,7 @@ const githubHandle = 'Robert4063'
 export const profile = {
   name: '杨家辉',
   englishName: 'Jiahui Yang',
-  school: '华东师范大学',
+  school: 'East China Normal University',
   githubHandle,
   githubUrl: `https://github.com/${githubHandle}`
 }
