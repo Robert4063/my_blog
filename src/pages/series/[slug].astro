@@ -2,7 +2,6 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
 
 import { getBlogCollection } from 'astro-pure/server'
-import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import PostLink from '@/components/home/PostLink.astro'
 import { compareSeriesPosts } from '@/utils/blog-order'
@@ -16,36 +15,101 @@ export const getStaticPaths = (async () => {
     .filter(({ data }) => data.series && !data.draft)
     .sort(compareSeriesPosts)
 
-  return blogSeries.map(({ slug, title, background }) => ({
-    params: { slug },
-    props: { title, background, posts: posts.filter(({ data }) => data.series === slug) }
+  return blogSeries.map((series) => ({
+    params: { slug: series.slug },
+    props: { series, posts: posts.filter(({ data }) => data.series === series.slug) }
   }))
 }) satisfies GetStaticPaths
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
-const { title, background, posts } = Astro.props
+const { series, posts } = Astro.props
+const { title, topic, description, background } = series
 ---
 
-<PageLayout meta={{ title, description: `阅读《${title}》系列文章。` }} {background}>
-  <Button title='返回博客' href='/blog' variant='back' />
-  <main class='mx-auto mt-8 max-w-3xl sm:mt-12' data-pagefind-body>
-    <header id='content-header' class='animate border-b pb-6'>
-      <h1 class='text-3xl font-medium sm:text-4xl'>{title}</h1>
+<PageLayout meta={{ title, description }} {background}>
+  <main class='series-page' data-pagefind-body>
+    <a class='site-text-link' href='/blog' data-astro-prefetch>← 博客</a>
+    <header id='content-header' class='series-heading content-header'>
+      <div>
+        <p class='series-topic'>{topic}</p>
+        <h1>{title}</h1>
+        <p class='series-description'>{description}</p>
+      </div>
+      <img
+        src={`/images/backgrounds/${background}.webp`}
+        alt=''
+        width='320'
+        height='176'
+        fetchpriority='high'
+        decoding='async'
+      />
     </header>
-    <section id='content' class='animate mt-6' aria-label='系列文章'>
+
+    <section id='content' aria-label='系列文章'>
+      <div class='section-heading'>
+        <h2>目录</h2>
+        <span class='text-sm text-muted-foreground'>{posts.length} 篇文章</span>
+      </div>
       {
         posts.length ? (
-          <ol class='flex flex-col gap-3'>
+          <ol>
             {posts.map((post) => (
-              <li>
-                <PostLink {post} date={post.data.publishDate} />
-              </li>
+              <PostLink {post} date={post.data.publishDate} />
             ))}
           </ol>
         ) : (
-          <p class='text-muted-foreground'>第一篇文章发布后会收录在这里。</p>
+          <p class='mt-5 text-muted-foreground'>第一篇文章发布后会收录在这里。</p>
         )
       }
     </section>
   </main>
 </PageLayout>
+
+<style>
+  .series-page {
+    max-inline-size: 57rem;
+    margin-inline: auto;
+  }
+
+  .series-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(11rem, 31%);
+    align-items: center;
+    gap: 1.2rem 2rem;
+    margin-block-start: 1.05rem;
+    padding-block-end: 1.7rem;
+  }
+
+  .series-topic {
+    margin-block-end: 0.55rem;
+    color: var(--accent);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .series-description {
+    margin-block-start: 0.85rem;
+    color: var(--ink-muted);
+    font-size: 1.04rem;
+    line-height: 1.65;
+  }
+
+  .series-heading img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.85;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+  }
+
+  @media (max-width: 39rem) {
+    .series-heading {
+      grid-template-columns: 1fr;
+    }
+
+    .series-heading img {
+      max-block-size: 11rem;
+    }
+  }
+</style>

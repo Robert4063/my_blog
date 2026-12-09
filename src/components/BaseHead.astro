@@ -32,11 +32,6 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.site
 
 {/* Font preloads */}
 <Font cssVariable='--font-satoshi' preload={[{ subset: 'latin', style: 'normal' }]} />
-<style>
-  body {
-    font-family: var(--font-satoshi);
-  }
-</style>
 
 {/* Canonical URL */}
 <link rel='canonical' href={canonicalURL} />
@@ -47,7 +42,7 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.site
 <meta content={config.author} name='author' />
 
 {/* Theme Color */}
-<meta content='#17384a' name='theme-color' />
+<meta content='#f7f6f2' name='theme-color' />
 <meta name='color-scheme' content='light dark' />
 
 {/* Open Graph / Facebook */}

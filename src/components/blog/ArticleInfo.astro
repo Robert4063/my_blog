@@ -22,12 +22,10 @@ const shareLinks = {
     url: `https://bsky.app/intent/compose?${new URLSearchParams({ text: `${title}\n${url}` })}`
   }
 }
-const buttonClass =
-  'grid size-9 cursor-pointer place-items-center rounded-lg bg-muted hover:bg-card'
 ---
 
 <section
-  class='flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4'
+  class='flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border bg-card p-4'
   aria-label='文章信息'
 >
   <div>
@@ -35,11 +33,16 @@ const buttonClass =
     <FormattedDate class='ms-2 text-sm' date={publishDate} />
   </div>
   <div class='flex items-center gap-2'>
-    <button type='button' class={buttonClass} aria-label='复制文章链接' data-article-url={url}>
+    <button
+      type='button'
+      class='site-icon-button cursor-pointer'
+      aria-label='复制文章链接'
+      data-article-url={url}
+    >
       <Icon class='size-5' name='link' />
     </button>
     <details class='relative'>
-      <summary class={buttonClass} aria-label='显示文章二维码'>
+      <summary class='site-icon-button cursor-pointer' aria-label='显示文章二维码'>
         <Icon class='size-5' name='qrcode' />
       </summary>
       <QRCode
@@ -50,7 +53,7 @@ const buttonClass =
     {
       config.content.share.map((network) => (
         <a
-          class={buttonClass}
+          class='site-icon-button cursor-pointer'
           href={shareLinks[network].url}
           aria-label={`分享到 ${shareLinks[network].label}`}
           target='_blank'
