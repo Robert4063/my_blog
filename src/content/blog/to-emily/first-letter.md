@@ -1,5 +1,5 @@
 ---
-title: '第一封信'
+title: '致艾米丽：第一封信'
 description: '这是我第一次给你写信。'
 publishDate: '2026-12-09'
 series: to-emily
