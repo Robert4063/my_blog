@@ -48,7 +48,7 @@ const linkEditPage = `${repositoryUrl}/edit/main/public/links.json`
   <FriendList list={recommended} />
 
   <h2 id='apply-links'>交换友链</h2>
-  <dl class='exchange-details not-prose grid grid-cols-[auto_1fr] gap-x-3 gap-y-2'>
+  <dl class='not-prose grid grid-cols-[auto_1fr] gap-x-3 gap-y-2 border-s-4 ps-4'>
     {
       applyTip.map(({ name, val }) => (
         <>
@@ -73,13 +73,6 @@ const linkEditPage = `${repositoryUrl}/edit/main/public/links.json`
     >。
   </p>
 </PageLayout>
-
-<style>
-  .exchange-details {
-    padding-block: 0.75rem;
-    border-block: 1px solid var(--rule);
-  }
-</style>
 
 <script>
   import { showToast } from 'astro-pure/utils'

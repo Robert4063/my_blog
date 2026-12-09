@@ -20,7 +20,7 @@ export const theme: ThemeUserConfig = {
   /** Description metadata for your website. Can be used in page metadata. */
   description: `${profile.name}的个人博客，记录人工智能、软件系统与数据管理的学习笔记和项目实践。`,
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
-  favicon: '/favicon/jy-greek.png',
+  favicon: '/favicon/favicon.ico',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */
   socialCard: '/images/social-card.png',
   /** Specify the default language for this site. */
@@ -65,6 +65,10 @@ export const theme: ThemeUserConfig = {
     // Year format
     year: `© ${new Date().getFullYear()}`,
     // year: `© 2019 - ${new Date().getFullYear()}`,
+    links: [
+      { title: '归档', link: '/archives', pos: 1 },
+      { title: '站点条款', link: '/terms', pos: 2 }
+    ],
     /** Enable displaying a “Astro & Pure theme powered” link in your site’s footer. */
     credits: true,
     /** Optional details about the social media accounts for this site. */

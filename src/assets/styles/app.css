@@ -1,290 +1,48 @@
-/* The HSL channels also feed Astro Pure's color utilities. */
+/* Theme */
 :root {
-  --background: 41.54 39.39% 93.53%;
-  --card: 45 57.14% 97.25%;
-  --foreground: 96 6.85% 14.31%;
-  --muted-foreground: 73.33 4.86% 36.27%;
-  --border: 38.18 22% 80.39%;
-  --primary: 11.07 48.82% 41.37%;
-  --muted: 40 33.33% 89.41%;
-  --input: 34.62 10.24% 50.2%;
-  --ring: var(--primary);
-  --primary-contrast: var(--card);
-  --radius: 0.375rem;
-  --text-small: 0.875rem;
-  --paper: hsl(var(--background));
-  --sheet: hsl(var(--card));
-  --ink: hsl(var(--foreground));
-  --ink-muted: hsl(var(--muted-foreground));
-  --accent: hsl(var(--primary));
-  --rule: hsl(var(--border));
-  --wash: hsl(var(--muted));
-  --control-rule: hsl(var(--input));
-  --code-surface: var(--sheet);
-  --un-default-border-color: var(--rule);
-  color-scheme: light;
-  scroll-padding-block-start: 5.5rem;
-}
+  /* Primary */
+  --primary: 200 29% 45%;
+  /* Foreground */
+  --foreground: 240 10% 3.9%;
+  --muted-foreground: 240 3.8% 28.1%;
+  /* Background */
+  --background: 210 33% 99%;
+  --muted: 240 4.8% 96%;
+  --card: 0 0% 90%;
 
+  /* Basic */
+  --border: 240 5.9% 88%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+  --radius: 0.5rem;
+}
+.dark {
+  /* Primary */
+  --primary: 195 95% 85%;
+  /* Foreground */
+  --foreground: 0 0% 98%;
+  --muted-foreground: 240 5% 74.9%;
+  /* Background */
+  --background: 240 20.54% 5.2%;
+  --muted: 240 5.9% 13%;
+  --card: 240 3.7% 24.9%;
+
+  /* Basic */
+  --border: 240 3.7% 22.9%;
+  --input: 240 3.7% 17.9%;
+  --ring: 240 4.9% 83.9%;
+}
+:root {
+  --un-default-border-color: hsl(var(--border) / 1);
+}
 html.dark {
-  --background: 45 6.67% 11.76%;
-  --card: 40 7.89% 14.9%;
-  --foreground: 37.89 35.85% 89.61%;
-  --muted-foreground: 35.56 16.56% 68.04%;
-  --border: 36 10.49% 28.04%;
-  --primary: 15 55.7% 69.02%;
-  --muted: 36 10.64% 18.43%;
-  --input: 32.57 15.84% 56.67%;
-  --primary-contrast: var(--background);
-  --code-surface: var(--paper);
   color-scheme: dark;
 }
 
-body {
-  color: var(--ink);
-  background: var(--paper);
-}
-
-body.reading-page {
-  background: var(--sheet);
-}
-
+/* Global */
 a {
   transition: color 0.2s ease;
-}
-
-a:hover {
-  color: var(--accent);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-::selection {
-  color: var(--ink);
-  background: hsl(var(--primary) / 0.22);
-}
-
-time {
-  font-variant-numeric: tabular-nums;
-}
-
-.site-skip-link {
-  position: fixed;
-  inset-block-start: 0.75rem;
-  inset-inline-start: max(1rem, env(safe-area-inset-left));
-  z-index: 70;
-  padding: 0.55rem 0.9rem;
-  color: hsl(var(--primary-contrast));
-  background: var(--accent);
-  border-radius: var(--radius);
-  transform: translateY(-160%);
-}
-
-.site-skip-link:is(:focus, :hover) {
-  transform: translateY(0);
-  color: hsl(var(--primary-contrast));
-}
-
-.site-icon-button {
-  display: inline-flex;
-  min-block-size: 2.75rem;
-  min-inline-size: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  color: var(--ink);
-}
-
-.site-icon-button:hover,
-.site-icon-button[aria-expanded='true'] {
-  border-color: var(--rule);
-  background: var(--wash);
-  color: var(--accent);
-}
-
-.site-text-link {
-  color: var(--accent);
-  font-size: var(--text-small);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.site-text-link:hover {
-  text-decoration-thickness: 2px;
-}
-
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.6rem;
-}
-
-.tag-chip {
-  display: inline-flex;
-  min-block-size: 2rem;
-  align-items: center;
-  gap: 0.5rem;
-  padding-inline: 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--sheet);
-  color: var(--ink);
-  font-size: var(--text-small);
-  overflow-wrap: anywhere;
-}
-
-.tag-chip:is(:hover, [aria-current]) {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.tag-count {
-  padding-inline-start: 0.45rem;
-  border-inline-start: 1px solid var(--rule);
-  color: var(--ink-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.topic-mark {
-  display: inline-block;
-  inline-size: 0.48rem;
-  block-size: 0.48rem;
-  margin-inline-end: 0.4em;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  vertical-align: 0.07em;
-}
-
-.topic-mark[data-topic='哲学'] {
-  border-radius: 1px;
-  background: var(--accent);
-}
-
-.site-index #content-header h1 {
-  overflow-wrap: anywhere;
-  text-wrap: pretty;
-}
-
-.index-current-tag {
-  color: var(--accent);
-  font-size: 0.8em;
-}
-
-.index-rows .post-preview > a {
-  border: 0;
-  border-block-end: 1px solid var(--rule);
-  border-radius: 0;
-  background: transparent;
-  overflow-wrap: anywhere;
-}
-
-.index-rows .post-preview time {
-  color: var(--ink-muted);
-}
-
-.index-rows .post-preview .tag-list a {
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--sheet);
-  color: var(--ink);
-}
-
-.index-rows .post-preview .tag-list a:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-.reading-page article #content {
-  min-inline-size: 0;
-  overflow: visible;
-}
-
-.reading-page article #content :not(pre) > code {
-  overflow-wrap: anywhere;
-}
-
-.reading-page article :is(h1, h2, h3, h4) {
-  overflow-wrap: anywhere;
-}
-
-.reading-page article :is(figcaption, caption) {
-  color: var(--ink-muted);
-}
-
-.table-scroll {
-  display: block;
-  max-inline-size: 100%;
-  margin-block: 1.15rem;
-  overflow-x: auto;
-}
-
-.table-scroll > table {
-  margin-block: 0;
-}
-
-.reading-page #sidebar-btn,
-.reading-page #to-top-btn {
-  border-color: var(--rule);
-  background: var(--sheet);
-}
-
-.aside {
-  border-radius: var(--radius);
-}
-
-.aside > .aside-container {
-  border-inline-start-width: 3px;
-}
-
-.aside > .aside-container > p {
-  color: var(--aside-label, var(--accent));
-}
-
-.aside-tip { --aside-label: #454799; }
-.aside-caution { --aside-label: #735418; }
-.aside-danger { --aside-label: #963152; }
-.dark .aside-tip { --aside-label: #bcbcff; }
-.dark .aside-caution { --aside-label: #f3cb82; }
-.dark .aside-danger { --aside-label: #f2a5bd; }
-
-/* Keep the theme's original scrollspy and link targets. */
-toc-heading a.toc-item {
-  display: block;
-  overflow: visible;
-  overflow-wrap: anywhere;
-  -webkit-line-clamp: unset;
-  color: var(--ink-muted);
-}
-
-toc-heading a.toc-item:is(:hover, .highlight) {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-
-toc-heading .highlight-bg-translucent {
-  border-radius: var(--radius);
-  background: var(--wash);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate {
-    opacity: 1 !important;
-    animation: none !important;
-  }
-
-  .site-header,
-  .site-header *,
-  .post-preview *,
-  #action-buttons,
-  #action-buttons * {
-    transition-duration: 0.01ms !important;
+  &:hover {
+    color: hsl(var(--primary) / var(--un-text-opacity, 1));
   }
 }

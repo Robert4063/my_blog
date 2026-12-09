@@ -12,7 +12,7 @@ const meta = {
 
 <PageLayout {meta}>
   <Button title='返回' href='/blog' variant='back' />
-  <main class='search-area mt-6 lg:mt-10'>
+  <main class='mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
       <h1 class='mb-6 text-3xl font-medium'>搜索</h1>
     </div>
@@ -31,42 +31,3 @@ const meta = {
     </div>
   </main>
 </PageLayout>
-
-<style>
-  .search-area :global(#site-search) {
-    --pagefind-ui-primary: var(--accent);
-    --pagefind-ui-text: var(--ink);
-    --pagefind-ui-background: var(--sheet);
-    --pagefind-ui-border: var(--control-rule);
-    --pagefind-ui-tag: var(--wash);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: var(--radius);
-  }
-
-  .search-area :global(.pagefind-ui__search-input::placeholder) {
-    color: var(--ink-muted);
-    opacity: 1;
-  }
-
-  .search-area :global(.pagefind-ui__form:focus-within .pagefind-ui__search-input) {
-    border-color: var(--accent);
-  }
-
-  .search-area :global(.pagefind-ui__result) {
-    border-color: var(--rule);
-  }
-
-  .search-area :global(.pagefind-ui__result-link) {
-    overflow-wrap: anywhere;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .search-area :global(.pagefind-ui__result mark) {
-    background: var(--wash);
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-  }
-</style>

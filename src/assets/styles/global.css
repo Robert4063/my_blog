@@ -33,12 +33,12 @@
 
 /* [Katex] */
 span.katex-display {
-  max-inline-size: 100%;
-  overflow: auto hidden;
+  overflow-y: scroll;
   padding: 0.5rem;
 }
 .katex-html {
-  overflow: visible;
+  overflow: auto hidden;
+  padding: 3px;
 }
 .katex-html .base {
   margin-block: 0;
@@ -55,11 +55,8 @@ span.katex-display {
 .astro-code {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
-  max-inline-size: 100%;
-  min-inline-size: 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background-color: var(--code-surface) !important;
+  border-radius: 0.75rem;
+  background-color: hsl(var(--muted) / var(--un-bg-opacity, 1)) !important;
   display: flex;
   flex-direction: column;
 
@@ -70,7 +67,7 @@ span.katex-display {
     padding-bottom: 0.85rem;
     padding-inline: 0;
     background: none;
-    overflow-x: auto;
+    overflow-x: scroll;
     & code {
       display: block;
       width: fit-content;
@@ -86,7 +83,7 @@ span.katex-display {
         bottom: 0;
         content: '';
         display: block;
-        background-color: var(--code-surface);
+        background-color: hsl(var(--muted) / var(--un-bg-opacity, 1));
         z-index: 1;
       }
       & .line {
@@ -95,8 +92,8 @@ span.katex-display {
           position: sticky;
           content: counter(step);
           counter-increment: step;
-          color: var(--ink-muted);
-          background-color: var(--code-surface);
+          color: hsl(var(--muted-foreground) / 0.6);
+          background-color: hsl(var(--muted) / var(--un-bg-opacity, 1));
           inset-inline-start: 0;
           justify-content: end;
           display: inline-flex;
@@ -115,11 +112,7 @@ span.katex-display {
 }
 .dark {
   .astro-code pre span {
-    color: var(--shiki-dark, var(--ink)) !important;
-  }
-
-  .astro-code pre span[style*='--shiki-dark:#6a737d' i] {
-    color: var(--ink-muted) !important;
+    color: var(--shiki-dark) !important;
   }
 }
 
@@ -159,7 +152,7 @@ span.katex-display {
     right: 0.75rem;
     user-select: none;
     & .success::before {
-      content: '已复制';
+      content: 'Copied!';
       position: absolute;
       right: 100%;
       top: 0;
@@ -189,16 +182,6 @@ span.katex-display {
     & button.copy {
       opacity: 1;
     }
-    & .language {
-      opacity: 0;
-    }
-  }
-
-  @media (hover: none) {
-    & button.copy {
-      opacity: 1;
-    }
-
     & .language {
       opacity: 0;
     }
@@ -244,7 +227,7 @@ span.katex-display {
     margin: 0;
     border-top: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
     & .desc::before {
-      content: '收起';
+      content: 'Collapse';
     }
     & svg {
       transition: transform 0.2s ease;
@@ -260,7 +243,7 @@ span.katex-display {
       margin: 0.5rem;
       border: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
       & .desc::before {
-        content: '展开全部';
+        content: 'Show all';
       }
       & svg {
         transform: rotate(0deg);
@@ -278,7 +261,7 @@ span.katex-display {
       background: linear-gradient(
         to bottom,
         transparent 0%,
-        var(--code-surface) 60%
+        hsl(var(--muted) / var(--un-bg-opacity, 1)) 60%
       );
     }
   }

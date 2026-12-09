@@ -1,24 +1,22 @@
 ---
-import { ThemeProvider } from 'astro-pure/components/basic'
+import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
-import SiteFooter from '@/components/SiteFooter.astro'
-import SiteHeader from '@/components/SiteHeader.astro'
 import config from '@/site-config'
 
+// Import the global.css file here so that it is included on
+// all pages through the use of the <BaseLayout /> component.
 import '@/assets/styles/global.css'
 import '@/assets/styles/app.css'
 
 interface Props {
   meta: SiteMeta
-  class?: string
-  reading?: boolean
+  highlightColor?: string
 }
 
 const {
   meta: { articleDate, description = config.description, ogImage, title },
-  class: className,
-  reading = false,
+  highlightColor,
   ...props
 } = Astro.props
 ---
@@ -29,23 +27,48 @@ const {
     <ThemeProvider />
   </head>
 
-  <body
-    {...props}
-    class:list={['flex justify-center text-foreground', className, { 'reading-page': reading }]}
-  >
-    <a class='site-skip-link' href='#main-content'>跳到正文</a>
+  <body class='flex justify-center bg-background text-foreground' {...props}>
+    <a
+      class='sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-60 focus:rounded-lg focus:border focus:bg-background focus:px-3 focus:py-2'
+      href='#main-content'>跳到正文</a
+    >
+    {
+      highlightColor && (
+        <div
+          id='highlight-gradient'
+          class='pointer-events-none absolute start-0 top-0 z-0 h-screen w-full opacity-25'
+          style={`background-image:linear-gradient(${highlightColor},transparent)`}
+        />
+      )
+    }
     <div
       id='main-container'
-      class='relative w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
+      class='w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
     >
-      <SiteHeader legacy />
+      <Header />
       <div id='main-content' class='flex-1 w-full' tabindex='-1'>
         <slot />
       </div>
-      <SiteFooter legacy />
+      <Footer />
     </div>
 
-    <style>
+    {/* Set highlight color */}
+    <style define:vars={{ highlightColor }}>
+      :global(.highlight) {
+        --highlight-fg: color-mix(
+          in srgb,
+          var(--highlightColor) 40%,
+          hsl(var(--foreground)/var(--un-text-opacity, 1))
+        );
+        color: var(--highlight-fg, hsl(var(--primary) / var(--un-text-opacity))) !important;
+      }
+      :global(.highlight-bg) {
+        background-color: var(
+          --highlightColor,
+          hsl(var(--primary) / var(--un-text-opacity))
+        ) !important;
+      }
+
       /* Extend safe area for some special screens
        * https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/env
        * https://webkit.org/blog/7929/designing-websites-for-iphone-x/

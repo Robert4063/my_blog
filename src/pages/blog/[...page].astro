@@ -2,10 +2,10 @@
 import type { GetStaticPaths, Page } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 
-import { Paginator } from 'astro-pure/components/pages'
+import { Paginator, PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection } from 'astro-pure/server'
-import PageLayout from '@/layouts/BlogBaseLayout.astro'
-import BlogPostPreview from '@/components/blog/BlogPostPreview.astro'
+import { Button, Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
 import SeriesList from '@/components/blog/SeriesList.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
 import { getBlogTagsWithCount } from '@/utils/blog-tags'
@@ -51,68 +51,61 @@ const paginationProps = {
 ---
 
 <PageLayout {meta}>
-  <main>
-    <header class='content-header'>
-      <h1 class='page-title'>博客</h1>
-      <div class='index-tools'>
-        <p>共 {page.total} 篇文章，按时间由近到远。</p>
-        <nav aria-label='浏览文章'>
-          <a class='site-text-link' href='/archives' data-astro-prefetch>按年份归档</a>
-          <a class='site-text-link' href='/tags' data-astro-prefetch>按标签浏览</a>
-          <a class='site-text-link' href='#article-series'>按系列阅读</a>
-        </nav>
-      </div>
-    </header>
+  <Button title='返回' href='/' variant='back' />
+  <main class='mt-6 lg:mt-10'>
+    <div id='content-header' class='animate'>
+      <h1 class='mb-6 mt-6 text-3xl font-medium sm:mt-10'>博客</h1>
+    </div>
 
-    <div class='blog-index'>
-      <section aria-labelledby='article-list-title'>
-        <div class='section-heading'>
-          <h2 id='article-list-title'>文章列表</h2>
-          {
-            page.lastPage > 1 && (
-              <span class='index-meta'>
-                第 {page.currentPage} / {page.lastPage} 页
-              </span>
-            )
-          }
+    <div class='grid gap-y-16 sm:grid-cols-[3fr_1fr] sm:gap-x-8'>
+      <section id='content' class='animate min-w-0' aria-label='文章列表'>
+        <div class='mb-3 flex flex-wrap justify-between gap-2 text-sm sm:mb-5'>
+          <div class='text-muted-foreground'>
+            <span>共 {page.total} 篇文章，按时间由近到远。</span>
+            {page.lastPage > 1 && <span>第 {page.currentPage} / {page.lastPage} 页</span>}
+          </div>
+          <nav class='flex flex-wrap gap-x-3' aria-label='浏览文章'>
+            <a href='/archives' data-astro-prefetch>按年份归档</a>
+            <a href='/tags' data-astro-prefetch>按标签浏览</a>
+            <a href='#article-series'>按系列阅读</a>
+          </nav>
         </div>
         {
           page.data.length > 0 ? (
-            <ul>
-              {page.data.map((post) => (
-                <BlogPostPreview {post} />
-              ))}
+            <ul class='flex flex-col gap-y-4 text-start'>
+              {page.data.map((post) => <PostPreview {post} detailed />)}
             </ul>
           ) : (
-            <p class='mt-5'>暂无文章。</p>
+            <p>暂无文章。</p>
           )
         }
-        <div class='list-pagination'><Paginator {...paginationProps} /></div>
+        <Paginator {...paginationProps} />
       </section>
 
-      <aside class='blog-rail'>
+      <aside id='sidebar' class='animate flex flex-col gap-y-8'>
         <section id='article-series' aria-labelledby='article-series-title'>
-          <div class='section-heading'><h2 id='article-series-title'>阅读系列</h2></div>
+          <h2 id='article-series-title' class='mb-4 flex items-center text-lg font-medium'>
+            阅读系列
+          </h2>
           <SeriesList />
         </section>
         {
           uniqueTags.length > 0 && (
             <section aria-labelledby='article-tags-title'>
-              <div class='section-heading'>
-                <h2 id='article-tags-title'>标签</h2>
-                <a class='site-text-link' href='/tags' data-astro-prefetch>
-                  全部标签 →
-                </a>
-              </div>
-              <ul class='tag-list'>
-                {uniqueTags.slice(0, 12).map((tag) => (
+              <h2 id='article-tags-title' class='mb-4 flex items-center text-lg font-medium'>
+                <Icon name='tag-2' class='me-2' />
+                标签
+              </h2>
+              <ul class='flex flex-wrap gap-2'>
+                {uniqueTags.slice(0, 50).map((tag) => (
                   <li>
-                    <a class='tag-chip' href={`/tags/${tag}`}>
-                      {tag}
-                    </a>
+                    <Button title={tag} href={`/tags/${tag}`} variant='pill' />
                   </li>
                 ))}
               </ul>
+              <span class='mt-4 block sm:text-end'>
+                <a href='/tags' data-astro-prefetch>全部标签 →</a>
+              </span>
             </section>
           )
         }
@@ -120,26 +113,3 @@ const paginationProps = {
     </div>
   </main>
 </PageLayout>
-
-<style>
-  .blog-index,
-  .blog-rail {
-    display: grid;
-    align-items: start;
-    gap: clamp(2.6rem, 5.8vw, 4.8rem);
-  }
-
-  .blog-rail {
-    gap: 2rem;
-  }
-
-  .blog-rail .tag-list {
-    margin-block-start: 1rem;
-  }
-
-  @media (min-width: 52rem) {
-    .blog-index {
-      grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr);
-    }
-  }
-</style>

@@ -20,7 +20,7 @@ const meta = {
 <PageLayout {meta}>
   <Button title='返回' href='/blog' variant='back' />
 
-  <main class='site-index mt-6 lg:mt-10'>
+  <main class='mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
       <h1 class='mb-6 text-3xl font-medium'>归档</h1>
     </div>
@@ -30,12 +30,15 @@ const meta = {
     <section id='content' class='animate' aria-label='博客文章归档列表'>
       {
         allPostsByYear.map(([year, posts]) => (
-          <div class='archive-year'>
-            <div class='archive-heading'>
-              <h2><samp>{year}</samp></h2>
-              <p>共 {posts.length} 篇文章</p>
-            </div>
-            <ul class='index-rows flex flex-col text-start'>
+          <div class='relative mt-20'>
+            <h2
+              class='absolute -start-6 -top-16 z-0 text-9xl font-bold text-transparent opacity-12 dark:opacity-25'
+              style='-webkit-text-stroke-width:2px;-webkit-text-stroke-color:hsl(var(--foreground)/var(--un-text-opacity))'
+            >
+              <samp>{year}</samp>
+            </h2>
+            <p class='px-5 text-muted-foreground'>共 {posts.length} 篇文章</p>
+            <ul class='flex flex-col text-start'>
               {posts.map((p) => (
                 <PostPreview post={p} class='border-0 bg-transparent py-2' />
               ))}
@@ -46,29 +49,3 @@ const meta = {
     </section>
   </main>
 </PageLayout>
-
-<style>
-  .archive-year + .archive-year {
-    margin-block-start: 2.5rem;
-  }
-
-  .archive-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.45rem 1rem;
-    padding-block-end: 0.5rem;
-    border-block-end: 1px solid var(--rule);
-  }
-
-  .archive-heading h2 {
-    color: var(--accent);
-    font-size: clamp(1.55rem, 3vw, 2.25rem);
-    font-weight: 600;
-  }
-
-  .archive-heading p {
-    color: var(--ink-muted);
-    font-size: var(--text-small);
-  }
-</style>

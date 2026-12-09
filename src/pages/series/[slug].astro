@@ -1,10 +1,10 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
 
+import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection } from 'astro-pure/server'
 import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import PostLink from '@/components/home/PostLink.astro'
 import { compareSeriesPosts } from '@/utils/blog-order'
 
 import { blogSeries } from '../../data/series'
@@ -28,19 +28,15 @@ const { title, posts } = Astro.props
 
 <PageLayout meta={{ title, description: `阅读《${title}》系列文章。` }}>
   <Button title='返回博客' href='/blog' variant='back' />
-  <main class='site-index mx-auto mt-8 max-w-3xl sm:mt-12' data-pagefind-body>
-    <header id='content-header' class='animate border-b pb-6'>
-      <h1 class='text-3xl font-medium sm:text-4xl'>{title}</h1>
+  <main class='mt-6 lg:mt-10' data-pagefind-body>
+    <header id='content-header' class='animate'>
+      <h1 class='mb-6 text-3xl font-medium'>{title}</h1>
     </header>
-    <section id='content' class='animate mt-4' aria-label='系列文章'>
+    <section id='content' class='animate' aria-label='系列文章'>
       {
         posts.length ? (
-          <ol>
-            {posts.map((post) => (
-              <li>
-                <PostLink {post} date={post.data.publishDate} catalogue />
-              </li>
-            ))}
+          <ol class='flex flex-col gap-y-3 text-start'>
+            {posts.map((post) => <PostPreview {post} />)}
           </ol>
         ) : (
           <p class='text-muted-foreground'>第一篇文章发布后会收录在这里。</p>

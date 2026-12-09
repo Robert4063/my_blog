@@ -28,7 +28,7 @@ type Props = {
 }
 
 const { title = true, class: className, ...props } = Astro.props
-const pathname = Astro.url.pathname
+const pathname = Astro.url.pathname.replace(/\/$/, '')
 ---
 
 <docs-toc class={cn('not-prose', className)} {...props}>
@@ -45,8 +45,19 @@ const pathname = Astro.url.pathname
                 const href = `/docs/${doc.id}`
                 const selected = href === pathname
                 return (
-                  <li class='docs-item'>
-                    <a {href} aria-current={selected ? 'page' : undefined}>{doc.data.title}</a>
+                  <li
+                    class:list={[
+                      'docs-item flex relative ms-2 px-3 py-1 text-foreground/75 transition-all rounded-2xl',
+                      { 'docs-hl': selected }
+                    ]}
+                  >
+                    <a
+                      class='min-w-0 flex-1 break-words hover:text-foreground'
+                      {href}
+                      aria-current={selected ? 'page' : undefined}
+                    >
+                      {doc.data.title}
+                    </a>
                   </li>
                 )
               })}
@@ -58,23 +69,26 @@ const pathname = Astro.url.pathname
 </docs-toc>
 
 <style>
-  .docs-item a {
+  docs-toc .docs-item::before {
+    content: '';
     display: block;
-    padding: 0.3rem 0.72rem;
-    border-inline-start: 1px solid var(--rule);
-    color: var(--ink-muted);
-    overflow-wrap: anywhere;
+    position: absolute;
+    top: 5%;
+    bottom: 5%;
+    left: -0.5rem;
+    width: 2px;
+    background-color: hsl(var(--input) / var(--un-bg-opacity));
   }
 
-  .docs-item a:is(:hover, [aria-current='page']) {
-    border-inline-start-color: var(--accent);
-    background: var(--wash);
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-
-  .docs-item a[aria-current='page'] {
+  docs-toc .docs-item.docs-hl {
+    background-color: hsl(var(--muted) / var(--un-bg-opacity));
     font-weight: 500;
+    & a {
+      color: hsl(var(--primary) / var(--un-text-opacity));
+    }
+
+    &::before {
+      background-color: hsl(var(--primary) / var(--un-bg-opacity));
+    }
   }
 </style>

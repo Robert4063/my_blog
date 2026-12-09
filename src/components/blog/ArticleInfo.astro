@@ -11,6 +11,8 @@ interface Props {
 
 const { title, publishDate, image } = Astro.props
 const url = new URL(Astro.url.pathname, Astro.site).href
+const actionClass =
+  'group rounded-full bg-muted p-1 text-muted-foreground transition-colors hover:text-primary sm:p-1.5'
 const shareLinks = {
   weibo: {
     label: '微博',
@@ -25,46 +27,71 @@ const shareLinks = {
 ---
 
 <section
-  class='flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border bg-card p-4'
+  class='relative flex flex-col gap-y-2 rounded-xl border px-3 py-2 sm:px-4 sm:py-3'
   aria-label='文章信息'
 >
-  <div>
-    <a class='font-medium text-foreground hover:text-primary' href='/about'>{config.author}</a>
-    <FormattedDate class='ms-2 text-sm' date={publishDate} />
+  <div class='flex flex-col'>
+    <div class='font-medium text-foreground'>{title}</div>
+    <div class='line-clamp-1 text-sm'>{url}</div>
   </div>
-  <div class='flex items-center gap-2'>
-    <button
-      type='button'
-      class='site-icon-button cursor-pointer'
-      aria-label='复制文章链接'
-      data-article-url={url}
-    >
-      <Icon class='size-5' name='link' />
-    </button>
-    <details class='relative'>
-      <summary class='site-icon-button cursor-pointer' aria-label='显示文章二维码'>
+  <div class='flex flex-wrap gap-x-5 gap-y-1 sm:gap-x-8'>
+    <div class='flex gap-x-2 sm:flex-col'>
+      <span>作者</span>
+      <a class='text-sm text-foreground max-sm:place-self-center' href='/about'>{config.author}</a>
+    </div>
+    <div class='flex gap-x-2 sm:flex-col'>
+      <span>发布时间</span>
+      <FormattedDate class='text-sm text-foreground max-sm:place-self-center' date={publishDate} />
+    </div>
+  </div>
+  <div class='relative'>
+    <div class='flex flex-row gap-3'>
+      <button
+        type='button'
+        class={actionClass}
+        aria-label='复制文章链接'
+        data-article-url={url}
+      >
+        <Icon class='size-5' name='link' />
+      </button>
+      <button
+        type='button'
+        class={actionClass}
+        id='get-qrcode'
+        aria-label='显示文章二维码'
+        aria-controls='qrcode-container'
+        aria-expanded='false'
+      >
         <Icon class='size-5' name='qrcode' />
-      </summary>
-      <QRCode
-        class='absolute end-0 top-full z-10 mt-2 box-content w-40 rounded-lg border bg-white p-3'
-        content={url}
-      />
-    </details>
-    {
-      config.content.share.map((network) => (
-        <a
-          class='site-icon-button cursor-pointer'
-          href={shareLinks[network].url}
-          aria-label={`分享到 ${shareLinks[network].label}`}
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          <Icon class='size-5' name={network} />
-        </a>
-      ))
-    }
+      </button>
+      {
+        config.content.share.map((network) => (
+          <a
+            class={actionClass}
+            href={shareLinks[network].url}
+            aria-label={`分享到 ${shareLinks[network].label}`}
+            target='_blank'
+            rel='noopener noreferrer'
+          >
+            <Icon class='size-5' name={network} />
+          </a>
+        ))
+      }
+    </div>
+    <QRCode
+      class='pointer-events-none absolute z-10 -mt-2 box-content max-h-0 max-w-44 overflow-hidden rounded-xl border bg-muted p-4 opacity-0 transition-all duration-300 ease-in-out'
+      content={url}
+    />
   </div>
 </section>
+
+<style>
+  #qrcode-container.expanded {
+    max-height: 11rem;
+    transform: translateY(6px);
+    opacity: 1;
+  }
+</style>
 
 <script>
   import { showToast } from 'astro-pure/utils'
@@ -79,5 +106,11 @@ const shareLinks = {
     } catch {
       showToast({ message: '复制失败，请手动复制' })
     }
+  })
+
+  const qrButton = document.getElementById('get-qrcode')
+  const qrCode = document.getElementById('qrcode-container')
+  qrButton?.addEventListener('click', () => {
+    qrButton.setAttribute('aria-expanded', String(qrCode?.classList.toggle('expanded') ?? false))
   })
 </script>

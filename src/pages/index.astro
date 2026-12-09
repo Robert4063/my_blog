@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets'
 
+import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection } from 'astro-pure/server'
-import { Button, Icon } from 'astro-pure/user'
+import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import PostLink from '@/components/home/PostLink.astro'
 import Section from '@/components/home/Section.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
@@ -24,18 +24,13 @@ const loadImage = images[imagePath]
 if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
-<PageLayout meta={{ title: '首页' }}>
+<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
   <main class='flex w-full flex-col items-center' data-pagefind-body>
-    <section
-      id='content-header'
-      class='animate mb-10 flex w-full flex-col items-center gap-y-5 text-center'
-    >
+    <section id='content-header' class='animate mb-10 flex flex-col items-center gap-y-7 text-center'>
       <Image
         src={loadImage()}
         alt={config.logo.alt || '博客头像'}
-        class='home-avatar size-28 rounded-full border object-cover p-1'
-        widths={[112, 224]}
-        sizes='112px'
+        class='h-28 w-auto rounded-full border p-1'
         loading='eager'
         fetchpriority='high'
       />
@@ -44,36 +39,31 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
           <p class='font-medium text-primary'>{profile.englishName}</p>
           <h1 class='text-3xl font-medium'>{profile.name}</h1>
         </div>
-        <div class='flex flex-wrap items-center justify-center gap-x-7 gap-y-3'>
-          <p class='text-foreground'><span lang='en'>{profile.school}</span> 在读</p>
-          <a href={profile.githubUrl} rel='me' class='home-profile-link inline-flex items-center gap-2'>
-            <Icon name='github' class='size-4' /> GitHub
-          </a>
+        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
+          <Label title={profile.school + ' 在读'}>
+            <Icon name='location' class='size-5' slot='icon' />
+          </Label>
+          <Label title='GitHub' as='a' href={profile.githubUrl} rel='me'>
+            <Icon name='github' class='size-5' slot='icon' />
+          </Label>
         </div>
       </div>
-      <p class='max-w-lg text-base leading-relaxed text-muted-foreground'>
-        我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
-      </p>
-      <a
-        href='/blog'
-        class='home-reading-link'
-        data-astro-prefetch
-      >
-        阅读博客 <span aria-hidden='true'>→</span>
-      </a>
     </section>
 
-    <div id='content' class='animate flex w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+    <div id='content' class='animate w-full flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      <Section title='关于'>
+        <p class='text-muted-foreground'>
+          我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
+        </p>
+        <Button title='关于我' class='w-fit self-end' href='/about' variant='ahead' />
+      </Section>
       {
         latestPosts.length > 0 && (
           <Section title='最新文章'>
-            <ul class='home-latest'>
-              {latestPosts.map((post) => (
-                <li>
-                  <PostLink {post} />
-                </li>
-              ))}
+            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+              {latestPosts.map((post) => <PostPreview {post} />)}
             </ul>
+            <Button title='阅读博客' class='w-fit self-end' href='/blog' variant='ahead' />
           </Section>
         )
       }
@@ -81,11 +71,9 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       <Section title='系列'>
         <ul class='flex flex-wrap gap-2'>
           {
-            blogSeries.map(({ slug, title, topic }) => (
+            blogSeries.map(({ slug, title }) => (
               <li>
-                <Button href={`/series/${slug}`} variant='ahead' class='home-series-link'>
-                  <span class='topic-mark' data-topic={topic} aria-hidden='true'></span>{title}
-                </Button>
+                <Button title={title} href={`/series/${slug}`} variant='ahead' />
               </li>
             ))
           }
@@ -104,42 +92,3 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
     </div>
   </main>
 </PageLayout>
-
-<style>
-  .home-avatar {
-    background: var(--sheet);
-  }
-
-  .home-profile-link {
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-
-  .home-reading-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.5rem 0.82rem;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius);
-    background: var(--sheet);
-    color: var(--accent);
-    font-size: var(--text-small);
-    font-weight: 600;
-  }
-
-  .home-reading-link:hover {
-    background: var(--wash);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .home-latest {
-    border-block-start: 1px solid var(--rule);
-  }
-
-  .home-series-link {
-    border-radius: var(--radius);
-    background: var(--sheet);
-  }
-</style>

@@ -1,5 +1,5 @@
 import type { Element, ElementContent, Root } from 'hast'
-import { SKIP, visit } from 'unist-util-visit'
+import { visit } from 'unist-util-visit'
 import type { VFile } from 'vfile'
 
 function headingLabel(node: ElementContent): string {
@@ -13,17 +13,7 @@ export default function rehypeReadableContent() {
   return (tree: Root, file: VFile) => {
     const headings = new Map(file.data.astro?.headings?.map((heading) => [heading.slug, heading]))
 
-    visit(tree, 'element', (node: Element, index, parent) => {
-      if (node.tagName === 'table' && parent && index !== undefined) {
-        parent.children[index] = {
-          type: 'element',
-          tagName: 'div',
-          properties: { className: ['table-scroll'], role: 'region', ariaLabel: '数据表', tabIndex: 0 },
-          children: [node]
-        }
-        return SKIP
-      }
-
+    visit(tree, 'element', (node: Element) => {
       if (!/^h[1-6]$/.test(node.tagName) || typeof node.properties.id !== 'string') return
       const heading = headings.get(node.properties.id)
       if (!heading) return
