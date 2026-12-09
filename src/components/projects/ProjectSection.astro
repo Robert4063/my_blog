@@ -4,6 +4,7 @@ import { Image } from 'astro:assets'
 
 import type { IconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
+import { cn } from 'astro-pure/utils'
 
 interface Project {
   image?: string
@@ -29,105 +30,73 @@ const projectIconSet: Record<string, IconsType> = {
   doc: 'document',
   release: 'package'
 }
-const projectLinkLabels: Record<string, string> = {
-  github: 'GitHub',
-  site: '网站',
-  doc: '文档',
-  release: '发布'
-}
 ---
 
-<ul class:list={['project-list', className]} {...props}>
-  {
-    projects.map(({ image, name, description, links }) => {
-      const imagePath = `/src/assets/projects/${image}`
-      const loadImage = image ? images[imagePath] : undefined
-      if (image && !loadImage) throw new Error(`Missing project image: "${imagePath}"`)
+<div class={className} {...props}>
+  <div class='grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-4'>
+    {
+      projects.map((project) => {
+        var imagePath = null
+        if (project.image) {
+          imagePath = '/src/assets/projects/' + project.image
+          if (!images[imagePath])
+            throw new Error(
+              `"${imagePath}" does not exist in glob: "src/assets/projects/*.{jpeg,jpg,png,gif,avif,webp}"`
+            )
+        }
 
-      return (
-        <li class='project-tile'>
-          {loadImage && <Image class='project-cover' src={loadImage()} alt={name} loading='lazy' />}
-          <div class='project-copy'>
-            <h3>
-              <a href={links[0].href} target='_blank' rel='noopener noreferrer'>
-                {name}
+        return (
+          <div class='relative overflow-hidden rounded-xl border'>
+            {imagePath && (
+              <Image
+                class='absolute end-0 z-0 m-0 h-full w-1/2 object-cover opacity-40'
+                src={images[imagePath]()}
+                alt={project.name}
+                loading='lazy'
+                style={{
+                  msMaskImage:
+                    '-ms-linear-gradient(left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%)',
+                  WebkitMaskImage:
+                    '-webkit-linear-gradient(left, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%)',
+                  maskImage: 'linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%)'
+                }}
+              />
+            )}
+            <div
+              class={cn(
+                'relative z-10 flex flex-col gap-y-1 px-2 py-1.5 sm:px-3 sm:py-2',
+                imagePath && 'me-20'
+              )}
+            >
+              <a
+                class='line-clamp-1 font-medium text-foreground no-underline transition-colors'
+                href={project.links[0].href}
+                target='_blank'
+              >
+                {project.name}
               </a>
-            </h3>
-            <p>{description}</p>
+              <div class='line-clamp-2 leading-snug text-muted-foreground sm:h-12'>
+                {project.description}
+              </div>
+              <div class='flex flex-row items-center gap-x-2 sm:gap-x-3'>
+                {project.links.map((link) => {
+                  const icon = projectIconSet[link.type]
+                  return (
+                    <a
+                      href={link.href}
+                      class='rounded-full bg-muted p-1 text-muted-foreground transition-colors sm:p-1.5'
+                      aria-label={link.type}
+                      target='_blank'
+                    >
+                      <Icon class='size-5' name={icon} />
+                    </a>
+                  )
+                })}
+              </div>
+            </div>
           </div>
-          <ul class='project-links' aria-label={`${name} 的链接`}>
-            {links.map(({ type, href }) => (
-              <li>
-                <a class='site-text-link' {href} target='_blank' rel='noopener noreferrer'>
-                  <Icon name={projectIconSet[type]} class='size-4' />
-                  {projectLinkLabels[type] ?? type}
-                  <span aria-hidden='true'>↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </li>
-      )
-    })
-  }
-</ul>
-
-<style>
-  .project-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 0.85rem;
-  }
-
-  .project-tile {
-    display: flex;
-    min-inline-size: 0;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--sheet);
-  }
-
-  .project-tile:hover {
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
-  }
-
-  .project-cover {
-    display: block;
-    width: 100%;
-    aspect-ratio: 2.3;
-    object-fit: cover;
-  }
-
-  .project-copy {
-    flex: 1;
-    padding: 1.12rem 1.17rem 0;
-  }
-
-  .project-copy h3 {
-    color: var(--ink);
-    font: 650 1.25rem / 1.35 var(--font-title);
-  }
-
-  .project-copy p {
-    margin-block: 0.48rem 0;
-    color: var(--ink-muted);
-    font-size: 0.94rem;
-    line-height: 1.65;
-  }
-
-  .project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.95rem;
-    padding: 0.76rem 1.17rem 1rem;
-  }
-
-  .project-links a {
-    display: inline-flex;
-    min-block-size: 1.85rem;
-    align-items: center;
-    gap: 0.27rem;
-  }
-</style>
+        )
+      })
+    }
+  </div>
+</div>

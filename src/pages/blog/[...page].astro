@@ -4,9 +4,9 @@ import type { CollectionEntry } from 'astro:content'
 
 import { Paginator } from 'astro-pure/components/pages'
 import { getBlogCollection } from 'astro-pure/server'
-import PageLayout from '@/layouts/BaseLayout.astro'
+import PageLayout from '@/layouts/BlogBaseLayout.astro'
+import BlogPostPreview from '@/components/blog/BlogPostPreview.astro'
 import SeriesList from '@/components/blog/SeriesList.astro'
-import PostLink from '@/components/home/PostLink.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
 import { getBlogTagsWithCount } from '@/utils/blog-tags'
 import config from '@/site-config'
@@ -80,7 +80,7 @@ const paginationProps = {
           page.data.length > 0 ? (
             <ul>
               {page.data.map((post) => (
-                <PostLink {post} detailed />
+                <BlogPostPreview {post} />
               ))}
             </ul>
           ) : (

@@ -1,0 +1,215 @@
+---
+import type { ComponentProps } from 'astro/types'
+
+import { BackToTop } from 'astro-pure/components/pages'
+import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/BlogBaseLayout.astro'
+import { integ } from '@/site-config'
+
+interface Props extends ComponentProps<typeof PageLayout> {
+  essay?: boolean
+  hasSidebar?: boolean
+}
+
+const { essay = false, hasSidebar = false, ...props } = Astro.props
+---
+
+<PageLayout {...props}>
+  <div class:list={['reading-layout', { 'reading-with-sidebar': hasSidebar }]}>
+    <a class='site-text-link reading-back' href='/blog' data-astro-prefetch>← 博客</a>
+
+    <main class='reading-grid'>
+      <article class='reading-article' data-pagefind-body>
+        <div id='content-header' class='content-header'>
+          <slot name='header' />
+        </div>
+        <div
+          id='content'
+          class:list={['reading-content', integ.typography.class, { 'essay-copy': essay }]}
+        >
+          <slot />
+        </div>
+      </article>
+
+      {
+        hasSidebar && (
+          <>
+            <aside id='sidebar' class='reading-sidebar' aria-label='目录' tabindex='-1'>
+              <button
+                type='button'
+                id='sidebar-close'
+                class='site-icon-button sidebar-close'
+                aria-label='关闭目录'
+              >
+                <span aria-hidden='true'>×</span>
+              </button>
+              <slot name='sidebar' />
+            </aside>
+            <button
+              type='button'
+              id='sidebar-shade'
+              class='sidebar-shade'
+              aria-label='关闭目录'
+              tabindex='-1'
+              hidden
+            />
+          </>
+        )
+      }
+    </main>
+
+    <div class='reading-grid reading-bottom'>
+      <div class='min-w-0'>
+        <slot name='bottom' />
+      </div>
+      <slot name='bottom-sidebar' />
+    </div>
+  </div>
+
+  <BackToTop header='content-header' content='content'>
+    {
+      hasSidebar && (
+        <button
+          slot='other-icons'
+          id='sidebar-btn'
+          type='button'
+          class='site-icon-button sidebar-toggle'
+          aria-label='打开目录'
+          aria-controls='sidebar'
+          aria-expanded='false'
+        >
+          <Icon name='list' />
+        </button>
+      )
+    }
+  </BackToTop>
+</PageLayout>
+
+<script>
+  const sidebar = document.getElementById('sidebar')
+  const shade = document.getElementById('sidebar-shade')
+  const toggle = document.getElementById('sidebar-btn')
+  const close = document.getElementById('sidebar-close')
+
+  if (sidebar && shade && toggle) {
+    const setSidebar = (open: boolean, returnFocus = false) => {
+      sidebar.toggleAttribute('data-visible', open)
+      shade.hidden = !open
+      toggle.setAttribute('aria-expanded', String(open))
+      toggle.setAttribute('aria-label', open ? '关闭目录' : '打开目录')
+      if (open) sidebar.focus()
+      if (returnFocus) toggle.focus()
+    }
+
+    toggle.addEventListener('click', () => setSidebar(!sidebar.hasAttribute('data-visible')))
+    close?.addEventListener('click', () => setSidebar(false, true))
+    shade.addEventListener('click', () => setSidebar(false, true))
+    sidebar.addEventListener('click', (event) => {
+      if (event.target instanceof Element && event.target.closest('a')) setSidebar(false)
+    })
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && sidebar.hasAttribute('data-visible')) setSidebar(false, true)
+    })
+  }
+</script>
+
+<style>
+  .reading-layout {
+    width: min(100%, 47rem);
+    margin-inline: auto;
+  }
+
+  .reading-with-sidebar {
+    width: 100%;
+  }
+
+  .reading-back {
+    display: inline-block;
+    margin-block-end: clamp(1.25rem, 3.4vw, 2.2rem);
+  }
+
+  .reading-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.7rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .reading-article {
+    min-inline-size: 0;
+  }
+
+  .reading-with-sidebar .reading-article {
+    max-inline-size: 49rem;
+  }
+
+  .reading-bottom {
+    margin-block-start: clamp(1.8rem, 4vw, 3rem);
+  }
+
+  .reading-sidebar {
+    position: sticky;
+    inset-block-start: 6rem;
+    max-block-size: calc(100dvh - 7.5rem);
+    overflow: auto;
+    border-inline-start: 1px solid var(--rule);
+    padding-inline-start: 1.05rem;
+  }
+
+  .sidebar-shade,
+  button.sidebar-toggle,
+  button.sidebar-close {
+    display: none;
+  }
+
+  @media (min-width: 52rem) {
+    .reading-with-sidebar .reading-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+    }
+  }
+
+  @media (max-width: 51.99rem) {
+    :global(#action-buttons) {
+      z-index: 35;
+    }
+
+    .reading-sidebar {
+      position: fixed;
+      inset: 0 0 0 auto;
+      z-index: 45;
+      display: none;
+      inline-size: min(19rem, 84vw);
+      max-block-size: 100dvh;
+      padding: 1.25rem;
+      border-inline-start: 1px solid var(--rule);
+      background: var(--sheet);
+    }
+
+    .reading-sidebar[data-visible] {
+      display: block;
+    }
+
+    button.sidebar-close {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      display: inline-flex;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .sidebar-shade:not([hidden]) {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: hsl(209 34% 7% / 0.54);
+    }
+
+    button.sidebar-toggle {
+      display: inline-flex;
+      background: var(--sheet);
+      border-color: var(--rule);
+    }
+  }
+</style>

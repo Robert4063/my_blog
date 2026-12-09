@@ -2,223 +2,153 @@
 import type { ComponentProps } from 'astro/types'
 
 import { BackToTop } from 'astro-pure/components/pages'
-import { Icon } from 'astro-pure/user'
+import { Button, Icon } from 'astro-pure/user'
+import { cn } from 'astro-pure/utils'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import { integ } from '@/site-config'
 
 interface Props extends ComponentProps<typeof PageLayout> {
   back?: string
-  essay?: boolean
-  hasSidebar?: boolean
 }
 
-const { back = '/', essay = false, hasSidebar = false, ...props } = Astro.props
-const backTitles: Record<string, string> = {
-  '/': '首页',
-  '/blog': '博客',
-  '/docs': '文档',
-  '/terms': '站点条款'
-}
+const { meta, highlightColor, back = '/', ...props } = Astro.props
 ---
 
-<PageLayout {...props}>
-  <div class:list={['reading-layout', { 'reading-with-sidebar': hasSidebar }]}>
-    <a class='site-text-link reading-back' href={back} data-astro-prefetch
-      >← {backTitles[back] ?? '返回'}</a
+<PageLayout {meta} {highlightColor} {...props}>
+  <Button title='返回' href={back} variant='back' />
+  <main class='mt-6 items-start gap-x-10 md:flex'>
+    {/* Sidebar */}
+    <aside
+      class='animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
+      style='height:calc(100vh - 7rem);'
+      id='sidebar'
     >
+      <slot name='sidebar' />
+    </aside>
+    <div
+      id='sidebar-shade'
+      class='fixed top-0 start-0 w-full h-full'
+      style='display:none;background-color:#00000091;z-index:31'
+    >
+    </div>
 
-    <main class='reading-grid'>
-      <article class='reading-article' data-pagefind-body>
-        <div id='content-header' class='content-header'>
-          <slot name='header' />
-        </div>
-        <div
-          id='content'
-          class:list={['reading-content', integ.typography.class, { 'essay-copy': essay }]}
-        >
-          <slot />
-        </div>
-      </article>
-
-      {
-        hasSidebar && (
-          <>
-            <aside id='sidebar' class='reading-sidebar' aria-label='目录' tabindex='-1'>
-              <button
-                type='button'
-                id='sidebar-close'
-                class='site-icon-button sidebar-close'
-                aria-label='关闭目录'
-              >
-                <span aria-hidden='true'>×</span>
-              </button>
-              <slot name='sidebar' />
-            </aside>
-            <button
-              type='button'
-              id='sidebar-shade'
-              class='sidebar-shade'
-              aria-label='关闭目录'
-              tabindex='-1'
-              hidden
-            />
-          </>
-        )
-      }
-    </main>
-
-    <div class='reading-grid reading-bottom'>
-      <div class='min-w-0'>
-        <slot name='bottom' />
+    <article data-pagefind-body class='min-w-0 grow'>
+      {/* Content header */}
+      <div id='content-header' class='animate'>
+        <slot name='header' />
       </div>
+
+      {/* Content */}
+      <div
+        id='content'
+        class={cn(
+          'max-w-none animate mt-8 md:min-w-[45ch] overflow-x-hidden',
+          integ.typography.class
+        )}
+      >
+        <slot />
+      </div>
+    </article>
+  </main>
+
+  <div class='bottom mt-6 items-start gap-x-10 md:flex'>
+    {/* Bottom */}
+    <div class='flex-1 text-muted-foreground md:min-w-[50ch]'>
+      <slot name='bottom' />
+    </div>
+    <div class='min-w-48 basis-60'>
       <slot name='bottom-sidebar' />
     </div>
   </div>
 
   <BackToTop header='content-header' content='content'>
-    {
-      hasSidebar && (
-        <button
-          slot='other-icons'
-          id='sidebar-btn'
-          type='button'
-          class='site-icon-button sidebar-toggle'
-          aria-label='打开目录'
-          aria-controls='sidebar'
-          aria-expanded='false'
-        >
-          <Icon name='list' />
-        </button>
-      )
-    }
+    <button
+      slot='other-icons'
+      aria-label='Toggle sidebar'
+      class='size-10 flex items-center justify-center rounded-full border-2 border-transparent bg-muted text-muted-foreground duration-300 hover:border-border/75 md:hidden sm:size-12'
+      id='sidebar-btn'
+    >
+      <Icon name='list' />
+    </button>
   </BackToTop>
 </PageLayout>
 
 <script>
+  // Toggle sidebar visibility on button click
+  const sidebarButton = document.getElementById('sidebar-btn')
   const sidebar = document.getElementById('sidebar')
-  const shade = document.getElementById('sidebar-shade')
-  const toggle = document.getElementById('sidebar-btn')
-  const close = document.getElementById('sidebar-close')
+  const sidebarShade = document.getElementById('sidebar-shade') as HTMLElement
 
-  if (sidebar && shade && toggle) {
-    const setSidebar = (open: boolean, returnFocus = false) => {
-      sidebar.toggleAttribute('data-visible', open)
-      shade.hidden = !open
-      toggle.setAttribute('aria-expanded', String(open))
-      toggle.setAttribute('aria-label', open ? '关闭目录' : '打开目录')
-      if (open) sidebar.focus()
-      if (returnFocus) toggle.focus()
-    }
-
-    toggle.addEventListener('click', () => setSidebar(!sidebar.hasAttribute('data-visible')))
-    close?.addEventListener('click', () => setSidebar(false, true))
-    shade.addEventListener('click', () => setSidebar(false, true))
-    sidebar.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a')) setSidebar(false)
-    })
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && sidebar.hasAttribute('data-visible')) setSidebar(false, true)
+  if (sidebarShade) {
+    sidebarShade.addEventListener('click', () => {
+      toggleSidebar()
     })
   }
+
+  function toggleSidebar() {
+    if (sidebar && sidebar.classList.contains('show')) {
+      sidebar.classList.remove('show')
+      sidebarShade.style.display = 'none'
+    } else if (sidebar) {
+      sidebar.classList.add('show')
+      sidebarShade.style.display = 'block'
+    }
+  }
+
+  sidebarButton?.addEventListener('click', () => {
+    toggleSidebar()
+  })
 </script>
-
 <style>
-  .reading-layout {
-    width: min(100%, 47rem);
-    margin-inline: auto;
-  }
-
-  .reading-with-sidebar {
-    width: 100%;
-  }
-
-  .reading-back {
-    display: inline-block;
-    margin-block-end: clamp(1.25rem, 3.4vw, 2.2rem);
-  }
-
-  .reading-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.7rem, 4vw, 3.5rem);
-    align-items: start;
-  }
-
-  .reading-article {
-    min-inline-size: 0;
-  }
-
-  .reading-with-sidebar .reading-article {
-    max-inline-size: 49rem;
-  }
-
-  .reading-bottom {
-    margin-block-start: clamp(1.8rem, 4vw, 3rem);
-  }
-
-  .reading-sidebar {
-    position: sticky;
-    inset-block-start: 6rem;
-    max-block-size: calc(100dvh - 7.5rem);
-    overflow: auto;
-    border-inline-start: 1px solid var(--rule);
-    padding-inline-start: 1.05rem;
-  }
-
-  .sidebar-shade,
-  button.sidebar-toggle,
-  button.sidebar-close {
-    display: none;
-  }
-
-  @media (min-width: 52rem) {
-    .reading-with-sidebar .reading-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem);
+  @media (min-width: 769px) {
+    #sidebar-shade {
+      display: none !important;
     }
   }
-
-  @media (max-width: 51.99rem) {
-    :global(#action-buttons) {
-      z-index: 35;
+  @media (max-width: 769px) {
+    aside.show {
+      display: block !important;
+      opacity: 1;
     }
 
-    .reading-sidebar {
-      position: fixed;
-      inset: 0 0 0 auto;
-      z-index: 45;
-      display: none;
-      inline-size: min(19rem, 84vw);
-      max-block-size: 100dvh;
-      padding: 1.25rem;
-      border-inline-start: 1px solid var(--rule);
-      background: var(--sheet);
+    @keyframes fade-in-side {
+      0% {
+        transform: translateX(50%);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
     }
-
-    .reading-sidebar[data-visible] {
-      display: block;
+    @keyframes fade-in {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
     }
-
-    button.sidebar-close {
-      position: absolute;
-      inset-block-start: 0.5rem;
-      inset-inline-end: 0.5rem;
-      display: inline-flex;
-      font-size: 1.55rem;
-      line-height: 1;
+    aside {
+      animation: 300ms fade-in-side !important;
+      animation-fill-mode: forwards;
+      right: 0;
+      top: 0 !important;
+      height: 100vh !important;
+      min-width: 40vw !important;
+      max-width: 75vw !important;
+      border-top-right-radius: 0 !important;
+      border-bottom-right-radius: 0 !important;
+      padding-top: 1.5rem !important;
+      padding-bottom: 1.5rem !important;
     }
-
-    .sidebar-shade:not([hidden]) {
-      display: block;
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: hsl(209 34% 7% / 0.54);
+    #sidebar-shade {
+      animation: 300ms fade-in;
     }
-
-    button.sidebar-toggle {
-      display: inline-flex;
-      background: var(--sheet);
-      border-color: var(--rule);
+  }
+  @media (max-width: 640px) {
+    aside {
+      min-width: 55vw !important;
     }
   }
 </style>

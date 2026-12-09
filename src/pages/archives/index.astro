@@ -1,14 +1,15 @@
 ---
+import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection, groupCollectionsByYear } from 'astro-pure/server'
+import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import PostLink from '@/components/home/PostLink.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
 
 export const prerender = true
 
 const allPosts = await getBlogCollection()
 const allPostsByDate = sortBlogPostsByDate(allPosts)
-const allPostsByYear = groupCollectionsByYear<'blog'>(allPostsByDate)
+const allPostsByYear = groupCollectionsByYear(allPostsByDate)
 
 const meta = {
   description: '按年份归档的所有文章列表',
@@ -17,37 +18,34 @@ const meta = {
 ---
 
 <PageLayout {meta}>
-  <main class='index-narrow'>
-    <a class='site-text-link index-back' href='/blog' data-astro-prefetch>← 博客</a>
-    <header class='content-header'>
-      <h1 class='page-title'>归档</h1>
-      <p class='index-meta'>共 {allPosts.length} 篇文章</p>
-    </header>
+  <Button title='返回' href='/blog' variant='back' />
+
+  <main class='mt-6 lg:mt-10'>
+    <div id='content-header' class='animate'>
+      <h1 class='mb-6 text-3xl font-medium'>归档</h1>
+    </div>
 
     {allPosts.length === 0 && <p>暂无文章。</p>}
-    <div class='archive-years'>
+
+    <section id='content' class='animate' aria-label='博客文章归档列表'>
       {
         allPostsByYear.map(([year, posts]) => (
-          <section aria-label={`${year} 年的文章`}>
-            <div class='section-heading'>
-              <h2>{year}</h2>
-              <span class='index-meta'>{posts.length} 篇</span>
-            </div>
-            <ul>
-              {posts.map((post) => (
-                <PostLink {post} />
+          <div class='relative mt-20'>
+            <h2
+              class='absolute -start-6 -top-16 z-0 text-9xl font-bold text-transparent opacity-12 dark:opacity-25'
+              style='-webkit-text-stroke-width:2px;-webkit-text-stroke-color:hsl(var(--foreground)/var(--un-text-opacity))'
+            >
+              <samp>{year}</samp>
+            </h2>
+            <p class='px-5 text-muted-foreground'>共 {posts.length} 篇文章</p>
+            <ul class='flex flex-col text-start'>
+              {posts.map((p) => (
+                <PostPreview post={p} class='border-0 bg-transparent py-2' />
               ))}
             </ul>
-          </section>
+          </div>
         ))
       }
-    </div>
+    </section>
   </main>
 </PageLayout>
-
-<style>
-  .archive-years {
-    display: grid;
-    gap: clamp(2rem, 6vw, 4rem);
-  }
-</style>

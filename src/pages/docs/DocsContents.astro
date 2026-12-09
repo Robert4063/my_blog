@@ -11,8 +11,8 @@ const docsCollection = (await getBlogCollection('docs')) as CollectionEntry<'doc
 // Group docs by id first part (setup, integrations, advanced, etc.)
 const docsByCate = docsCollection.reduce((acc: { [key: string]: typeof docsCollection }, doc) => {
   const id = doc.id.split('/')[0]
-  const category = (acc[id] ??= [])
-  category.push(doc)
+  if (!acc[id]) acc[id] = [] as typeof docsCollection
+  acc[id].push(doc)
   return acc
 }, {})
 
@@ -28,75 +28,75 @@ type Props = {
 }
 
 const { title = true, class: className, ...props } = Astro.props
-const currentPath = Astro.url.pathname
 ---
 
-<nav class={cn('docs-contents not-prose', className)} aria-label='文档目录' {...props}>
-  {title && <h2 class='docs-contents-title'>文档目录</h2>}
-  <ul class='docs-categories'>
+<docs-toc class={cn('not-prose', className)} {...props}>
+  {title && <h2 class='text-foreground font-medium'>文档目录</h2>}
+  <ul class='mt-4 flex flex-col gap-y-5'>
     {
-      Object.entries(docCategories).map(([id, label]) => {
-        const docs = docsByCate[id]
-        if (!docs?.length) return null
-        return (
-          <li>
-            <p class='docs-category'>{label}</p>
-            <ul class='docs-pages'>
-              {docs
-                .sort((a, b) => a.data.order - b.data.order)
-                .map((doc) => {
-                  const href = `/docs/${doc.id}`
-                  return (
-                    <li>
-                      <a {href} aria-current={currentPath === href ? 'page' : undefined}>
-                        {doc.data.title}
-                      </a>
-                    </li>
-                  )
-                })}
-            </ul>
-          </li>
-        )
-      })
+      Object.entries(docCategories).map(([id, title]: [string, string]) => (
+        <li>
+          <h3 class='text-muted-foreground text-xs tracking-widest uppercase'>{title}</h3>
+          <ul class='mt-2 flex flex-col'>
+            {docsByCate[id]
+              .sort((a, b) => a.data.order - b.data.order)
+              .map((doc) => (
+                <li class='docs-item flex relative ms-2 px-3 py-1 text-foreground/75 transition-all rounded-2xl'>
+                  <a class='min-w-0 flex-1 break-words hover:text-foreground' href={`/docs/${doc.id}`}>
+                    {doc.data.title}
+                  </a>
+                </li>
+              ))}
+          </ul>
+        </li>
+      ))
     }
   </ul>
-</nav>
+</docs-toc>
 
 <style>
-  .docs-contents {
+  docs-toc .docs-item::before {
+    content: '';
     display: block;
+    position: absolute;
+    top: 5%;
+    bottom: 5%;
+    left: -0.5rem;
+    width: 2px;
+    background-color: hsl(var(--input) / var(--un-bg-opacity));
   }
 
-  .docs-contents-title {
-    margin-block-end: 0.65rem;
-    color: var(--ink);
-    font: 650 1rem / 1.4 var(--font-title);
-  }
+  docs-toc :global(.docs-item.docs-hl) {
+    background-color: hsl(var(--muted) / var(--un-bg-opacity));
+    font-weight: 500;
+    & a {
+      color: hsl(var(--primary) / var(--un-text-opacity));
+    }
 
-  .docs-categories {
-    display: grid;
-    gap: 1.2rem;
-  }
-
-  .docs-category {
-    margin-block-end: 0.28rem;
-    color: var(--ink-muted);
-    font-size: var(--text-small);
-    font-weight: 600;
-  }
-
-  .docs-pages a {
-    display: block;
-    padding: 0.32rem 0.65rem;
-    border-inline-start: 1px solid var(--rule);
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-
-  .docs-pages a:hover,
-  .docs-pages a[aria-current='page'] {
-    border-inline-start-color: var(--accent);
-    background: var(--wash);
-    color: var(--accent);
+    &::before {
+      background-color: hsl(var(--primary) / var(--un-bg-opacity));
+    }
   }
 </style>
+
+<script>
+  class DocsTOC extends HTMLElement {
+    link: string = ''
+
+    constructor() {
+      super()
+      this.link = window.location.pathname
+    }
+
+    connectedCallback() {
+      const links = this.querySelectorAll('a')
+      links.forEach((link) => {
+        if (link.getAttribute('href') === this.link) {
+          link.parentElement?.classList.add('docs-hl')
+        }
+      })
+    }
+  }
+
+  customElements.define('docs-toc', DocsTOC)
+</script>

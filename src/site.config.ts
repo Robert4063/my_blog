@@ -54,7 +54,6 @@ export const theme: ThemeUserConfig = {
     menu: [
       { title: '博客', link: '/blog' },
       { title: '项目', link: '/projects' },
-      { title: '文档', link: '/docs' },
       { title: '关于', link: '/about' },
       { title: '友链', link: '/links' }
     ]

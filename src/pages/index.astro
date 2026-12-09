@@ -2,14 +2,16 @@
 import { Image } from 'astro:assets'
 
 import { getBlogCollection } from 'astro-pure/server'
+import { Button, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import SeriesList from '@/components/blog/SeriesList.astro'
 import PostLink from '@/components/home/PostLink.astro'
+import Section from '@/components/home/Section.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
 import config, { profile } from '@/site-config'
 
 import { featuredProjects } from '../data/projects'
+import { blogSeries } from '../data/series'
 
 const allPosts = await getBlogCollection()
 const latestPosts = sortBlogPostsByDate(allPosts.filter((post) => !post.data.draft)).slice(0, 5)
@@ -22,151 +24,85 @@ const loadImage = images[imagePath]
 if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
-<PageLayout meta={{ title: '首页' }}>
-  <main data-pagefind-body>
-    <section class='home-masthead' aria-labelledby='site-intro'>
-      <div class='home-intro'>
-        <p class='home-byline'>
-          <span lang='en'>{profile.englishName}</span> · {profile.school}在读
+<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
+  <main class='mx-auto w-full max-w-5xl' data-pagefind-body>
+    <section
+      id='content-header'
+      class='animate grid items-center gap-8 border-b pb-10 md:grid-cols-[minmax(0,1fr)_17.5rem] md:gap-14 md:py-8 md:pb-14'
+    >
+      <div class='flex flex-col gap-4'>
+        <div class='flex flex-col gap-1.5'>
+          <p class='font-medium text-primary'>{profile.englishName}</p>
+          <h1 class='text-4xl font-medium tracking-tight sm:text-5xl'>{profile.name}</h1>
+        </div>
+        <p class='text-lg text-foreground'>{profile.school}在读</p>
+        <p class='max-w-lg text-base leading-relaxed text-muted-foreground'>
+          我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
         </p>
-        <h1 id='site-intro' class='home-title'>技术与哲学</h1>
-        <p class='home-description'>
-          我在这里记录人工智能、软件系统和数据管理的学习与实践，也写技术如何改变工作、创造和人的生活。
-        </p>
-        <div class='home-actions'>
-          <a class='site-button site-button-primary' href='/blog' data-astro-prefetch>
-            浏览文章 <span aria-hidden='true'>→</span>
+        <div class='mt-1 flex flex-wrap gap-3'>
+          <a
+            href='/blog'
+            class='inline-flex items-center gap-2 rounded-lg bg-foreground px-4 py-2 text-sm font-medium text-background hover:text-background hover:opacity-85'
+            data-astro-prefetch
+          >
+            阅读博客 <span aria-hidden='true'>→</span>
           </a>
-          <a class='site-button' href='/series/to-emily' data-astro-prefetch>读《致艾米丽》</a>
+          <a
+            href={profile.githubUrl}
+            rel='me'
+            class='inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2 text-sm font-medium'
+          >
+            <Icon name='github' class='size-4' /> GitHub
+          </a>
         </div>
       </div>
-      <figure class='home-figure'>
-        <Image
-          src={loadImage()}
-          alt={config.logo.alt || '海面与远处的栈桥'}
-          class='home-photo'
-          widths={[320, 480, 512]}
-          sizes='(min-width: 768px) 42vw, calc(100vw - 2.5rem)'
-          loading='eager'
-          fetchpriority='high'
-        />
-      </figure>
+      <Image
+        src={loadImage()}
+        alt={config.logo.alt || '博客头像'}
+        class='aspect-[4/3] w-full max-h-72 rounded-2xl border object-cover shadow-md md:aspect-square'
+        widths={[280, 480, 512]}
+        sizes='(min-width: 768px) 280px, calc(100vw - 2rem)'
+        loading='eager'
+        fetchpriority='high'
+      />
     </section>
 
-    <div class='home-reading-grid'>
-      <section aria-labelledby='home-latest'>
-        <div class='section-heading'>
-          <h2 id='home-latest'>最新文章</h2>
-          <a class='site-text-link' href='/blog' data-astro-prefetch
-            >全部文章 <span aria-hidden='true'>→</span></a
-          >
-        </div>
-        {
-          latestPosts.length > 0 ? (
-            <ul>
+    <div id='content' class='animate flex flex-col gap-y-9 pt-9'>
+      {
+        latestPosts.length > 0 && (
+          <Section title='最新文章'>
+            <ul class='flex flex-col gap-y-2'>
               {latestPosts.map((post) => (
-                <PostLink {post} />
+                <li>
+                  <PostLink {post} />
+                </li>
               ))}
             </ul>
-          ) : (
-            <p class='mt-5 text-muted-foreground'>暂无文章。</p>
-          )
-        }
-      </section>
-      <section aria-labelledby='home-series'>
-        <div class='section-heading'><h2 id='home-series'>阅读系列</h2></div>
-        <SeriesList />
-      </section>
-    </div>
+          </Section>
+        )
+      }
 
-    <section class='home-projects' aria-labelledby='home-projects'>
-      <div class='section-heading'>
-        <h2 id='home-projects'>项目</h2>
-        <a class='site-text-link' href='/projects' data-astro-prefetch
-          >项目与课程实践 <span aria-hidden='true'>→</span></a
-        >
-      </div>
-      <ProjectSection class='mt-5' projects={featuredProjects} />
-    </section>
+      <Section title='系列'>
+        <ul class='flex flex-wrap gap-2'>
+          {
+            blogSeries.map(({ slug, title }) => (
+              <li>
+                <Button {title} href={`/series/${slug}`} variant='ahead' />
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section title='项目'>
+        <ProjectSection projects={featuredProjects} />
+        <Button
+          title='全部项目与课程实践'
+          class='w-fit self-end'
+          href='/projects'
+          variant='ahead'
+        />
+      </Section>
+    </div>
   </main>
 </PageLayout>
-
-<style>
-  .home-masthead {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-    gap: clamp(1.75rem, 6.1vw, 5.75rem);
-    align-items: center;
-    padding-block-end: clamp(2.5rem, 6vw, 5rem);
-    border-block-end: 1px solid var(--rule);
-  }
-
-  .home-byline {
-    margin-block-end: 0.78rem;
-    color: var(--accent);
-    font-size: var(--text-small);
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  .home-title {
-    font: 680 clamp(2.8rem, 6.4vw, 5.45rem) / 1.12 var(--font-title);
-    letter-spacing: -0.065em;
-    text-wrap: balance;
-  }
-
-  .home-description {
-    max-inline-size: 30rem;
-    margin-block-start: 1.15rem;
-    color: var(--ink-muted);
-    font-size: clamp(1rem, 1.37vw, 1.2rem);
-    line-height: 1.78;
-  }
-
-  .home-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-block-start: 1.45rem;
-  }
-
-  .home-figure {
-    padding: clamp(0.45rem, 1vw, 0.72rem);
-    border: 1px solid var(--rule);
-    border-radius: 0.52rem;
-    background: var(--sheet);
-  }
-
-  .home-figure :global(.home-photo) {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1.46;
-    max-block-size: 22rem;
-    border-radius: 0.24rem;
-    object-fit: cover;
-    object-position: center 58%;
-  }
-
-  .home-reading-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.68fr) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(1.8rem, 5.4vw, 5rem);
-    margin-block-start: clamp(2.2rem, 5vw, 4rem);
-  }
-
-  .home-projects {
-    margin-block-start: clamp(2.8rem, 6vw, 5rem);
-  }
-
-  @media (max-width: 47.99rem) {
-    .home-masthead,
-    .home-reading-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .home-figure :global(.home-photo) {
-      max-block-size: 16rem;
-    }
-  }
-</style>

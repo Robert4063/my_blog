@@ -8,7 +8,7 @@ import 'katex/dist/katex.min.css'
 import { MediumZoom } from 'astro-pure/advanced'
 import { ArticleBottom } from 'astro-pure/components/pages'
 import { FormattedDate } from 'astro-pure/user'
-import PageLayout from '@/layouts/ContentLayout.astro'
+import PageLayout from '@/layouts/BlogReadingLayout.astro'
 import ArticleInfo from '@/components/blog/ArticleInfo.astro'
 import ReadingOutline from '@/components/ReadingOutline.astro'
 import { Comment, PageInfo } from '@/components/waline'
@@ -55,7 +55,6 @@ const relatedPosts = series
   {background}
   {essay}
   hasSidebar={headings.length > 0}
-  back='/blog'
 >
   {!!headings.length && <ReadingOutline {headings} slot='sidebar' />}
 

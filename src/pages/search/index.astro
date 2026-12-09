@@ -1,5 +1,6 @@
 ---
 import { PFSearch } from 'astro-pure/components/pages'
+import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import { integ } from '@/site-config'
 
@@ -10,26 +11,23 @@ const meta = {
 ---
 
 <PageLayout {meta}>
-  <main class='index-narrow search-page' data-pagefind-ignore>
-    <a class='site-text-link index-back' href='/blog' data-astro-prefetch>← 博客</a>
-    <header class='content-header'>
-      <h1 class='page-title'>搜索</h1>
-      <p class='index-meta'>输入关键词或短语以搜索全站文章。</p>
-    </header>
-    {integ.pagefind ? <PFSearch /> : <p>搜索功能暂未启用。</p>}
+  <Button title='返回' href='/blog' variant='back' />
+  <main class='mt-6 lg:mt-10'>
+    <div id='content-header' class='animate'>
+      <h1 class='mb-6 text-3xl font-medium'>搜索</h1>
+    </div>
+
+    <div id='content' class='animate'>
+      {
+        integ.pagefind ? (
+          <>
+            <p>输入关键词或短语以搜索全站文章。</p>
+            <PFSearch />
+          </>
+        ) : (
+          <p>搜索功能（Pagefind）未启用。</p>
+        )
+      }
+    </div>
   </main>
 </PageLayout>
-
-<style>
-  .search-page :global(#site-search) {
-    --pagefind-ui-scale: 0.94;
-    --pagefind-ui-primary: var(--accent);
-    --pagefind-ui-text: var(--ink);
-    --pagefind-ui-background: var(--sheet);
-    --pagefind-ui-border: var(--rule);
-    --pagefind-ui-tag: var(--wash);
-    --pagefind-ui-border-width: 1px;
-    --pagefind-ui-border-radius: var(--radius);
-    --pagefind-ui-font: var(--font-interface);
-  }
-</style>
