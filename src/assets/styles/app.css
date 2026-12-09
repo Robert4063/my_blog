@@ -1,94 +1,48 @@
-/* Theme: 「书斋与终端」 (Study & Terminal) */
+/* Theme */
 :root {
-  /* Primary: 黛蓝 (Indigo ink) */
-  --primary: 218 42% 34%;
-  /* Accent: 朱砂 (Vermilion seal — used sparingly <= 2%) */
-  --accent: 8 58% 46%;
-
-  /* Foreground: 墨色 */
-  --foreground: 222 22% 14%;
-  --muted-foreground: 222 10% 38%;
-
-  /* Background: 宣纸 */
-  --background: 40 33% 98%;
-  --muted: 38 22% 94%;
-  --card: 38 20% 91%;
+  /* Primary */
+  --primary: 200 29% 45%;
+  /* Foreground */
+  --foreground: 240 10% 3.9%;
+  --muted-foreground: 240 3.8% 28.1%;
+  /* Background */
+  --background: 210 33% 99%;
+  --muted: 240 4.8% 96%;
+  --card: 0 0% 90%;
 
   /* Basic */
-  --border: 35 14% 86%;
-  --input: 35 14% 88%;
-  --ring: 218 42% 34%;
-  --radius: 0.375rem;
-  --radius-card: calc(var(--radius) * 1.5);
+  --border: 240 5.9% 88%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+  --radius: 0.5rem;
 }
-
 .dark {
-  /* Primary: 同色相提亮 */
-  --primary: 214 52% 72%;
-  /* Accent: 朱砂暗色提亮 */
-  --accent: 10 62% 64%;
-
-  /* Foreground: 羊皮纸色 */
-  --foreground: 40 22% 90%;
-  --muted-foreground: 38 10% 66%;
-
-  /* Background: 深墨蓝 */
-  --background: 222 24% 9%;
-  --muted: 222 18% 14%;
-  --card: 222 16% 20%;
+  /* Primary */
+  --primary: 195 95% 85%;
+  /* Foreground */
+  --foreground: 0 0% 98%;
+  --muted-foreground: 240 5% 74.9%;
+  /* Background */
+  --background: 240 20.54% 5.2%;
+  --muted: 240 5.9% 13%;
+  --card: 240 3.7% 24.9%;
 
   /* Basic */
-  --border: 222 14% 22%;
-  --input: 222 14% 18%;
-  --ring: 214 52% 72%;
+  --border: 240 3.7% 22.9%;
+  --input: 240 3.7% 17.9%;
+  --ring: 240 4.9% 83.9%;
 }
-
 :root {
   --un-default-border-color: hsl(var(--border) / 1);
 }
-
-html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
 html.dark {
   color-scheme: dark;
 }
 
-body {
-  font-family: var(--font-sans);
-  color: hsl(var(--foreground) / 1);
-  background-color: hsl(var(--background) / 1);
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-}
-
-/* Global links */
+/* Global */
 a {
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background-color 0.2s ease;
+  transition: color 0.2s ease;
   &:hover {
     color: hsl(var(--primary) / var(--un-text-opacity, 1));
   }
-}
-
-/* Dates & numeric metadata use terminal mono with tabular-nums */
-time {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-code,
-pre,
-kbd,
-samp {
-  font-family: var(--font-mono);
-}
-
-::selection {
-  background-color: hsl(var(--primary) / 0.16);
-  color: hsl(var(--foreground) / 1);
 }

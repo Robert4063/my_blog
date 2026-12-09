@@ -18,25 +18,25 @@ const meta = {
   <Button title='返回' href='/blog' variant='back' />
   <main class='mt-6 lg:mt-10'>
     <div id='content-header' class='animate'>
-      <h1 class='page-title mb-6'>标签</h1>
+      <h1 class='mb-6 text-3xl font-medium'>标签</h1>
     </div>
 
     <div id='content' class='animate'>
       {
         allTags.length > 0 ? (
-          <ul class='flex flex-wrap gap-3'>
+          <ul class='flex flex-wrap gap-4'>
             {allTags.map(([tag, val]) => (
               <li>
                 <Button
                   href={`/tags/${tag}`}
                   variant='pill'
                   class={cn(
-                    'items-baseline gap-x-1.5 font-mono tabular-nums',
-                    val > 2 ? 'px-3.5 py-1.5 text-sm' : val > 1 && 'px-3 py-1 text-sm'
+                    'items-start gap-x-1',
+                    val > 2 ? 'rounded-xl px-3 py-1 text-xl' : val > 1 && 'text-lg'
                   )}
                 >
                   {tag}
-                  <span class='text-[0.7rem] text-muted-foreground'>{val}</span>
+                  <span class={val > 2 ? 'text-base' : 'text-xs'}>{val}</span>
                 </Button>
               </li>
             ))}

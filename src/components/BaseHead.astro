@@ -31,22 +31,10 @@ const socialImageURL = new URL(ogImage ? ogImage : config.socialCard, Astro.site
 <link rel='manifest' href='/favicon/site.webmanifest' />
 
 {/* Font preloads */}
-<Font cssVariable='--font-serif-latin' preload={[{ subset: 'latin', style: 'normal' }]} />
-<Font cssVariable='--font-sans-latin' preload={[{ subset: 'latin', style: 'normal' }]} />
-<Font cssVariable='--font-mono-latin' preload={[{ subset: 'latin', style: 'normal' }]} />
+<Font cssVariable='--font-satoshi' preload={[{ subset: 'latin', style: 'normal' }]} />
 <style>
-  :root {
-    --font-serif:
-      var(--font-serif-latin), 'Source Serif 4', 'Noto Serif SC', 'Source Han Serif SC',
-      'Songti SC', 'STSong', 'SimSun', serif;
-    --font-sans:
-      var(--font-sans-latin), 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
-      'Noto Sans SC', sans-serif;
-    --font-mono:
-      var(--font-mono-latin), 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
-  }
   body {
-    font-family: var(--font-sans);
+    font-family: var(--font-satoshi);
   }
 </style>
 

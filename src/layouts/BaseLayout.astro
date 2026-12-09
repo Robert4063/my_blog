@@ -22,7 +22,7 @@ const section = Astro.url.pathname.split('/')[1]
 const {
   meta: { articleDate, description = config.description, ogImage, title },
   highlightColor,
-  background = sectionBackgrounds[section] ?? 'notebook',
+  background = sectionBackgrounds[section] ?? 'coast',
   class: className,
   ...props
 } = Astro.props
