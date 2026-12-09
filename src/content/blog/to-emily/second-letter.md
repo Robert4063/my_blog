@@ -4,6 +4,8 @@ description: '今天是我们进入北方的第三天。'
 publishDate: '2026-12-09'
 series: to-emily
 seriesOrder: 2
+tags:
+  - 致艾米丽
 background: cobbler
 language: '中文'
 ---

@@ -4,6 +4,8 @@ description: '今天的天气很好，北方难得有这样一个阳光明媚的
 publishDate: '2026-12-09'
 series: to-emily
 seriesOrder: 5
+tags:
+  - 致艾米丽
 background: mountain-painting
 language: '中文'
 ---

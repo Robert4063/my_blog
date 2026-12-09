@@ -4,6 +4,8 @@ description: '这是我第一次给你写信。'
 publishDate: '2026-12-09'
 series: to-emily
 seriesOrder: 1
+tags:
+  - 致艾米丽
 background: tavern
 language: '中文'
 ---

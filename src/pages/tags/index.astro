@@ -1,11 +1,12 @@
 ---
-import { getBlogCollection, getUniqueTagsWithCount } from 'astro-pure/server'
+import { getBlogCollection } from 'astro-pure/server'
 import { Button } from 'astro-pure/user'
 import { cn } from 'astro-pure/utils'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import { getBlogTagsWithCount } from '@/utils/blog-tags'
 
 const allPosts = await getBlogCollection()
-const allTags = getUniqueTagsWithCount(allPosts)
+const allTags = getBlogTagsWithCount(allPosts)
 
 const meta = {
   description: '博客所有文章标签汇总',

@@ -3,10 +3,11 @@ import type { GetStaticPaths, Page } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 
 import { Paginator, PostPreview } from 'astro-pure/components/pages'
-import { getBlogCollection, getUniqueTags } from 'astro-pure/server'
+import { getBlogCollection } from 'astro-pure/server'
 import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
+import { getBlogTagsWithCount, normalizeTag } from '@/utils/blog-tags'
 import config from '@/site-config'
 
 export const prerender = true
@@ -14,10 +15,37 @@ export const prerender = true
 export const getStaticPaths: GetStaticPaths = async ({ paginate }) => {
   const allPosts = await getBlogCollection()
   const allPostsByDate = sortBlogPostsByDate(allPosts)
-  const uniqueTags = getUniqueTags(allPostsByDate)
+  const uniqueTags = getBlogTagsWithCount(allPostsByDate).map(([tag]) => tag)
 
   return uniqueTags.flatMap((tag) => {
-    const filterPosts = allPostsByDate.filter((post) => post.data.tags.includes(tag))
+    const filterPosts = allPostsByDate.filter((post) =>
+      post.data.tags.some((postTag) => normalizeTag(postTag) === tag)
+    )
+    if (filterPosts.length === 0) {
+      return [
+        {
+          params: { tag, page: undefined },
+          props: {
+            page: {
+              data: [],
+              start: 0,
+              end: 0,
+              size: config.content.blogPageSize,
+              total: 0,
+              currentPage: 1,
+              lastPage: 1,
+              url: {
+                current: `/tags/${tag}`,
+                prev: undefined,
+                next: undefined,
+                first: undefined,
+                last: undefined
+              }
+            } as Page<CollectionEntry<'blog'>>
+          }
+        }
+      ]
+    }
     return paginate(filterPosts, {
       pageSize: config.content.blogPageSize,
       params: { tag }
@@ -64,10 +92,18 @@ const paginationProps = {
     </div>
 
     <section id='content' class='animate' aria-label='博客文章列表'>
-      <ul class='flex flex-col gap-y-3 text-start'>
-        {page.data.map((post) => <PostPreview {post} detailed />)}
-      </ul>
-      <Paginator {...paginationProps} />
+      {
+        page.data.length > 0 ? (
+          <>
+            <ul class='flex flex-col gap-y-3 text-start'>
+              {page.data.map((post) => <PostPreview {post} detailed />)}
+            </ul>
+            <Paginator {...paginationProps} />
+          </>
+        ) : (
+          <p class='text-muted-foreground'>该标签下暂无文章，发布后会显示在这里。</p>
+        )
+      }
     </section>
   </main>
 </PageLayout>

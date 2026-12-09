@@ -3,12 +3,19 @@ import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
 import { backgrounds } from './data/backgrounds'
-import { blogSeries } from './data/series'
+import { blogSeries, presetTags } from './data/series'
+
+const presetTagByLower = new Map<string, string>(
+  presetTags.map((tag) => [tag.toLowerCase(), tag])
+)
 
 function removeDupsAndLowerCase(array: string[]) {
   if (!array.length) return array
-  const lowercaseItems = array.map((str) => str.toLowerCase())
-  const distinctItems = new Set(lowercaseItems)
+  const normalizedItems = array.map((str) => {
+    const trimmed = str.trim()
+    return presetTagByLower.get(trimmed.toLowerCase()) ?? trimmed.toLowerCase()
+  })
+  const distinctItems = new Set(normalizedItems)
   return Array.from(distinctItems)
 }
 

@@ -3,10 +3,11 @@ import type { GetStaticPaths, Page } from 'astro'
 import type { CollectionEntry } from 'astro:content'
 
 import { Paginator, PostPreview } from 'astro-pure/components/pages'
-import { getBlogCollection, getUniqueTagsWithCount } from 'astro-pure/server'
+import { getBlogCollection } from 'astro-pure/server'
 import { Button, Icon } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
+import { getBlogTagsWithCount } from '@/utils/blog-tags'
 import config from '@/site-config'
 
 import { blogSeries } from '../../data/series'
@@ -15,7 +16,7 @@ export const prerender = true
 
 export const getStaticPaths = (async ({ paginate }) => {
   const collections = sortBlogPostsByDate(await getBlogCollection())
-  const uniqueTags = getUniqueTagsWithCount(collections).map(([tag]) => tag)
+  const uniqueTags = getBlogTagsWithCount(collections).map(([tag]) => tag)
   const collectionsCount = collections.length
   return paginate(collections, {
     pageSize: config.content.blogPageSize,
