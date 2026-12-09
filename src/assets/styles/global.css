@@ -152,7 +152,7 @@ span.katex-display {
     right: 0.75rem;
     user-select: none;
     & .success::before {
-      content: 'Copied!';
+      content: '已复制';
       position: absolute;
       right: 100%;
       top: 0;
@@ -227,7 +227,7 @@ span.katex-display {
     margin: 0;
     border-top: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
     & .desc::before {
-      content: 'Collapse';
+      content: '收起';
     }
     & svg {
       transition: transform 0.2s ease;
@@ -243,7 +243,7 @@ span.katex-display {
       margin: 0.5rem;
       border: 1px solid hsl(var(--border) / var(--un-border-opacity, 1));
       & .desc::before {
-        content: 'Show all';
+        content: '展开全部';
       }
       & svg {
         transform: rotate(0deg);
@@ -280,4 +280,55 @@ span.katex-display {
     background-color: var(--scrollbar-thumb);
     border-radius: 999px;
   }
+}
+
+/* [Greek Classical Ornaments — shared across BaseLayout & BlogBaseLayout] */
+.greek-meander-rule {
+  display: block;
+  width: 100%;
+  height: 8px;
+  background-image: url('/images/greek-meander.svg');
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 16px 8px;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+.dark .greek-meander-rule {
+  opacity: 0.46;
+  filter: brightness(1.3);
+}
+
+.greek-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  width: min(100%, 16rem);
+  color: hsl(var(--gold) / 0.88);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+}
+
+.greek-divider::before,
+.greek-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, hsl(var(--gold) / 0.55), transparent);
+}
+
+.font-hellenic-display {
+  font-family: var(--font-display);
+}
+
+.font-hellenic-title {
+  font-family: var(--font-title);
+}
+
+/* Greek TOC heading localization on non-blog CommonPage layouts */
+toc-heading > h2 {
+  font-family: var(--font-title);
 }

@@ -57,16 +57,35 @@ export default defineConfig({
   // https://docs.astro.build/en/guides/fonts/
   fonts: [
     {
-      provider: fontProviders.fontshare(),
-      name: 'Satoshi',
-      cssVariable: '--font-satoshi',
-      // Default included:
-      // weights: [400],
-      // styles: ["normal", "italics"],
-      // subsets: ["cyrillic-ext", "cyrillic", "greek-ext", "greek", "vietnamese", "latin-ext", "latin"],
-      // fallbacks: ["sans-serif"],
+      provider: fontProviders.google(),
+      name: 'Cinzel',
+      cssVariable: '--font-hellenic-display',
+      styles: ['normal'],
+      weights: [500, 600, 700],
+      subsets: ['latin']
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Cormorant Garamond',
+      cssVariable: '--font-hellenic-serif',
       styles: ['normal', 'italic'],
-      weights: [400, 500],
+      weights: [400, 500, 600],
+      subsets: ['latin']
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'GFS Neohellenic',
+      cssVariable: '--font-hellenic-sans',
+      styles: ['normal', 'italic'],
+      weights: [400, 700],
+      subsets: ['latin', 'greek']
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'JetBrains Mono',
+      cssVariable: '--font-hellenic-mono',
+      styles: ['normal'],
+      weights: [400],
       subsets: ['latin']
     }
   ],

@@ -1,9 +1,9 @@
 .page-background {
   --page-art: url('/images/backgrounds/coast.webp');
   --page-art-position: 72% center;
-  --page-veil: 210 33% 99%;
-  --page-veil-center: 0.46;
-  --page-veil-edge: 0.1;
+  --page-veil: var(--background);
+  --page-veil-center: 0.52;
+  --page-veil-edge: 0.14;
   isolation: isolate;
 }
 
@@ -85,7 +85,7 @@
 }
 
 .dark .page-background {
-  --page-veil: 221 38% 8%;
+  --page-veil: var(--background);
   --page-veil-center: 0.88;
   --page-veil-edge: 0.63;
 }

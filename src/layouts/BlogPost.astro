@@ -133,8 +133,15 @@ const relatedPosts = series
 
   .article-kicker {
     margin-block-end: 0.65rem;
-    color: var(--accent);
-    font-weight: 650;
+    color: var(--accent-gold);
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .article-kicker a::before {
+    content: '✦ ';
+    font-size: 0.78em;
   }
 
   .article-kicker:empty {
