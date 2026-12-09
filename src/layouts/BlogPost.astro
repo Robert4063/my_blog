@@ -92,3 +92,15 @@ const relatedPosts = series
 </PageLayout>
 
 {config.integ.mediumZoom.enable && <MediumZoom />}
+
+<style>
+  :global(#content-header .article-info h1) {
+    font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: hsl(var(--foreground) / 1);
+    border-left: 4px solid hsl(var(--primary) / 0.85);
+    padding-left: 0.85rem;
+  }
+</style>

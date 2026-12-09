@@ -54,6 +54,36 @@
   --page-veil-center: 0.56;
 }
 
+.page-background[data-background='ts-attention'] {
+  --page-art: url('/images/backgrounds/ts-attention.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.5;
+}
+
+.page-background[data-background='ts-matrix'] {
+  --page-art: url('/images/backgrounds/ts-matrix.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.5;
+}
+
+.page-background[data-background='ts-pathways'] {
+  --page-art: url('/images/backgrounds/ts-pathways.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.5;
+}
+
+.page-background[data-background='ts-world'] {
+  --page-art: url('/images/backgrounds/ts-world.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.52;
+}
+
+.page-background[data-background='ts-spectrum'] {
+  --page-art: url('/images/backgrounds/ts-spectrum.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.5;
+}
+
 .dark .page-background {
   --page-veil: 221 38% 8%;
   --page-veil-center: 0.88;

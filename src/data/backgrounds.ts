@@ -7,7 +7,12 @@ export const backgrounds = [
   'cobbler',
   'snow-inn',
   'town-lights',
-  'mountain-painting'
+  'mountain-painting',
+  'ts-attention',
+  'ts-matrix',
+  'ts-pathways',
+  'ts-world',
+  'ts-spectrum'
 ] as const
 export type Background = (typeof backgrounds)[number]
 
