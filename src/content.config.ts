@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
+import { backgrounds } from './data/backgrounds'
 import { blogSeries } from './data/series'
 
 function removeDupsAndLowerCase(array: string[]) {
@@ -36,6 +37,8 @@ const blog = defineCollection({
         .optional(),
       tags: z.array(z.string()).default([]).transform(removeDupsAndLowerCase),
       series: z.enum(blogSeries.map(({ slug }) => slug)).optional(),
+      seriesOrder: z.number().int().positive().optional(),
+      background: z.enum(backgrounds).optional(),
       language: z.string().optional(),
       draft: z.boolean().default(false),
       pin: z.boolean().optional(),

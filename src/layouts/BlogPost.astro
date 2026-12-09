@@ -10,6 +10,7 @@ import { ArticleBottom, Hero, TOC } from 'astro-pure/components/pages'
 import PageLayout from '@/layouts/ContentLayout.astro'
 import ArticleInfo from '@/components/blog/ArticleInfo.astro'
 import { Comment, PageInfo } from '@/components/waline'
+import { compareSeriesPosts } from '@/utils/blog-order'
 import config from 'virtual:config'
 
 import { blogSeries } from '../data/series'
@@ -47,11 +48,15 @@ const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString()
 const primaryColor = data.heroImage?.color ?? 'hsl(var(--primary) / var(--un-text-opacity))'
 const showComments = config.integ.waline.enable && !isDraft && enableComment
 const series = blogSeries.find(({ slug }) => slug === data.series)
+const relatedPosts = series
+  ? posts.filter((post) => post.data.series === series.slug).sort(compareSeriesPosts)
+  : posts
 ---
 
 <PageLayout
   meta={{ articleDate, description, ogImage: socialImage, title }}
   highlightColor={primaryColor}
+  background={data.background ?? series?.background}
   back='/blog'
 >
   {!!headings.length && <TOC {headings} slot='sidebar' />}
@@ -78,7 +83,7 @@ const series = blogSeries.find(({ slug }) => slug === data.series)
   <Fragment slot='bottom'>
     <ArticleInfo {title} {publishDate} image={socialImage} />
     {/* Article recommend */}
-    <ArticleBottom collections={posts} {id} class='mt-3 sm:mt-6' />
+    <ArticleBottom collections={relatedPosts} {id} class='mt-3 sm:mt-6' />
     {/* Comment */}
     {showComments && <Comment class='mt-3 sm:mt-6' />}
   </Fragment>

@@ -3,6 +3,8 @@ title: '第一封信'
 description: '这是我第一次给你写信。'
 publishDate: '2026-12-09'
 series: to-emily
+seriesOrder: 1
+background: tavern
 language: '中文'
 ---
 
