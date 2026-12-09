@@ -15,12 +15,13 @@ interface Props {
 const { title, headings, view, comment: enableComment, ...props } = Astro.props
 ---
 
-<PageLayout meta={{ title }} {...props}>
+<PageLayout meta={{ title }} hasSidebar={Boolean(headings?.length)} {...props}>
   {headings?.length && <TOC headings={headings} slot='sidebar' />}
 
   <Fragment slot='header'>
     <h1 class='text-2xl font-medium sm:mb-2 sm:text-3xl'>{title}</h1>
     {view && <PageInfo comment={enableComment} class='italic' />}
+    <hr class='journey-rule mt-4' />
   </Fragment>
 
   <slot />

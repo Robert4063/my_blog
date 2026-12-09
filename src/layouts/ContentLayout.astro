@@ -5,46 +5,86 @@ import { BackToTop } from 'astro-pure/components/pages'
 import { Button, Icon } from 'astro-pure/user'
 import { cn } from 'astro-pure/utils'
 import PageLayout from '@/layouts/BaseLayout.astro'
+import JourneyArticlePlate from '@/components/JourneyArticlePlate.astro'
+import type { JourneyArtwork } from '@/data/journey-theme'
 import { integ } from '@/site-config'
 
 interface Props extends ComponentProps<typeof PageLayout> {
   back?: string
+  hasSidebar?: boolean
+  articlePlate?: JourneyArtwork
 }
 
-const { meta, back = '/', ...props } = Astro.props
+const {
+  meta,
+  back = '/',
+  hasSidebar = Astro.slots.has('sidebar'),
+  articlePlate,
+  journeyCategory,
+  ...props
+} = Astro.props
+
+const isEpistolary = journeyCategory === 'emily'
 ---
 
-<PageLayout {meta} {...props}>
+<PageLayout {meta} {journeyCategory} {...props}>
   <Button title='返回' href={back} variant='back' />
-  <main class='mt-6 items-start gap-x-10 md:flex'>
+  <main
+    class:list={[
+      'mt-6 items-start gap-x-10',
+      hasSidebar ? 'md:flex' : 'mx-auto',
+      !hasSidebar && (isEpistolary ? 'max-w-[48rem]' : 'max-w-[52rem]')
+    ]}
+  >
     {/* Sidebar */}
-    <aside
-      class='animate top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
-      style='height:calc(100vh - 7rem);'
-      id='sidebar'
-      aria-label='目录'
-      tabindex='-1'
-    >
-      <slot name='sidebar' />
-    </aside>
-    <div
-      id='sidebar-shade'
-      class='fixed top-0 start-0 w-full h-full'
-      style='display:none;background-color:#00000091;z-index:31'
-    >
-    </div>
+    {
+      hasSidebar && (
+        <>
+          <aside
+            class='animate journey-toc-panel top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
+            style='height:calc(100vh - 7rem);'
+            id='sidebar'
+            aria-label='目录'
+            tabindex='-1'
+          >
+            <div class='mb-3 flex justify-end md:hidden'>
+              <button
+                type='button'
+                id='sidebar-close-btn'
+                aria-label='关闭目录'
+                class='inline-flex items-center justify-center rounded-lg border bg-background/85 px-2.5 py-1 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground'
+              >
+                关闭 ×
+              </button>
+            </div>
+            <slot name='sidebar' />
+          </aside>
+          <div
+            id='sidebar-shade'
+            class='fixed top-0 start-0 w-full h-full'
+            style='display:none;background-color:#00000091;z-index:31'
+          />
+        </>
+      )
+    }
 
     <article data-pagefind-body class='min-w-0 grow'>
       {/* Content header */}
-      <div id='content-header' class='animate'>
-        <slot name='header' />
+      <div
+        id='content-header'
+        class:list={['animate', articlePlate && 'journey-header-block']}
+      >
+        {articlePlate && <JourneyArticlePlate artwork={articlePlate} />}
+        <div class:list={[articlePlate && 'journey-header-meta']}>
+          <slot name='header' />
+        </div>
       </div>
 
       {/* Content */}
       <div
         id='content'
         class={cn(
-          'max-w-none animate mt-8 md:min-w-[45ch] overflow-x-hidden',
+          'max-w-none animate mt-6 sm:mt-8 md:min-w-[45ch] overflow-x-hidden journey-reading-plane',
           integ.typography.class
         )}
       >
@@ -53,33 +93,48 @@ const { meta, back = '/', ...props } = Astro.props
     </article>
   </main>
 
-  <div class='bottom mt-6 items-start gap-x-10 md:flex'>
+  <div
+    class:list={[
+      'bottom mt-6 items-start gap-x-10',
+      hasSidebar ? 'md:flex' : 'mx-auto',
+      !hasSidebar && (isEpistolary ? 'max-w-[48rem]' : 'max-w-[52rem]')
+    ]}
+  >
     {/* Bottom */}
     <div class='flex-1 text-muted-foreground md:min-w-[50ch]'>
       <slot name='bottom' />
     </div>
-    <div class='min-w-48 basis-60'>
-      <slot name='bottom-sidebar' />
-    </div>
+    {
+      hasSidebar && (
+        <div class='min-w-48 basis-60'>
+          <slot name='bottom-sidebar' />
+        </div>
+      )
+    }
   </div>
 
   <BackToTop header='content-header' content='content'>
-    <button
-      slot='other-icons'
-      type='button'
-      aria-label='切换目录'
-      aria-controls='sidebar'
-      aria-expanded='false'
-      class='size-10 flex items-center justify-center rounded-full border-2 border-transparent bg-muted text-muted-foreground duration-300 hover:border-border/75 md:hidden sm:size-12'
-      id='sidebar-btn'
-    >
-      <Icon name='list' />
-    </button>
+    {
+      hasSidebar && (
+        <button
+          slot='other-icons'
+          type='button'
+          aria-label='切换目录'
+          aria-controls='sidebar'
+          aria-expanded='false'
+          class='size-10 flex items-center justify-center rounded-full border-2 border-transparent bg-muted text-muted-foreground duration-300 hover:border-border/75 md:hidden sm:size-12'
+          id='sidebar-btn'
+        >
+          <Icon name='list' />
+        </button>
+      )
+    }
   </BackToTop>
 </PageLayout>
 
 <script>
   const sidebarButton = document.getElementById('sidebar-btn')
+  const sidebarCloseButton = document.getElementById('sidebar-close-btn')
   const sidebar = document.getElementById('sidebar')
   const sidebarShade = document.getElementById('sidebar-shade')
 
@@ -92,6 +147,10 @@ const { meta, back = '/', ...props } = Astro.props
     }
 
     sidebarButton.addEventListener('click', () => setSidebar(!sidebar.classList.contains('show')))
+    sidebarCloseButton?.addEventListener('click', () => {
+      setSidebar(false)
+      sidebarButton.focus()
+    })
     sidebarShade.addEventListener('click', () => {
       setSidebar(false)
       sidebarButton.focus()

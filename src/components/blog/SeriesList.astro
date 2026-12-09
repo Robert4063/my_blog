@@ -1,20 +1,31 @@
 ---
 import { Button } from 'astro-pure/user'
+import { getSeriesCategory } from '@/data/journey-theme'
 
 import { blogSeries } from '../../data/series'
 ---
 
-<ul class='flex flex-col gap-2' aria-label='文章系列'>
+<ul class='flex flex-col gap-2.5' aria-label='文章系列'>
   {
-    blogSeries.map(({ slug, title, topic }) => (
-      <li>
-        <Button href={'/series/' + slug} variant='ahead' class='w-full justify-between'>
-          <span class='flex flex-col'>
-            <span class='font-medium text-foreground'>{title}</span>
-            <small>{topic}</small>
-          </span>
-        </Button>
-      </li>
-    ))
+    blogSeries.map(({ slug, title, topic }) => {
+      const category = getSeriesCategory(slug)
+      return (
+        <li>
+          <Button
+            href={'/series/' + slug}
+            variant='ahead'
+            class='w-full justify-between bg-background/80 px-3 py-2 hover:border-primary/35 hover:bg-muted/90'
+          >
+            <span class='flex items-center gap-2.5'>
+              <span class={`journey-dot journey-dot--${category}`} aria-hidden='true' />
+              <span class='flex flex-col'>
+                <span class='font-medium text-foreground'>{title}</span>
+                <small>{topic}</small>
+              </span>
+            </span>
+          </Button>
+        </li>
+      )
+    })
   }
 </ul>

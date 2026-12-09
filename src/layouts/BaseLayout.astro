@@ -2,23 +2,39 @@
 import { Footer, Header, ThemeProvider } from 'astro-pure/components/basic'
 import type { SiteMeta } from 'astro-pure/types'
 import BaseHead from '@/components/BaseHead.astro'
+import JourneyBackdrop from '@/components/JourneyBackdrop.astro'
+import {
+  categoryHighlightColors,
+  sharedJourneyArtwork,
+  type JourneyArtwork,
+  type JourneyCategory
+} from '@/data/journey-theme'
 import config from '@/site-config'
 
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseLayout /> component.
 import '@/assets/styles/global.css'
 import '@/assets/styles/app.css'
+import '@/assets/styles/journey.css'
 
 interface Props {
   meta: SiteMeta
   highlightColor?: string
+  journeyCategory?: JourneyCategory
+  journeyArtwork?: JourneyArtwork
 }
 
 const {
   meta: { articleDate, description = config.description, ogImage, title },
   highlightColor,
+  journeyCategory,
+  journeyArtwork,
   ...props
 } = Astro.props
+
+const activeArtwork = journeyArtwork ?? sharedJourneyArtwork
+const activeCategory = journeyCategory ?? activeArtwork.category
+const resolvedHighlightColor = highlightColor ?? categoryHighlightColors[activeCategory]
 ---
 
 <html lang={config.locale.lang}>
@@ -27,20 +43,17 @@ const {
     <ThemeProvider />
   </head>
 
-  <body class='flex justify-center bg-background text-foreground' {...props}>
+  <body
+    class='flex justify-center bg-background text-foreground'
+    data-journey-category={activeCategory}
+    data-journey-page={activeArtwork.id}
+    {...props}
+  >
     <a
       class='sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-60 focus:rounded-lg focus:border focus:bg-background focus:px-3 focus:py-2'
       href='#main-content'>跳到正文</a
     >
-    {
-      highlightColor && (
-        <div
-          id='highlight-gradient'
-          class='pointer-events-none absolute start-0 top-0 z-0 h-screen w-full opacity-25'
-          style={`background-image:linear-gradient(${highlightColor},transparent)`}
-        />
-      )
-    }
+    <JourneyBackdrop artwork={activeArtwork} />
     <div
       id='main-container'
       class='w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
@@ -53,7 +66,7 @@ const {
     </div>
 
     {/* Set highlight color */}
-    <style define:vars={{ highlightColor }}>
+    <style define:vars={{ highlightColor: resolvedHighlightColor }}>
       :global(.highlight) {
         --highlight-fg: color-mix(
           in srgb,

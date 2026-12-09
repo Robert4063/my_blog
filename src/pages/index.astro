@@ -7,6 +7,7 @@ import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
+import { getSeriesCategory } from '@/data/journey-theme'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
 import config, { profile } from '@/site-config'
 
@@ -24,16 +25,21 @@ const loadImage = images[imagePath]
 if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 ---
 
-<PageLayout meta={{ title: '首页' }} highlightColor='#659EB9'>
-  <main class='flex w-full flex-col items-center' data-pagefind-body>
-    <section id='content-header' class='animate mb-10 flex flex-col items-center gap-y-7 text-center'>
-      <Image
-        src={loadImage()}
-        alt={config.logo.alt || '博客头像'}
-        class='h-28 w-auto rounded-full border p-1'
-        loading='eager'
-        fetchpriority='high'
-      />
+<PageLayout meta={{ title: '首页' }}>
+  <main class='flex w-full flex-col items-center pb-4 pt-2 sm:pt-4' data-pagefind-body>
+    <section
+      id='content-header'
+      class='animate mb-12 flex flex-col items-center gap-y-6 text-center sm:mb-14'
+    >
+      <div class='rounded-full border border-border/90 bg-background/85 p-1.5 shadow-sm backdrop-blur-xs'>
+        <Image
+          src={loadImage()}
+          alt={config.logo.alt || '博客头像'}
+          class='h-28 w-auto rounded-full border border-primary/25 p-0.5'
+          loading='eager'
+          fetchpriority='high'
+        />
+      </div>
       <div class='flex flex-col items-center gap-y-4'>
         <div class='flex flex-col items-center gap-1.5'>
           <p class='font-medium text-primary'>{profile.englishName}</p>
@@ -50,17 +56,19 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       </div>
     </section>
 
-    <div id='content' class='animate w-full flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+    <div id='content' class='animate w-full flex flex-col gap-y-12 md:w-11/12 lg:w-[92%]'>
       <Section title='关于'>
-        <p class='text-muted-foreground'>
-          我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
-        </p>
+        <div class='journey-surface px-4 py-3.5 sm:px-5 sm:py-4'>
+          <p class='text-muted-foreground'>
+            我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
+          </p>
+        </div>
         <Button title='关于我' class='w-fit self-end' href='/about' variant='ahead' />
       </Section>
       {
         latestPosts.length > 0 && (
           <Section title='最新文章'>
-            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+            <ul class='flex flex-col gap-y-2 sm:gap-y-2.5'>
               {latestPosts.map((post) => <PostPreview {post} />)}
             </ul>
             <Button title='阅读博客' class='w-fit self-end' href='/blog' variant='ahead' />
@@ -69,13 +77,27 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       }
 
       <Section title='系列'>
-        <ul class='flex flex-wrap gap-2'>
+        <ul class='flex flex-wrap gap-2.5'>
           {
-            blogSeries.map(({ slug, title }) => (
-              <li>
-                <Button title={title} href={`/series/${slug}`} variant='ahead' />
-              </li>
-            ))
+            blogSeries.map(({ slug, title }) => {
+              const category = getSeriesCategory(slug)
+              return (
+                <li>
+                  <Button
+                    title={title}
+                    href={`/series/${slug}`}
+                    variant='ahead'
+                    class='bg-background/85 px-3 py-1.5 hover:border-primary/35'
+                  >
+                    <span
+                      slot='before'
+                      class={`journey-dot journey-dot--${category}`}
+                      aria-hidden='true'
+                    />
+                  </Button>
+                </li>
+              )
+            })
           }
         </ul>
       </Section>

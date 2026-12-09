@@ -12,12 +12,13 @@ const meta = {
 
 <PageLayout {meta}>
   <Button title='返回' href='/blog' variant='back' />
-  <main class='mt-6 lg:mt-10'>
-    <div id='content-header' class='animate'>
-      <h1 class='mb-6 text-3xl font-medium'>搜索</h1>
+  <main class='mx-auto mt-6 max-w-[52rem] lg:mt-10'>
+    <div id='content-header' class='animate mb-6'>
+      <h1 class='mb-4 text-3xl font-medium'>搜索</h1>
+      <hr class='journey-rule' />
     </div>
 
-    <div id='content' class='animate'>
+    <div id='content' class='animate journey-surface p-5 sm:p-7'>
       {
         integ.pagefind ? (
           <>
