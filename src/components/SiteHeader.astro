@@ -1,0 +1,220 @@
+---
+import { Icon } from 'astro-pure/user'
+import { profile } from '@/site-config'
+import config from 'virtual:config'
+
+const pathname = Astro.url.pathname
+const menu = (config.header.menu ?? []).flatMap((item) =>
+  item.link === '/projects' ? [item, { title: '文档', link: '/docs' }] : [item]
+)
+---
+
+<site-header class='site-header'>
+  <div class='site-frame site-header-inner'>
+    <a class='site-brand' href='/' aria-label={`${profile.name}的博客首页`}>
+      <img src={config.favicon.href} alt='' width='32' height='32' />
+      <span><strong>{profile.name}</strong><small lang='en'>{profile.englishName}</small></span>
+    </a>
+
+    <nav id='site-navigation' class='site-navigation' aria-label='主导航'>
+      {
+        menu.map(({ title, link }) => {
+          const current = pathname === link
+          const inSection = pathname.startsWith(`${link}/`)
+          return (
+            <a
+              href={link}
+              aria-current={current ? 'page' : inSection ? 'location' : undefined}
+              data-astro-prefetch
+            >
+              {title}
+            </a>
+          )
+        })
+      }
+    </nav>
+
+    <div class='site-controls'>
+      <a class='site-icon-button' href='/search' aria-label='搜索' title='搜索'>
+        <Icon name='search' class='size-5' />
+      </a>
+      <button
+        class='site-icon-button'
+        type='button'
+        data-theme-toggle
+        data-mode='system'
+        aria-label='切换配色模式'
+      >
+        <Icon name='computer' class='size-5 theme-system' />
+        <Icon name='sun' class='size-5 theme-light' />
+        <Icon name='moon' class='size-5 theme-dark' />
+      </button>
+      <button
+        class='site-icon-button site-menu-toggle'
+        type='button'
+        data-menu-toggle
+        aria-label='菜单'
+        aria-expanded='false'
+        aria-controls='site-navigation'
+      >
+        <Icon name='menu' class='size-5' />
+      </button>
+    </div>
+  </div>
+</site-header>
+
+<script>
+  import { getTheme, setTheme, showToast } from 'astro-pure/utils'
+
+  class SiteHeader extends HTMLElement {
+    connectedCallback() {
+      const themeButton = this.querySelector<HTMLButtonElement>('[data-theme-toggle]')
+      const menuButton = this.querySelector<HTMLButtonElement>('[data-menu-toggle]')
+      if (!themeButton || !menuButton) return
+
+      const setMenu = (open: boolean) => {
+        this.toggleAttribute('data-menu-open', open)
+        menuButton.setAttribute('aria-expanded', String(open))
+      }
+      const updateThemeControl = () => {
+        const saved = getTheme()
+        const mode = saved === 'dark' || saved === 'light' ? saved : 'system'
+        const label = { system: '跟随系统', dark: '深色', light: '浅色' }[mode]
+        themeButton.dataset.mode = mode
+        themeButton.setAttribute('aria-label', `切换配色（当前${label}）`)
+        themeButton.title = `当前${label}`
+        return label
+      }
+
+      updateThemeControl()
+      this.setAttribute('data-enhanced', '')
+      themeButton.onclick = () => {
+        setTheme(undefined, true)
+        showToast({ message: `配色已切换为${updateThemeControl()}` })
+      }
+      menuButton.onclick = () => setMenu(!this.hasAttribute('data-menu-open'))
+      this.onkeydown = (event) => {
+        if (event.key === 'Escape' && this.hasAttribute('data-menu-open')) {
+          setMenu(false)
+          menuButton.focus()
+        }
+      }
+    }
+  }
+
+  customElements.define('site-header', SiteHeader)
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 30;
+    display: block;
+    padding-block-start: env(safe-area-inset-top);
+    border-block-end: 1px solid var(--rule);
+    background: hsl(var(--background) / 0.94);
+    backdrop-filter: blur(14px);
+  }
+
+  .site-header-inner {
+    min-block-size: 4.45rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    justify-self: start;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .site-brand img {
+    border-radius: 0.32rem;
+    flex: none;
+  }
+
+  .site-brand strong {
+    display: block;
+    font: 650 1rem / 1.25 var(--font-title);
+  }
+
+  .site-brand small {
+    display: block;
+    margin-block-start: 0.12rem;
+    color: var(--ink-muted);
+    font-size: 0.76rem;
+    letter-spacing: 0.045em;
+  }
+
+  .site-navigation {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2vw, 1.6rem);
+    font-size: 0.9rem;
+  }
+
+  .site-navigation a {
+    padding-block: 0.55rem;
+    border-block-end: 1px solid transparent;
+    color: var(--ink-muted);
+  }
+
+  .site-navigation a:hover,
+  .site-navigation a[aria-current] {
+    color: var(--accent);
+    border-block-end-color: var(--accent);
+  }
+
+  .site-controls {
+    display: flex;
+    gap: 0.2rem;
+    align-items: center;
+  }
+
+  [data-theme-toggle] :global(.theme-light),
+  [data-theme-toggle] :global(.theme-dark),
+  [data-theme-toggle]:not([data-mode='system']) :global(.theme-system),
+  button.site-menu-toggle {
+    display: none;
+  }
+
+  [data-theme-toggle][data-mode='light'] :global(.theme-light),
+  [data-theme-toggle][data-mode='dark'] :global(.theme-dark) {
+    display: block;
+  }
+
+  @media (max-width: 47.99rem) {
+    .site-header-inner {
+      min-block-size: 4rem;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.5rem;
+      row-gap: 0;
+    }
+
+    .site-controls {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .site-navigation {
+      grid-column: 1 / -1;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.15rem;
+      padding: 0.2rem 0 0.75rem;
+    }
+
+    .site-header[data-enhanced] .site-menu-toggle {
+      display: inline-flex;
+    }
+
+    .site-header[data-enhanced]:not([data-menu-open]) .site-navigation {
+      display: none;
+    }
+  }
+</style>

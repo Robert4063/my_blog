@@ -1,0 +1,45 @@
+---
+import { ThemeProvider } from 'astro-pure/components/basic'
+import type { SiteMeta } from 'astro-pure/types'
+import BaseHead from '@/components/BaseHead.astro'
+import SiteFooter from '@/components/SiteFooter.astro'
+import SiteHeader from '@/components/SiteHeader.astro'
+import config from '@/site-config'
+
+import '@fontsource-variable/noto-serif-sc'
+import '@/assets/styles/global.css'
+import '@/assets/styles/blog.css'
+
+import type { Background } from '../data/backgrounds'
+
+interface Props {
+  meta: SiteMeta
+  background?: Background
+}
+
+const {
+  meta: { articleDate, description = config.description, ogImage, title },
+  background = 'notebook'
+} = Astro.props
+---
+
+<html lang={config.locale.lang} class='blog-theme'>
+  <head>
+    <BaseHead {articleDate} {description} {ogImage} {title} />
+    <link rel='stylesheet' href='/styles/page-background.css' />
+    <ThemeProvider />
+  </head>
+
+  <body class='page-background bg-background text-foreground' data-background={background}>
+    <div class='site-shell'>
+      <a class='site-skip-link' href='#main-content'>跳到正文</a>
+      <SiteHeader />
+      <div id='main-container' class='site-frame site-main'>
+        <div id='main-content' class='site-content' tabindex='-1'>
+          <slot />
+        </div>
+        <SiteFooter />
+      </div>
+    </div>
+  </body>
+</html>

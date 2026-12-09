@@ -1,0 +1,44 @@
+---
+import type { MarkdownHeading } from 'astro'
+
+import { TOC } from 'astro-pure/components/pages'
+
+interface Props {
+  headings: MarkdownHeading[]
+}
+
+const { headings } = Astro.props
+const entries = headings.map((heading) => ({
+  ...heading,
+  text: heading.text.split(/\s+——\s+/, 1)[0]
+}))
+---
+
+<nav class='reading-outline' aria-label='本文目录'>
+  <h2>本文目录</h2>
+  <TOC headings={entries} />
+</nav>
+
+<style>
+  .reading-outline > h2 {
+    font: 650 1rem / 1.4 var(--font-title);
+  }
+
+  .reading-outline :global(toc-heading > h2) {
+    display: none;
+  }
+
+  .reading-outline :global(toc-heading > ul) {
+    margin-block-start: 0.65rem;
+    font-size: var(--text-small);
+  }
+
+  .reading-outline :global(toc-heading a.toc-item) {
+    display: -webkit-box;
+    margin-inline-start: 0.18rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+</style>

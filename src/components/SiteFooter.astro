@@ -1,0 +1,54 @@
+---
+import config from '@/site-config'
+---
+
+<footer class='site-footer'>
+  <div class='site-footer-row'>
+    <span>{config.footer?.year} {config.author}</span>
+    <nav aria-label='站点页脚'>
+      <a href='/archives'>归档</a>
+      <a href='/terms'>站点条款</a>
+      {(config.footer?.social ?? []).map(({ href, label }) => <a {href}>{label}</a>)}
+    </nav>
+  </div>
+  {
+    config.footer?.credits && (
+      <p class='site-footer-credit'>
+        使用 <a href='https://astro.build/'>Astro</a> 和{' '}
+        <a href='https://github.com/cworld1/astro-theme-pure'>Astro Theme Pure</a> 构建
+      </p>
+    )
+  }
+</footer>
+
+<style>
+  .site-footer {
+    margin-block-start: clamp(3.5rem, 8vw, 6.5rem);
+    padding-block: 1.4rem max(2rem, env(safe-area-inset-bottom));
+    border-block-start: 1px solid var(--rule);
+    color: var(--ink-muted);
+    font-size: var(--text-small);
+  }
+
+  .site-footer-row,
+  .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.35rem;
+  }
+
+  .site-footer-row {
+    justify-content: space-between;
+  }
+
+  .site-footer-credit {
+    margin-block-start: 0.8rem;
+    font-size: 0.76rem;
+  }
+
+  .site-footer-credit a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+</style>
