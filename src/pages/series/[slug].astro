@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+
+import { getBlogCollection } from 'astro-pure/server'
+import { Button } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import PostLink from '@/components/home/PostLink.astro'
+
+import { blogSeries } from '../../data/series'
+
+export const prerender = true
+
+export const getStaticPaths = (async () => {
+  const posts = (await getBlogCollection())
+    .filter(({ data }) => data.series && !data.draft)
+    .sort(
+      (a, b) =>
+        a.data.publishDate.getTime() - b.data.publishDate.getTime() || a.id.localeCompare(b.id)
+    )
+
+  return blogSeries.map(({ slug, title }) => ({
+    params: { slug },
+    props: { title, posts: posts.filter(({ data }) => data.series === slug) }
+  }))
+}) satisfies GetStaticPaths
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>
+const { title, posts } = Astro.props
+---
+
+<PageLayout meta={{ title, description: `阅读《${title}》系列文章。` }}>
+  <Button title='返回博客' href='/blog' variant='back' />
+  <main class='mx-auto mt-8 max-w-3xl sm:mt-12' data-pagefind-body>
+    <header id='content-header' class='animate border-b pb-6'>
+      <h1 class='text-3xl font-medium sm:text-4xl'>{title}</h1>
+    </header>
+    <section id='content' class='animate mt-6' aria-label='系列文章'>
+      {
+        posts.length ? (
+          <ol class='flex flex-col gap-3'>
+            {posts.map((post) => (
+              <li>
+                <PostLink {post} date={post.data.publishDate} />
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p class='text-muted-foreground'>第一篇文章发布后会收录在这里。</p>
+        )
+      }
+    </section>
+  </main>
+</PageLayout>

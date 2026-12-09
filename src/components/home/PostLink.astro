@@ -1,14 +1,15 @@
 ---
 import type { CollectionEntry, CollectionKey } from 'astro:content'
+
 import { FormattedDate } from 'astro-pure/user'
 
 interface Props {
   post: CollectionEntry<CollectionKey>
+  date?: Date
 }
 
-const { post } = Astro.props
+const { post, date = post.data.updatedDate ?? post.data.publishDate } = Astro.props
 const { id, data } = post
-const date = data.updatedDate ?? data.publishDate
 ---
 
 {/* A compact title link does not need to render the article or fetch its remote images. */}
