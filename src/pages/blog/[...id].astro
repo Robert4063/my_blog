@@ -1,13 +1,14 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
 
-import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { getBlogCollection } from 'astro-pure/server'
 import PostLayout from '@/layouts/BlogPost.astro'
+import { sortBlogPostsByDate } from '@/utils/blog-order'
 
 export const prerender = true
 
 export async function getStaticPaths() {
-  const posts = sortMDByDate(await getBlogCollection())
+  const posts = sortBlogPostsByDate(await getBlogCollection())
   return posts.map((post) => ({
     params: { id: post.id },
     props: { post, posts }

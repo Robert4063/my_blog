@@ -5,6 +5,7 @@ import { getBlogCollection } from 'astro-pure/server'
 import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import PostLink from '@/components/home/PostLink.astro'
+import { compareSeriesPosts } from '@/utils/blog-order'
 
 import { blogSeries } from '../../data/series'
 
@@ -13,22 +14,19 @@ export const prerender = true
 export const getStaticPaths = (async () => {
   const posts = (await getBlogCollection())
     .filter(({ data }) => data.series && !data.draft)
-    .sort(
-      (a, b) =>
-        a.data.publishDate.getTime() - b.data.publishDate.getTime() || a.id.localeCompare(b.id)
-    )
+    .sort(compareSeriesPosts)
 
-  return blogSeries.map(({ slug, title }) => ({
+  return blogSeries.map(({ slug, title, background }) => ({
     params: { slug },
-    props: { title, posts: posts.filter(({ data }) => data.series === slug) }
+    props: { title, background, posts: posts.filter(({ data }) => data.series === slug) }
   }))
 }) satisfies GetStaticPaths
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>
-const { title, posts } = Astro.props
+const { title, background, posts } = Astro.props
 ---
 
-<PageLayout meta={{ title, description: `阅读《${title}》系列文章。` }}>
+<PageLayout meta={{ title, description: `阅读《${title}》系列文章。` }} {background}>
   <Button title='返回博客' href='/blog' variant='back' />
   <main class='mx-auto mt-8 max-w-3xl sm:mt-12' data-pagefind-body>
     <header id='content-header' class='animate border-b pb-6'>

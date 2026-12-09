@@ -9,14 +9,21 @@ import config from '@/site-config'
 import '@/assets/styles/global.css'
 import '@/assets/styles/app.css'
 
+import { sectionBackgrounds, type Background } from '../data/backgrounds'
+
 interface Props {
   meta: SiteMeta
   highlightColor?: string
+  background?: Background
+  class?: string
 }
 
+const section = Astro.url.pathname.split('/')[1]
 const {
   meta: { articleDate, description = config.description, ogImage, title },
   highlightColor,
+  background = sectionBackgrounds[section] ?? 'coast',
+  class: className,
   ...props
 } = Astro.props
 ---
@@ -24,10 +31,15 @@ const {
 <html lang={config.locale.lang}>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
+    <link rel='stylesheet' href='/styles/page-background.css' />
     <ThemeProvider />
   </head>
 
-  <body class='flex justify-center bg-background text-foreground' {...props}>
+  <body
+    {...props}
+    class:list={['page-background flex justify-center bg-background text-foreground', className]}
+    data-background={background}
+  >
     {
       highlightColor && (
         <div
@@ -39,7 +51,7 @@ const {
     }
     <div
       id='main-container'
-      class='w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
+      class='relative w-full max-w-[70rem] min-h-[100dvh] flex flex-col justify-between'
     >
       <Header />
       <div class='flex-1 w-full'>

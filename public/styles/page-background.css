@@ -1,0 +1,96 @@
+.page-background {
+  --page-art: url('/images/backgrounds/coast.webp');
+  --page-art-position: 72% center;
+  --page-veil: 210 33% 99%;
+  --page-veil-center: 0.46;
+  --page-veil-edge: 0.1;
+  isolation: isolate;
+}
+
+.page-background[data-background='notebook'] {
+  --page-art: url('/images/backgrounds/notebook.webp');
+  --page-art-position: 83% center;
+}
+
+.page-background[data-background='map'] {
+  --page-art: url('/images/backgrounds/map.webp');
+  --page-art-position: 86% center;
+}
+
+.page-background[data-background='sun-town'] {
+  --page-art: url('/images/backgrounds/sun-town.webp');
+  --page-art-position: 88% center;
+}
+
+.page-background[data-background='tavern'] {
+  --page-art: url('/images/backgrounds/tavern.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.8;
+  --page-veil-edge: 0.24;
+}
+
+.page-background[data-background='cobbler'] {
+  --page-art: url('/images/backgrounds/cobbler.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.62;
+}
+
+.page-background[data-background='snow-inn'] {
+  --page-art: url('/images/backgrounds/snow-inn.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.62;
+}
+
+.page-background[data-background='town-lights'] {
+  --page-art: url('/images/backgrounds/town-lights.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.72;
+  --page-veil-edge: 0.24;
+}
+
+.page-background[data-background='mountain-painting'] {
+  --page-art: url('/images/backgrounds/mountain-painting.webp');
+  --page-art-position: 84% center;
+  --page-veil-center: 0.56;
+}
+
+.dark .page-background {
+  --page-veil: 221 38% 8%;
+  --page-veil-center: 0.88;
+  --page-veil-edge: 0.63;
+}
+
+.dark .page-background[data-background='tavern'] {
+  --page-veil-center: 0.75;
+  --page-veil-edge: 0.38;
+}
+
+.page-background::before {
+  /* Keep the reading area clear while letting the art show along wider margins. */
+  --page-veil-inset: max(0px, calc((100% - 66rem) / 2));
+  --page-veil-paper: hsl(var(--page-veil) / var(--page-veil-center));
+  --page-veil-margin: hsl(var(--page-veil) / var(--page-veil-edge));
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to right,
+      var(--page-veil-margin),
+      var(--page-veil-paper) var(--page-veil-inset),
+      var(--page-veil-paper) calc(100% - var(--page-veil-inset)),
+      var(--page-veil-margin)
+    ),
+    var(--page-art);
+  background-position: center, var(--page-art-position);
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+@media print, (forced-colors: active) {
+  .page-background::before {
+    display: none;
+  }
+}
