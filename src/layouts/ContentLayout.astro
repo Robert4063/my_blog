@@ -5,21 +5,17 @@ import { BackToTop } from 'astro-pure/components/pages'
 import { Button, Icon } from 'astro-pure/user'
 import { cn } from 'astro-pure/utils'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import JourneyArticlePlate from '@/components/JourneyArticlePlate.astro'
-import type { JourneyArtwork } from '@/data/journey-theme'
 import { integ } from '@/site-config'
 
 interface Props extends ComponentProps<typeof PageLayout> {
   back?: string
   hasSidebar?: boolean
-  articlePlate?: JourneyArtwork
 }
 
 const {
   meta,
   back = '/',
   hasSidebar = Astro.slots.has('sidebar'),
-  articlePlate,
   journeyCategory,
   ...props
 } = Astro.props
@@ -33,7 +29,7 @@ const isEpistolary = journeyCategory === 'emily'
     class:list={[
       'mt-6 items-start gap-x-10',
       hasSidebar ? 'md:flex' : 'mx-auto',
-      !hasSidebar && (isEpistolary ? 'max-w-[48rem]' : 'max-w-[52rem]')
+      !hasSidebar && (isEpistolary ? 'max-w-[46rem]' : 'max-w-[52rem]')
     ]}
   >
     {/* Sidebar */}
@@ -70,21 +66,15 @@ const isEpistolary = journeyCategory === 'emily'
 
     <article data-pagefind-body class='min-w-0 grow'>
       {/* Content header */}
-      <div
-        id='content-header'
-        class:list={['animate', articlePlate && 'journey-header-block']}
-      >
-        {articlePlate && <JourneyArticlePlate artwork={articlePlate} />}
-        <div class:list={[articlePlate && 'journey-header-meta']}>
-          <slot name='header' />
-        </div>
+      <div id='content-header' class='animate'>
+        <slot name='header' />
       </div>
 
       {/* Content */}
       <div
         id='content'
         class={cn(
-          'max-w-none animate mt-6 sm:mt-8 md:min-w-[45ch] overflow-x-hidden journey-reading-plane',
+          'max-w-none animate mt-8 md:min-w-[45ch] overflow-x-hidden journey-open-prose',
           integ.typography.class
         )}
       >
@@ -95,9 +85,9 @@ const isEpistolary = journeyCategory === 'emily'
 
   <div
     class:list={[
-      'bottom mt-6 items-start gap-x-10',
+      'bottom mt-8 items-start gap-x-10',
       hasSidebar ? 'md:flex' : 'mx-auto',
-      !hasSidebar && (isEpistolary ? 'max-w-[48rem]' : 'max-w-[52rem]')
+      !hasSidebar && (isEpistolary ? 'max-w-[46rem]' : 'max-w-[52rem]')
     ]}
   >
     {/* Bottom */}

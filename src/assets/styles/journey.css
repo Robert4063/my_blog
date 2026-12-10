@@ -1,75 +1,75 @@
 /*
- * A Journey of Thought — Modern Humanism × Classical Art × Literary Journal
+ * A Journey of Thought — Harmonious Cool Porcelain & Classical Ink-Blue Palette
  * Surface, color harmony, and spatial layout only.
  * STRICTLY preserves all Astro Pure / UnoCSS fonts, font sizes, font weights, line heights, and typography metrics.
  */
 
 :root {
-  /* Base: warm archival ivory, parchment & pale limestone */
-  --primary: 206 34% 40%;
-  --foreground: 218 18% 15%;
-  --muted-foreground: 34 9% 35%;
-  --background: 40 30% 96.5%;
-  --muted: 38 22% 92.5%;
-  --card: 37 18% 87.5%;
-  --border: 37 15% 83%;
-  --input: 38 15% 86%;
-  --ring: 206 34% 40%;
+  /* Luminous porcelain-white paper & deep ink-slate matching cool watercolor washes effortlessly */
+  --primary: 210 44% 38%;
+  --foreground: 218 28% 13%;
+  --muted-foreground: 216 14% 34%;
+  --background: 210 25% 98.5%;
+  --muted: 212 24% 94.5%;
+  --card: 212 20% 89.5%;
+  --border: 214 18% 85%;
+  --input: 214 18% 88%;
+  --ring: 210 44% 38%;
 
-  /* Category pigment tokens for subtle markers */
-  --journey-shared: 206 34% 40%;
-  --journey-paper: 152 20% 34%;
-  --journey-sii: 33 36% 40%;
-  --journey-emily: 14 38% 42%;
+  /* Harmonized mineral-ink category markers */
+  --journey-shared: 210 44% 38%;
+  --journey-paper: 202 48% 34%;
+  --journey-sii: 220 42% 38%;
+  --journey-emily: 214 38% 36%;
 }
 
 .dark {
-  /* Nocturnal scholar study & lamp-lit parchment */
-  --primary: 202 52% 76%;
-  --foreground: 40 20% 91%;
-  --muted-foreground: 36 10% 68%;
-  --background: 220 15% 10.5%;
-  --muted: 220 13% 15%;
-  --card: 220 12% 20.5%;
-  --border: 220 11% 24.5%;
-  --input: 220 11% 21%;
-  --ring: 202 52% 76%;
+  /* Calm nocturnal study in deep ink-navy & soft moonlight slate */
+  --primary: 204 72% 74%;
+  --foreground: 210 24% 93%;
+  --muted-foreground: 214 14% 70%;
+  --background: 220 22% 9.5%;
+  --muted: 220 18% 14.5%;
+  --card: 220 16% 20%;
+  --border: 220 15% 23%;
+  --input: 220 15% 20%;
+  --ring: 204 72% 74%;
 
-  --journey-shared: 202 52% 76%;
-  --journey-paper: 148 28% 70%;
-  --journey-sii: 36 46% 72%;
-  --journey-emily: 18 48% 73%;
+  --journey-shared: 204 72% 74%;
+  --journey-paper: 196 66% 72%;
+  --journey-sii: 218 68% 76%;
+  --journey-emily: 210 58% 75%;
 }
 
-/* Subtle book-section primary accents per category */
+/* Subtle within-family ink nuances per category (zero temperature clash!) */
 body[data-journey-category='paper'] {
-  --primary: 152 20% 34%;
-  --ring: 152 20% 34%;
+  --primary: 202 48% 34%;
+  --ring: 202 48% 34%;
 }
 
 body[data-journey-category='sii'] {
-  --primary: 33 36% 40%;
-  --ring: 33 36% 40%;
+  --primary: 220 42% 38%;
+  --ring: 220 42% 38%;
 }
 
 body[data-journey-category='emily'] {
-  --primary: 14 38% 42%;
-  --ring: 14 38% 42%;
+  --primary: 214 38% 36%;
+  --ring: 214 38% 36%;
 }
 
 .dark body[data-journey-category='paper'] {
-  --primary: 148 28% 70%;
-  --ring: 148 28% 70%;
+  --primary: 196 66% 72%;
+  --ring: 196 66% 72%;
 }
 
 .dark body[data-journey-category='sii'] {
-  --primary: 36 46% 72%;
-  --ring: 36 46% 72%;
+  --primary: 218 68% 76%;
+  --ring: 218 68% 76%;
 }
 
 .dark body[data-journey-category='emily'] {
-  --primary: 18 48% 73%;
-  --ring: 18 48% 73%;
+  --primary: 210 58% 75%;
+  --ring: 210 58% 75%;
 }
 
 /* Single root stacking context on body; NEVER put z-index on #main-container */
@@ -82,124 +82,113 @@ body {
   min-width: 0;
 }
 
-/* Fix floating scrolled Header pill legibility over painterly backgrounds & text */
+/* Site brand logo (Plan B pure-black JY calligraphy emblem) beside header title */
+header-component > a[aria-label='Brand'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+header-component > a[aria-label='Brand']::before {
+  content: '';
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 0.45rem;
+  background: #000000 url('/favicon/jy-greek.png') center / cover no-repeat;
+  box-shadow: 0 1px 4px hsl(220 30% 6% / 0.18);
+}
+
+.dark header-component > a[aria-label='Brand']::before {
+  box-shadow:
+    0 0 0 1px hsl(210 24% 88% / 0.24),
+    0 2px 6px hsl(220 40% 2% / 0.45);
+}
+
+/* Crisp frosted scrolled Header pill so scrolled text never bleeds behind nav links */
 header-component.not-top {
-  background-color: hsl(var(--background) / 0.92) !important;
-  border-color: hsl(var(--border) / 0.9) !important;
+  background-color: hsl(var(--background) / 0.94) !important;
+  border-color: hsl(var(--border) / 0.85) !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 8px 24px hsl(34 16% 20% / 0.08);
+  box-shadow: 0 8px 24px hsl(215 24% 16% / 0.07);
 }
 
+html.dark header-component.not-top,
 .dark header-component.not-top {
-  background-color: hsl(var(--muted) / 0.92) !important;
-  border-color: hsl(var(--border) / 0.9) !important;
-  box-shadow: 0 10px 28px hsl(220 30% 4% / 0.42);
+  background-color: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border) / 0.92) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 10px 28px hsl(220 35% 4% / 0.52);
 }
 
-/* Footer hairline restraint */
+/* Quiet footer divider */
 footer {
-  border-color: hsl(var(--border) / 0.78);
+  border-color: hsl(var(--border) / 0.72);
 }
 
-/* Shared translucent archival paper surfaces */
-.journey-surface {
+/* Subtle translucent surface ONLY for genuine UI cards (Project cards, ArticleInfo, Blog sidebar) */
+.journey-card {
   border-radius: 1rem;
-  border: 1px solid hsl(var(--border) / 0.85);
-  background: hsl(var(--background) / 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 4px 18px hsl(34 18% 20% / 0.035);
-}
-
-.dark .journey-surface {
-  border-color: hsl(var(--border) / 0.78);
+  border: 1px solid hsl(var(--border) / 0.78);
   background: hsl(var(--background) / 0.78);
-  box-shadow: 0 8px 24px hsl(220 30% 4% / 0.3);
-}
-
-/* Long-form reading paper plane for articles, letters, docs & prose pages */
-.journey-reading-plane {
-  border-radius: 1.125rem;
-  border: 1px solid hsl(var(--border) / 0.82);
-  background: hsl(var(--background) / 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  padding: clamp(1.25rem, 3.2vw, 2.35rem);
-  box-shadow:
-    0 8px 28px hsl(34 18% 20% / 0.04),
-    inset 0 1px 0 hsl(44 65% 99% / 0.65);
+  box-shadow: 0 2px 12px hsl(215 22% 20% / 0.03);
 }
 
-.dark .journey-reading-plane {
-  border-color: hsl(var(--border) / 0.76);
-  background: hsl(var(--background) / 0.88);
-  box-shadow:
-    0 12px 32px hsl(220 30% 4% / 0.36),
-    inset 0 1px 0 hsl(40 20% 90% / 0.04);
+.dark .journey-card {
+  border-color: hsl(var(--border) / 0.72);
+  background: hsl(var(--background) / 0.72);
+  box-shadow: 0 6px 20px hsl(220 35% 4% / 0.28);
 }
 
-/* Intimate literary stationery treatment for Letters to Emily */
-body[data-journey-category='emily'] .journey-reading-plane {
-  border-color: hsl(var(--primary) / 0.22);
-  background: hsl(var(--background) / 0.92);
-  padding-inline: clamp(1.35rem, 4.2vw, 3rem);
-  padding-block: clamp(1.5rem, 3.8vw, 2.75rem);
+/* Open, unboxed reading column — relies on smooth feathered radial halo & scroll-mist */
+.journey-open-prose {
+  background: transparent;
+  border: 0;
 }
 
-.dark body[data-journey-category='emily'] .journey-reading-plane {
-  border-color: hsl(var(--primary) / 0.26);
-  background: hsl(var(--background) / 0.9);
-}
-
-/* Sticky desktop TOC panel: crisp separation without competing with main reading column */
+/* Clean airy TOC sidebar without heavy rectangular card chrome */
 @media (min-width: 768px) {
   .journey-toc-panel {
-    border-radius: 1rem;
-    border: 1px solid hsl(var(--border) / 0.72);
-    background: hsl(var(--background) / 0.74);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 0.95rem 0.9rem;
-  }
-
-  .dark .journey-toc-panel {
-    border-color: hsl(var(--border) / 0.7);
-    background: hsl(var(--muted) / 0.68);
+    border-inline-start: 1px solid hsl(var(--border) / 0.65);
+    padding-inline-start: 1rem;
   }
 }
 
-/* Refine Astro Pure PostPreview cards over painterly wash */
+/* Refine Astro Pure PostPreview cards over pale-blue watercolor wash */
 .post-preview > a {
-  background-color: hsl(var(--background) / 0.84);
+  background-color: hsl(var(--background) / 0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border-color: hsl(var(--border) / 0.85);
-  box-shadow: 0 2px 10px hsl(34 18% 20% / 0.025);
+  border-color: hsl(var(--border) / 0.78);
+  box-shadow: 0 2px 10px hsl(215 22% 20% / 0.025);
   transition:
     background-color 0.22s ease,
     border-color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
+    box-shadow 0.22s ease;
 }
 
 .post-preview > a:hover {
-  background-color: hsl(var(--background) / 0.96);
-  border-color: hsl(var(--primary) / 0.34);
-  box-shadow: 0 6px 18px hsl(34 18% 20% / 0.065);
+  background-color: hsl(var(--background) / 0.95);
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow: 0 6px 18px hsl(215 22% 20% / 0.06);
 }
 
 .dark .post-preview > a {
-  background-color: hsl(var(--background) / 0.78);
-  border-color: hsl(var(--border) / 0.8);
+  background-color: hsl(var(--background) / 0.74);
+  border-color: hsl(var(--border) / 0.74);
 }
 
 .dark .post-preview > a:hover {
-  background-color: hsl(var(--muted) / 0.92);
+  background-color: hsl(var(--muted) / 0.9);
   border-color: hsl(var(--primary) / 0.42);
 }
 
-/* Preserve archive transparent rows with soft hover */
+/* Preserve transparent archive rows with soft hover */
 .journey-archive-list .post-preview > a {
   background-color: transparent;
   backdrop-filter: none;
@@ -211,23 +200,23 @@ body[data-journey-category='emily'] .journey-reading-plane {
   box-shadow: none;
 }
 
-/* Delicate classical section rule (quiet ornament, no heavy graphics) */
+/* Delicate classical hairline divider */
 .journey-rule {
   height: 1px;
   border: 0;
   background: linear-gradient(
     90deg,
-    hsl(var(--primary) / 0.42),
-    hsl(var(--border) / 0.85) 38%,
+    hsl(var(--primary) / 0.38),
+    hsl(var(--border) / 0.75) 42%,
     transparent
   );
 }
 
-/* Category dot indicator for series chips and lists */
+/* Subtle pigment dots for series links */
 .journey-dot {
   display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.42rem;
+  height: 0.42rem;
   border-radius: 9999px;
   flex-shrink: 0;
 }
@@ -251,55 +240,29 @@ body[data-journey-category='emily'] .journey-reading-plane {
 /* Gentle dark-mode framing for white-backed technical paper diagrams & figures */
 .dark #content.prose img:not(.no-dark-frame) {
   border-radius: 0.625rem;
-  border: 1px solid hsl(var(--border) / 0.85);
-  background-color: hsl(40 24% 94%);
+  border: 1px solid hsl(var(--border) / 0.8);
+  background-color: hsl(210 24% 94%);
   padding: 0.25rem;
   filter: brightness(0.92) contrast(0.98);
 }
 
-/* Soft surface depth on Astro Pure prose blockquotes & tables without altering typography */
+/* Subtle surface tint on prose blockquotes without boxy edges */
 #content.prose blockquote {
-  background: hsl(var(--muted) / 0.52);
+  background: hsl(var(--muted) / 0.48);
   border-inline-start-color: hsl(var(--primary) / 0.45);
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.75rem 1.15rem;
+  border-radius: 0 0.625rem 0.625rem 0;
+  padding: 0.65rem 1.1rem;
 }
 
 .dark #content.prose blockquote {
-  background: hsl(var(--muted) / 0.56);
+  background: hsl(var(--muted) / 0.52);
 }
 
-/* Subtle translucent surface on FriendList & ArticleBottom cards */
-.article-bottom-card,
-#main-content .friend-card {
-  backdrop-filter: blur(8px);
-}
-
-/* Prevent horizontal overflow on KaTeX display formulas inside reading plane */
+/* Prevent horizontal overflow on KaTeX display formulas */
 #content.prose .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding-block: 0.25rem;
-}
-
-/* Editorial article header metadata surface paired harmoniously with JourneyArticlePlate */
-.journey-header-meta {
-  border-radius: 1rem;
-  border: 1px solid hsl(var(--border) / 0.78);
-  background: hsl(var(--background) / 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  padding: clamp(1rem, 2.5vw, 1.5rem) clamp(1.1rem, 3vw, 1.75rem);
-}
-
-.dark .journey-header-meta {
-  border-color: hsl(var(--border) / 0.72);
-  background: hsl(var(--background) / 0.8);
-}
-
-/* Remove redundant trailing divider inside Astro Pure Hero when enclosed in header meta card */
-.journey-header-meta > .article-info + div.border-t {
-  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,17 +28,17 @@ const meta = {
 
     {allPosts.length === 0 && <p>暂无文章。</p>}
 
-    <section id='content' class='animate flex flex-col gap-y-8' aria-label='博客文章归档列表'>
+    <section id='content' class='animate flex flex-col gap-y-14' aria-label='博客文章归档列表'>
       {
         allPostsByYear.map(([year, posts]) => (
-          <div class='journey-surface relative overflow-hidden px-4 pb-5 pt-14 sm:px-6 sm:pb-6 sm:pt-16'>
+          <div class='relative pt-14 sm:pt-16'>
             <h2
-              class='pointer-events-none absolute start-3 top-1 z-0 text-8xl font-bold text-transparent opacity-12 sm:text-9xl dark:opacity-20'
-              style='-webkit-text-stroke-width:2px;-webkit-text-stroke-color:hsl(var(--primary)/0.75)'
+              class='pointer-events-none absolute -start-2 top-0 z-0 text-8xl font-bold text-transparent opacity-14 sm:text-9xl dark:opacity-22'
+              style='-webkit-text-stroke-width:2px;-webkit-text-stroke-color:hsl(var(--primary)/0.65)'
             >
               <samp>{year}</samp>
             </h2>
-            <p class='relative z-10 mb-3 px-2 text-muted-foreground'>共 {posts.length} 篇文章</p>
+            <p class='relative z-10 mb-3 px-4 text-muted-foreground'>共 {posts.length} 篇文章</p>
             <ul class='journey-archive-list relative z-10 flex flex-col text-start'>
               {posts.map((p) => (
                 <PostPreview post={p} class='border-0 bg-transparent py-2' />

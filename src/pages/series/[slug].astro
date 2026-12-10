@@ -48,9 +48,7 @@ const seriesCategory = getSeriesCategory(slug)
             {posts.map((post) => <PostPreview {post} />)}
           </ol>
         ) : (
-          <div class='journey-surface p-6'>
-            <p class='text-muted-foreground'>第一篇文章发布后会收录在这里。</p>
-          </div>
+          <p class='text-muted-foreground'>第一篇文章发布后会收录在这里。</p>
         )
       }
     </section>
