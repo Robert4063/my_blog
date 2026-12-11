@@ -1,7 +1,6 @@
 ---
 import { getBlogCollection } from 'astro-pure/server'
 import { Button } from 'astro-pure/user'
-import { cn } from 'astro-pure/utils'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import { getBlogTagsWithCount } from '@/utils/blog-tags'
 
@@ -25,19 +24,16 @@ const meta = {
     <div id='content' class='animate pt-2'>
       {
         allTags.length > 0 ? (
-          <ul class='flex flex-wrap items-center gap-3.5 sm:gap-4'>
+          <ul class='flex flex-wrap items-center gap-3'>
             {allTags.map(([tag, val]) => (
               <li>
                 <Button
                   href={`/tags/${tag}`}
                   variant='pill'
-                  class={cn(
-                    'items-start gap-x-1',
-                    val > 2 ? 'rounded-xl px-3 py-1 text-xl' : val > 1 && 'text-lg'
-                  )}
+                  class='items-baseline gap-x-1.5 px-3 py-1 text-base'
                 >
                   {tag}
-                  <span class={val > 2 ? 'text-base' : 'text-xs'}>{val}</span>
+                  <span class='text-xs text-muted-foreground'>{val}</span>
                 </Button>
               </li>
             ))}
