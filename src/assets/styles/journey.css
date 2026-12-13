@@ -9,18 +9,18 @@
   --primary: 210 44% 38%;
   --foreground: 218 28% 13%;
   --muted-foreground: 216 14% 34%;
-  --background: 210 25% 98.5%;
+  --background: 42 40% 97%;
   --muted: 212 24% 94.5%;
   --card: 212 20% 89.5%;
-  --border: 214 18% 85%;
+  --border: 38 18% 81%;
   --input: 214 18% 88%;
   --ring: 210 44% 38%;
 
   /* Harmonized mineral-ink category markers */
   --journey-shared: 210 44% 38%;
   --journey-paper: 202 48% 34%;
-  --journey-sii: 220 42% 38%;
-  --journey-emily: 214 38% 36%;
+  --journey-sii: 87 24% 32%;
+  --journey-emily: 15 47% 38%;
 }
 
 .dark {
@@ -37,8 +37,8 @@
 
   --journey-shared: 204 72% 74%;
   --journey-paper: 196 66% 72%;
-  --journey-sii: 218 68% 76%;
-  --journey-emily: 210 58% 75%;
+  --journey-sii: 79 30% 72%;
+  --journey-emily: 20 70% 76%;
 }
 
 /* Subtle within-family ink nuances per category (zero temperature clash!) */
@@ -48,13 +48,13 @@ body[data-journey-category='paper'] {
 }
 
 body[data-journey-category='sii'] {
-  --primary: 220 42% 38%;
-  --ring: 220 42% 38%;
+  --primary: 87 24% 32%;
+  --ring: 87 24% 32%;
 }
 
 body[data-journey-category='emily'] {
-  --primary: 214 38% 36%;
-  --ring: 214 38% 36%;
+  --primary: 15 47% 38%;
+  --ring: 15 47% 38%;
 }
 
 .dark body[data-journey-category='paper'] {
@@ -63,13 +63,13 @@ body[data-journey-category='emily'] {
 }
 
 .dark body[data-journey-category='sii'] {
-  --primary: 218 68% 76%;
-  --ring: 218 68% 76%;
+  --primary: 79 30% 72%;
+  --ring: 79 30% 72%;
 }
 
 .dark body[data-journey-category='emily'] {
-  --primary: 210 58% 75%;
-  --ring: 210 58% 75%;
+  --primary: 20 70% 76%;
+  --ring: 20 70% 76%;
 }
 
 /* Single root stacking context on body; NEVER put z-index on #main-container */
@@ -131,7 +131,7 @@ footer {
 
 /* Subtle translucent surface ONLY for genuine UI cards (Project cards, ArticleInfo, Blog sidebar) */
 .journey-card {
-  border-radius: 1rem;
+  border-radius: 0.4rem;
   border: 1px solid hsl(var(--border) / 0.78);
   background: hsl(var(--background) / 0.78);
   backdrop-filter: blur(10px);
@@ -272,4 +272,74 @@ footer {
     animation: none !important;
     opacity: 1 !important;
   }
+}
+
+[data-journey-category='emily'] .journey-open-prose {
+  margin-inline: clamp(0rem, 4vw, 2.5rem);
+}
+
+[data-section='home'] #content-header {
+  padding-block: clamp(1rem, 4vw, 3rem);
+  width: 100%;
+  border-bottom: 1px solid hsl(var(--primary) / 0.24);
+}
+
+[data-section='home'] #content-header > div:first-child {
+  box-shadow: 0 0 0 5px hsl(var(--background) / 0.5), 0 12px 32px #283e5021;
+}
+
+:is([data-section='series'], [data-section='archives'], [data-section='tags']) #content-header {
+  padding-block: 1rem;
+}
+
+[data-section='series'] .post-preview > a {
+  border-inline-start: 3px solid hsl(var(--primary) / 0.52);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+:is([data-section='projects'], [data-section='about'], [data-section='links']) #content-header {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid hsl(var(--primary) / 0.3);
+}
+
+@media (max-width: 639px) {
+
+  [data-journey-category='emily'] .journey-open-prose {
+    margin-inline: 0;
+  }
+}
+
+/* Keep diagrams and the sticky contents rail within tablet viewports. */
+@media (min-width: 768px) {
+  :is([data-journey-category='paper'], [data-journey-category='sii']) article #content {
+    min-width: 0;
+  }
+
+  .journey-toc-panel {
+    padding-inline-start: 1.35rem;
+    border-color: hsl(var(--primary) / 0.26);
+    scrollbar-width: thin;
+  }
+}
+
+[data-section='blog'] article #content-header {
+  padding-block: 0.75rem;
+}
+
+[data-section='blog'] .post-preview > a,
+[data-section='home'] .post-preview > a {
+  border-radius: 0.375rem;
+  background: hsl(var(--background) / 0.62);
+  box-shadow: none;
+}
+
+:is([data-section='blog'], [data-section='home']) .post-preview > a:hover {
+  background: hsl(var(--background) / 0.94);
+  border-color: hsl(var(--primary) / 0.52);
+}
+
+[data-section='search'] main,
+[data-section='terms'] main {
+  max-width: 52rem;
+  margin-inline: auto;
 }

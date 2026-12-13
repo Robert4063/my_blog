@@ -45,6 +45,7 @@ const resolvedHighlightColor = highlightColor ?? categoryHighlightColors[activeC
 
   <body
     class='flex justify-center bg-background text-foreground'
+    data-section={Astro.url.pathname.split('/')[1] || 'home'}
     data-journey-category={activeCategory}
     data-journey-page={activeArtwork.id}
     {...props}

@@ -153,6 +153,6 @@ export function getSeriesCategory(slug?: string): JourneyCategory {
 export const categoryHighlightColors: Record<JourneyCategory, string> = {
   shared: 'hsl(210 44% 38%)',
   paper: 'hsl(202 48% 34%)',
-  sii: 'hsl(220 42% 38%)',
-  emily: 'hsl(214 38% 36%)'
+  sii: 'hsl(87 24% 32%)',
+  emily: 'hsl(15 47% 38%)'
 }
