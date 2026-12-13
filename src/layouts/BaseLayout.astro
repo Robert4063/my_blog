@@ -40,6 +40,7 @@ const resolvedHighlightColor = highlightColor ?? categoryHighlightColors[activeC
 <html lang={config.locale.lang}>
   <head>
     <BaseHead {articleDate} {description} {ogImage} {title} />
+    <meta name='theme-color' content='#faf9f4' />
     <ThemeProvider />
   </head>
 
@@ -105,5 +106,47 @@ const resolvedHighlightColor = highlightColor ?? categoryHighlightColors[activeC
         }
       }
     </style>
+
+    <script>
+      // Pure handles the first paint and saves the user's choice on this page.
+      // Tabs restored from history or changed elsewhere must read that same choice.
+      const system = matchMedia('(prefers-color-scheme: dark)')
+      const button = document.getElementById('toggleDarkMode')
+      const readingButton = document.getElementById('reading-theme')
+      const chromeColor = document.querySelector('meta[name="theme-color"]')
+
+      function syncTheme() {
+        const mode = localStorage.getItem('theme') || 'system'
+        const dark = mode === 'system' ? system.matches : mode === 'dark'
+        document.documentElement.classList.toggle('dark', dark)
+        chromeColor?.setAttribute('content', dark ? '#000000' : '#faf9f4')
+        if (button) button.dataset.theme = mode
+        if (readingButton) {
+          readingButton.setAttribute('aria-pressed', String(dark))
+          readingButton.title = dark ? '切换到日间模式' : '切换到夜间模式'
+        }
+      }
+
+      // A single press switches the visible mode even when following the system.
+      readingButton?.addEventListener('click', () => {
+        const dark = document.documentElement.classList.contains('dark')
+        localStorage.setItem('theme', dark ? 'light' : 'dark')
+        syncTheme()
+      })
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'theme' || event.key === null) syncTheme()
+      })
+      window.addEventListener('pageshow', syncTheme)
+      document.addEventListener('prerenderingchange', syncTheme)
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncTheme()
+      })
+      // Reconcile after Pure's system listener, which also runs in manual modes.
+      system.addEventListener('change', () => requestAnimationFrame(syncTheme))
+      document.addEventListener('click', (event) => {
+        if (event.target instanceof Node && button?.contains(event.target)) syncTheme()
+      })
+      syncTheme()
+    </script>
   </body>
 </html>

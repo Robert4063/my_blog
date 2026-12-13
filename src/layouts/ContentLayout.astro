@@ -104,6 +104,17 @@ const isEpistolary = journeyCategory === 'emily'
   </div>
 
   <BackToTop header='content-header' content='content'>
+    <button
+      slot='other-icons'
+      type='button'
+      id='reading-theme'
+      aria-label='夜间模式'
+      aria-pressed='false'
+      class='hidden size-10 items-center justify-center rounded-full border border-border/75 bg-muted text-primary group-[.show]:flex hover:border-primary sm:size-12'
+    >
+      <Icon name='moon' class='size-5 dark:hidden' />
+      <Icon name='sun' class='hidden size-5 dark:block' />
+    </button>
     {
       hasSidebar && (
         <button

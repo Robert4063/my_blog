@@ -23,53 +23,68 @@
   --journey-emily: 15 47% 38%;
 }
 
-.dark {
-  /* Calm nocturnal study in deep ink-navy & soft moonlight slate */
-  --primary: 204 72% 74%;
-  --foreground: 210 24% 93%;
-  --muted-foreground: 214 14% 70%;
-  --background: 220 22% 9.5%;
-  --muted: 220 18% 14.5%;
-  --card: 220 16% 20%;
-  --border: 220 15% 23%;
-  --input: 220 15% 20%;
-  --ring: 204 72% 74%;
-
-  --journey-shared: 204 72% 74%;
-  --journey-paper: 196 66% 72%;
-  --journey-sii: 79 30% 72%;
-  --journey-emily: 20 70% 76%;
+/* Sand on black. Keep the brightest tones for body text and small marks. */
+html.dark {
+  --foreground: 42 20% 85%;
+  --muted-foreground: 39 11% 68%;
+  --background: 0 0% 0%;
+  --muted: 40 9% 9%;
+  --card: 40 12% 14%;
+  --border: 39 15% 24%;
+  --input: 39 16% 27%;
+  --journey-shared: 39 43% 68%;
+  --journey-paper: 43 30% 72%;
+  --journey-sii: 54 23% 66%;
+  --journey-emily: 29 39% 70%;
+  --primary: var(--journey-shared);
+  --ring: var(--primary);
+  background-color: black;
 }
 
-/* Subtle within-family ink nuances per category (zero temperature clash!) */
+/* The series accents follow the palette for the current mode. */
 body[data-journey-category='paper'] {
-  --primary: 202 48% 34%;
-  --ring: 202 48% 34%;
+  --primary: var(--journey-paper);
+  --ring: var(--primary);
 }
 
 body[data-journey-category='sii'] {
-  --primary: 87 24% 32%;
-  --ring: 87 24% 32%;
+  --primary: var(--journey-sii);
+  --ring: var(--primary);
 }
 
 body[data-journey-category='emily'] {
-  --primary: 15 47% 38%;
-  --ring: 15 47% 38%;
+  --primary: var(--journey-emily);
+  --ring: var(--primary);
 }
 
-.dark body[data-journey-category='paper'] {
-  --primary: 196 66% 72%;
-  --ring: 196 66% 72%;
+html.dark ::selection {
+  color: hsl(var(--foreground));
+  background: hsl(var(--primary) / 0.24);
 }
 
-.dark body[data-journey-category='sii'] {
-  --primary: 79 30% 72%;
-  --ring: 79 30% 72%;
+html.dark :focus-visible {
+  outline-color: hsl(var(--ring));
 }
 
-.dark body[data-journey-category='emily'] {
-  --primary: 20 70% 76%;
-  --ring: 20 70% 76%;
+html.dark #content .aside-tip {
+  --primary: var(--journey-sii);
+}
+
+html.dark #content .aside-caution {
+  --primary: 40 55% 67%;
+}
+
+html.dark #content .aside-danger {
+  --primary: 9 55% 72%;
+}
+
+html.dark #site-search .pagefind-ui__search-input::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
+html.dark #site-search .pagefind-ui__search-input:focus {
+  border-color: hsl(var(--ring));
 }
 
 /* Single root stacking context on body; NEVER put z-index on #main-container */
@@ -101,9 +116,15 @@ header-component > a[aria-label='Brand']::before {
 }
 
 .dark header-component > a[aria-label='Brand']::before {
-  box-shadow:
-    0 0 0 1px hsl(210 24% 88% / 0.24),
-    0 2px 6px hsl(220 40% 2% / 0.45);
+  box-shadow: 0 0 0 1px hsl(var(--primary) / 0.45);
+}
+
+.dark header-component button {
+  color: hsl(var(--primary));
+}
+
+html.dark #toggleDarkMode .dark {
+  --primary: var(--journey-shared);
 }
 
 /* Keep all six links on one line before the mobile menu takes over. */
@@ -147,13 +168,12 @@ header-component.not-top {
   box-shadow: 0 8px 24px hsl(215 24% 16% / 0.07);
 }
 
-html.dark header-component.not-top,
-.dark header-component.not-top {
-  background-color: hsl(var(--muted)) !important;
+html.dark header-component.not-top {
+  background-color: hsl(40 8% 6% / 0.98) !important;
   border-color: hsl(var(--border) / 0.92) !important;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
-  box-shadow: 0 10px 28px hsl(220 35% 4% / 0.52);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.5);
 }
 
 /* Quiet footer divider */
@@ -173,8 +193,8 @@ footer {
 
 .dark .journey-card {
   border-color: hsl(var(--border) / 0.72);
-  background: hsl(var(--background) / 0.72);
-  box-shadow: 0 6px 20px hsl(220 35% 4% / 0.28);
+  background: hsl(var(--muted) / 0.62);
+  box-shadow: none;
 }
 
 /* Open, unboxed reading column — relies on smooth feathered radial halo & scroll-mist */
@@ -264,6 +284,38 @@ footer {
   outline-offset: -2px;
 }
 
+/* Keep the reader controls below the text on phones, including the safe area. */
+@media (max-width: 767.98px) {
+  #action-buttons.show:has(#reading-theme) {
+    inset-inline: 0;
+    bottom: 0;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0 calc(0.5rem + env(safe-area-inset-bottom));
+    background-color: hsl(var(--background));
+    border-top: 1px solid hsl(var(--border) / 0.6);
+    box-shadow: 0 -0.3rem 0.75rem hsl(var(--background) / 0.9);
+  }
+
+  html.dark #action-buttons.show:has(#reading-theme)::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 env(safe-area-inset-bottom);
+    z-index: -1;
+    background:
+      url('/images/backgrounds/night-sailboat.webp') left 0 top -9rem / 11.5rem auto no-repeat,
+      url('/images/backgrounds/night-lighthouse.webp') right 0 top -3.5rem / 8rem auto no-repeat;
+    background-blend-mode: screen;
+    opacity: 0.7;
+  }
+
+  body:has(#reading-theme) footer {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Refine Astro Pure PostPreview cards over pale-blue watercolor wash */
 .post-preview > a {
   background-color: hsl(var(--background) / 0.8);
@@ -283,13 +335,14 @@ footer {
   box-shadow: 0 6px 18px hsl(215 22% 20% / 0.06);
 }
 
-.dark .post-preview > a {
-  background-color: hsl(var(--background) / 0.74);
+html.dark body:not([data-section='archives']) .post-preview > a {
+  background-color: hsl(var(--muted) / 0.56);
   border-color: hsl(var(--border) / 0.74);
+  box-shadow: none;
 }
 
-.dark .post-preview > a:hover {
-  background-color: hsl(var(--muted) / 0.9);
+html.dark body:not([data-section='archives']) .post-preview > a:hover {
+  background-color: hsl(var(--muted) / 0.94);
   border-color: hsl(var(--primary) / 0.42);
 }
 
@@ -342,13 +395,23 @@ footer {
   background-color: hsl(var(--journey-shared));
 }
 
-/* Gentle dark-mode framing for white-backed technical paper diagrams & figures */
+/* Keep figure dimensions stable when switching modes mid-paragraph. */
 .dark #content.prose img:not(.no-dark-frame) {
-  border-radius: 0.625rem;
-  border: 1px solid hsl(var(--border) / 0.8);
-  background-color: hsl(210 24% 94%);
-  padding: 0.25rem;
-  filter: brightness(0.92) contrast(0.98);
+  border-radius: 0.25rem;
+  background-color: hsl(40 12% 89%);
+  filter: brightness(0.74) contrast(0.98);
+}
+
+/* Only these monochrome scans can switch ink and paper without changing a color key. */
+html.dark [data-journey-page='sii-02-autodiff'] #content img:is(
+  [alt='图示 1'], [alt='图示 2'], [alt='图示 8'], [alt='图示 9'], [alt='图示 11']
+),
+html.dark [data-journey-page='paper-01-attention'] #content img:is(
+  [alt='图示 3'], [alt='图示 4'], [alt='图示 6']
+),
+html.dark [data-journey-page='paper-09-vot'] #content img:is([alt='图示 4'], [alt='图示 5']) {
+  background-color: white;
+  filter: invert(0.93) sepia(0.13) brightness(0.94);
 }
 
 /* Subtle surface tint on prose blockquotes without boxy edges */
@@ -395,6 +458,14 @@ footer {
 
 [data-section='home'] #content-header > div:first-child {
   box-shadow: 0 0 0 5px hsl(var(--background) / 0.5), 0 12px 32px #283e5021;
+}
+
+.dark [data-section='home'] #content-header > div:first-child {
+  box-shadow: 0 0 0 5px hsl(var(--primary) / 0.05);
+}
+
+.dark [data-section='home'] #content-header img {
+  filter: brightness(0.82) saturate(0.76);
 }
 
 :is([data-section='series'], [data-section='archives'], [data-section='tags']) #content-header {

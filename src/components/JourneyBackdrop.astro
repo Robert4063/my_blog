@@ -204,87 +204,103 @@ const isShared = artwork.category === 'shared'
     opacity: calc(var(--journey-scroll, 0) * 0.36);
   }
 
-  /* Nocturnal ink-navy adaptation in dark mode */
-  :global(.dark) .journey-backdrop--shared .journey-backdrop__img {
+  /* Anchor each part of the coast to its own edge so the subjects never crop. */
+  :global(html.dark) .journey-backdrop {
+    --coast-width: min(50vw, 80vh);
+    --moon-size: clamp(7rem, 11vw, 13rem);
+    --sand-light: 0.88;
+    background: #000;
+  }
+
+  :global(html.dark) .journey-backdrop::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      url('/images/backgrounds/night-sailboat.webp') left bottom / var(--coast-width) auto no-repeat,
+      url('/images/backgrounds/night-lighthouse.webp') right bottom / var(--coast-width) auto no-repeat;
+    background-blend-mode: screen;
+    mix-blend-mode: screen;
+    opacity: var(--sand-light);
+  }
+
+  :global(html.dark) .journey-backdrop::before {
+    content: '';
+    position: absolute;
+    width: var(--moon-size);
+    aspect-ratio: 1;
+    top: calc(23% - var(--moon-size) / 2);
+    left: calc(var(--coast-width) * 0.18 - var(--moon-size) / 2);
+    background: url('/images/backgrounds/sand-moon.webp') center / contain no-repeat;
+    opacity: 0.54;
+  }
+
+  /* Retain a faint imprint of the individual article's illustration in the sky. */
+  :global(html.dark) .journey-backdrop--shared .journey-backdrop__img {
+    display: none;
+  }
+
+  :global(html.dark) .journey-backdrop__img {
+    mix-blend-mode: screen;
+    filter: grayscale(1) invert(1) sepia(0.6);
+    mask-image: linear-gradient(black 4%, transparent 63%);
+    opacity: 0.23;
+  }
+
+  :global(html.dark) .journey-backdrop--emily .journey-backdrop__img {
+    filter: grayscale(1) contrast(1.45) sepia(0.65);
     opacity: 0.16;
-    filter: blur(calc(var(--journey-scroll, 0) * 5px)) brightness(0.45) saturate(1.1);
   }
 
-  :global(.dark) .journey-backdrop--paper .journey-backdrop__img,
-  :global(.dark) .journey-backdrop--sii .journey-backdrop__img {
-    opacity: 0.24;
-    filter: blur(calc(var(--journey-scroll, 0) * 5px)) brightness(0.52) saturate(0.95);
+  :global(html.dark) .journey-backdrop .journey-backdrop__halo {
+    background: linear-gradient(90deg, transparent, #0009 23%, #000b 50%, #0009 77%, transparent);
   }
 
-  :global(.dark) .journey-backdrop--emily .journey-backdrop__img {
-    opacity: 0.42;
-    filter: blur(calc(var(--journey-scroll, 0) * 5px)) brightness(0.6) saturate(0.94);
+  :global(html.dark) .journey-backdrop .journey-backdrop__mist {
+    opacity: calc(var(--journey-scroll, 0) * 0.52);
   }
 
-  :global(.dark) .journey-backdrop--shared::after {
-    background:
-      radial-gradient(
-        ellipse 36% 46% at 6% 16%,
-        hsl(210 46% 26% / 0.2) 0%,
-        transparent 75%
-      ),
-      radial-gradient(
-        ellipse 40% 42% at 12% 88%,
-        hsl(210 40% 22% / 0.16) 0%,
-        transparent 72%
-      );
+  /* The docs index extends into the right margin on wide screens. */
+  @media (min-width: 1300px) and (max-width: 1600px) {
+    :global(html.dark [data-section='docs']) .journey-backdrop::after {
+      mask-image: linear-gradient(90deg, black 65%, #0005 80%);
+    }
   }
 
-  :global(.dark) .journey-backdrop--shared .journey-backdrop__halo {
-    background:
-      radial-gradient(
-        ellipse 62% 76% at 50% 46%,
-        hsl(var(--background) / 0.78) 0%,
-        hsl(var(--background) / 0.48) 68%,
-        hsl(var(--background) / 0.28) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(212 30% 16% / 0.18) 0%,
-        hsl(var(--background) / 0.5) 58%,
-        hsl(var(--background) / 0.82) 100%
-      );
+  @media (max-width: 1320px) {
+    :global(html.dark) .journey-backdrop {
+      --sand-light: 0.59;
+    }
+    :global(html.dark body:not([data-section='home'])) .journey-backdrop::before {
+      top: calc(6.75rem - var(--moon-size) / 2);
+      left: auto;
+      right: calc(10% - var(--moon-size) / 2);
+    }
+    :global(html.dark) .journey-backdrop .journey-backdrop__halo {
+      background: linear-gradient(90deg, transparent, #000a 13%, #000a 87%, transparent);
+    }
   }
 
-  :global(.dark) .journey-backdrop--paper .journey-backdrop__halo,
-  :global(.dark) .journey-backdrop--sii .journey-backdrop__halo {
-    background:
-      radial-gradient(
-        ellipse 56% 86% at 50% 50%,
-        hsl(var(--background) / 0.88) 0%,
-        hsl(var(--background) / 0.68) 58%,
-        hsl(var(--background) / 0.34) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--background) / 0.32) 0%,
-        hsl(var(--background) / 0.56) 52%,
-        hsl(var(--background) / 0.82) 100%
-      );
-  }
-
-  :global(.dark) .journey-backdrop--emily .journey-backdrop__halo {
-    background:
-      radial-gradient(
-        ellipse 52% 86% at 50% 50%,
-        hsl(var(--background) / 0.88) 0%,
-        hsl(var(--background) / 0.62) 56%,
-        hsl(var(--background) / 0.2) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--background) / 0.26) 0%,
-        hsl(var(--background) / 0.48) 52%,
-        hsl(var(--background) / 0.78) 100%
-      );
-  }
-
-  :global(.dark) .journey-backdrop__mist {
-    opacity: calc(var(--journey-scroll, 0) * 0.46);
+  @media (max-width: 639px) {
+    :global(html.dark) .journey-backdrop {
+      --coast-width: min(78vw, 70vh);
+      --moon-size: 6.5rem;
+      --sand-light: 0.64;
+    }
+    :global(html.dark) .journey-backdrop .journey-backdrop__halo {
+      background: linear-gradient(90deg, #0002, #0008 28%, #0008 72%, #0002);
+    }
+    /* Frame the portrait on narrow screens, clear of the article list. */
+    :global(html.dark [data-section='home']) .journey-backdrop {
+      --coast-width: min(74vw, 21rem);
+      --sand-light: 0.78;
+    }
+    :global(html.dark [data-section='home']) .journey-backdrop::before {
+      top: calc(7rem - var(--moon-size) / 2);
+    }
+    :global(html.dark [data-section='home']) .journey-backdrop::after {
+      background-position-y: calc(15rem - var(--coast-width) * 0.96);
+      mask-image: linear-gradient(black 14rem, transparent 19rem);
+    }
   }
 </style>
