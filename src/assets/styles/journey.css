@@ -151,12 +151,85 @@ footer {
   border: 0;
 }
 
-/* Clean airy TOC sidebar without heavy rectangular card chrome */
-@media (min-width: 768px) {
-  .journey-toc-panel {
-    border-inline-start: 1px solid hsl(var(--border) / 0.65);
-    padding-inline-start: 1rem;
+/* Keep the index heading in view while long chapter lists scroll independently. */
+.journey-toc-panel:not(:has(.docs-toc)) > toc-heading {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.journey-toc-panel:not(:has(.docs-toc)) > toc-heading > ul {
+  overflow-y: auto;
+}
+
+/* Fade clipped lines only on edges with more chapters beyond them. */
+@supports (animation-timeline: scroll(self)) {
+  .journey-toc-panel toc-heading > ul {
+    animation: chapter-edges linear both;
+    animation-timeline: scroll(self);
   }
+
+  @keyframes chapter-edges {
+    from {
+      mask-image: linear-gradient(black calc(100% - 1rem), transparent);
+    }
+    3%,
+    97% {
+      mask-image: linear-gradient(transparent, black 1rem, black calc(100% - 1rem), transparent);
+    }
+    to {
+      mask-image: linear-gradient(transparent, black 1rem);
+    }
+  }
+}
+
+.journey-toc-panel,
+.journey-toc-panel toc-heading > ul {
+  scrollbar-width: none;
+}
+
+.journey-toc-panel::-webkit-scrollbar,
+.journey-toc-panel toc-heading > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.journey-toc-panel toc-heading > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.journey-toc-panel toc-heading > h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.4), transparent);
+}
+
+/* A single margin rule carries the theme's existing chapter markers. */
+.journey-toc-panel toc-heading > ul {
+  background: linear-gradient(hsl(var(--primary) / 0.16) 0 0) left top / 1px 100% no-repeat;
+  scroll-padding-block: 1rem;
+}
+
+.journey-toc-panel .toc-item {
+  margin-inline-start: 0;
+  padding-block: 0.4rem;
+  background: linear-gradient(90deg, hsl(var(--primary) / 0.1), transparent 50%) right / 200% 100%;
+  transition-property: color, background-position;
+}
+
+.journey-toc-panel .toc-item.highlight,
+.journey-toc-panel .toc-item:hover {
+  border-radius: 0;
+  background-color: transparent;
+  background-position: left;
+}
+
+.journey-toc-panel .toc-item:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: -2px;
 }
 
 /* Refine Astro Pure PostPreview cards over pale-blue watercolor wash */
@@ -266,6 +339,10 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .journey-toc-panel .toc-item {
+    transition: none;
+  }
+
   .animate,
   #sidebar,
   #sidebar-shade {
@@ -316,9 +393,7 @@ footer {
   }
 
   .journey-toc-panel {
-    padding-inline-start: 1.35rem;
-    border-color: hsl(var(--primary) / 0.26);
-    scrollbar-width: thin;
+    padding-inline-start: 0.75rem;
   }
 }
 

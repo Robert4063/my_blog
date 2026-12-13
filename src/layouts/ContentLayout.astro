@@ -37,7 +37,7 @@ const isEpistolary = journeyCategory === 'emily'
       hasSidebar && (
         <>
           <aside
-            class='animate journey-toc-panel top-20 min-w-48 basis-60 overflow-y-scroll max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
+            class='animate journey-toc-panel top-20 min-w-48 basis-60 overflow-y-auto max-md:hidden z-40 fixed md:sticky md:order-2 lg:shrink-0 max-md:border max-md:px-4 max-md:py-3 max-md:bg-muted max-md:rounded-xl'
             style='height:calc(100vh - 7rem);'
             id='sidebar'
             aria-label='目录'
@@ -129,11 +129,50 @@ const isEpistolary = journeyCategory === 'emily'
   const sidebarShade = document.getElementById('sidebar-shade')
 
   if (sidebarButton && sidebar && sidebarShade) {
+    const list = sidebar.querySelector<HTMLElement>('toc-heading > ul')
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+    // Follow Astro Pure's first visible heading without moving the article itself.
+    const revealChapter = (smooth: boolean) => {
+      const active = list?.querySelector<HTMLElement>('a.highlight')
+      if (!list || !active || !list.clientHeight) return
+      const panel = list.scrollHeight > list.clientHeight ? list : sidebar
+      if (panel.scrollHeight <= panel.clientHeight) return
+
+      const bounds = panel.getBoundingClientRect()
+      const item = active.getBoundingClientRect()
+      const inset = Math.min(32, bounds.height * 0.1)
+      if (item.top >= bounds.top + inset && item.bottom <= bounds.bottom - inset) return
+
+      panel.scrollBy({
+        top: item.top - bounds.top + (item.height - bounds.height) / 2,
+        behavior: smooth && !reducedMotion.matches ? 'smooth' : 'instant'
+      })
+    }
+
+    if (list) {
+      let current = list.querySelector('a.highlight')
+      let timer: number
+      const observer = new MutationObserver(() => {
+        const next = list.querySelector('a.highlight')
+        if (current === next) return
+        current = next
+        window.clearTimeout(timer)
+        // Let quick jumps through several sections settle before moving the index.
+        if (next) timer = window.setTimeout(() => revealChapter(true), 100)
+      })
+      observer.observe(list, { subtree: true, attributeFilter: ['class'] })
+      revealChapter(false)
+    }
+
     const setSidebar = (open: boolean) => {
       sidebar.classList.toggle('show', open)
       sidebarShade.style.display = open ? 'block' : 'none'
       sidebarButton.setAttribute('aria-expanded', String(open))
-      if (open) sidebar.focus()
+      if (open) {
+        sidebar.focus({ preventScroll: true })
+        revealChapter(false)
+      }
     }
 
     sidebarButton.addEventListener('click', () => setSidebar(!sidebar.classList.contains('show')))
@@ -173,7 +212,8 @@ const isEpistolary = journeyCategory === 'emily'
   }
   @media (max-width: 767.98px) {
     #sidebar.show {
-      display: block !important;
+      display: flex !important;
+      flex-direction: column;
       opacity: 1;
     }
 
