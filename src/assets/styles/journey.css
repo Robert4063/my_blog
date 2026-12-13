@@ -1,12 +1,11 @@
 /*
- * A Journey of Thought — Harmonious Cool Porcelain & Classical Ink-Blue Palette
+ * A Journey of Thought — Warm paper and individual collection accents
  * Surface, color harmony, and spatial layout only.
  * STRICTLY preserves all Astro Pure / UnoCSS fonts, font sizes, font weights, line heights, and typography metrics.
  */
 
 :root {
-  /* Luminous porcelain-white paper & deep ink-slate matching cool watercolor washes effortlessly */
-  --primary: 210 44% 38%;
+  --primary: var(--journey-shared);
   --foreground: 218 28% 13%;
   --muted-foreground: 216 14% 34%;
   --background: 42 40% 97%;
@@ -14,10 +13,10 @@
   --card: 212 20% 89.5%;
   --border: 38 18% 81%;
   --input: 214 18% 88%;
-  --ring: 210 44% 38%;
+  --ring: var(--journey-shared);
 
   /* Harmonized mineral-ink category markers */
-  --journey-shared: 210 44% 38%;
+  --journey-shared: 24 72% 34%;
   --journey-paper: 202 48% 34%;
   --journey-sii: 87 24% 32%;
   --journey-emily: 15 47% 38%;
@@ -25,7 +24,7 @@
 
 .dark {
   /* Calm nocturnal study in deep ink-navy & soft moonlight slate */
-  --primary: 204 72% 74%;
+  --primary: var(--journey-shared);
   --foreground: 210 24% 93%;
   --muted-foreground: 214 14% 70%;
   --background: 220 22% 9.5%;
@@ -33,9 +32,9 @@
   --card: 220 16% 20%;
   --border: 220 15% 23%;
   --input: 220 15% 20%;
-  --ring: 204 72% 74%;
+  --ring: var(--journey-shared);
 
-  --journey-shared: 204 72% 74%;
+  --journey-shared: 30 90% 73%;
   --journey-paper: 196 66% 72%;
   --journey-sii: 79 30% 72%;
   --journey-emily: 20 70% 76%;
@@ -104,6 +103,38 @@ header-component > a[aria-label='Brand']::before {
   box-shadow:
     0 0 0 1px hsl(210 24% 88% / 0.24),
     0 2px 6px hsl(220 40% 2% / 0.45);
+}
+
+/* Keep all six links on one line before the mobile menu takes over. */
+@media (min-width: 640px) and (max-width: 879px) {
+  header-component.not-top {
+    margin-inline: 0;
+  }
+
+  #headerExpandContent a[aria-label='Nav menu item'] {
+    padding-inline: clamp(0.25rem, (100vw - 37.5rem) / 12, 0.75rem);
+  }
+}
+
+@media (max-width: 369px) {
+  header-component > a[aria-label='Brand'] {
+    gap: 0.25rem;
+  }
+
+  header-component.not-top {
+    padding-inline: 0.25rem;
+  }
+}
+
+/* At 640px Pure collapses its menu while UnoCSS already hides the toggle. */
+@media (width: 640px) {
+  header-component #headerExpandContent {
+    grid-template-rows: 1fr;
+  }
+
+  header-component #headerExpandContent::after {
+    display: none;
+  }
 }
 
 /* Crisp frosted scrolled Header pill so scrolled text never bleeds behind nav links */
@@ -232,7 +263,7 @@ footer {
   outline-offset: -2px;
 }
 
-/* Refine Astro Pure PostPreview cards over pale-blue watercolor wash */
+/* Refine Astro Pure PostPreview cards over the watercolor wash */
 .post-preview > a {
   background-color: hsl(var(--background) / 0.8);
   backdrop-filter: blur(8px);

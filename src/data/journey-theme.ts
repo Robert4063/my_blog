@@ -11,11 +11,11 @@ export interface JourneyArtwork {
 }
 
 /**
- * Category 4: Shared pale-blue freehand watercolor wash for all remaining pages
+ * Category 4: Shared apricot watercolor wash for all remaining pages
  * (Home, Blog index, Series indexes, Projects, About, Docs, Links, Archives, Tags, Search, Terms, 404, opening note).
  */
 export const sharedJourneyArtwork: JourneyArtwork = {
-  id: 'shared-blue-wash',
+  id: 'shared-orange-wash',
   category: 'shared',
   src: '/images/backgrounds/notebook.webp',
   backdropPosition: 'right top'
@@ -151,7 +151,7 @@ export function getSeriesCategory(slug?: string): JourneyCategory {
 }
 
 export const categoryHighlightColors: Record<JourneyCategory, string> = {
-  shared: 'hsl(210 44% 38%)',
+  shared: 'hsl(24 72% 34%)',
   paper: 'hsl(202 48% 34%)',
   sii: 'hsl(87 24% 32%)',
   emily: 'hsl(15 47% 38%)'

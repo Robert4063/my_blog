@@ -52,6 +52,7 @@ export const theme: ThemeUserConfig = {
   /** Configure the header of your site. */
   header: {
     menu: [
+      { title: '首页', link: '/' },
       { title: '博客', link: '/blog' },
       { title: '项目', link: '/projects' },
       { title: '文档', link: '/docs' },
