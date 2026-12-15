@@ -304,11 +304,8 @@ footer {
     position: absolute;
     inset: 0 0 env(safe-area-inset-bottom);
     z-index: -1;
-    background:
-      url('/images/backgrounds/night-sailboat.webp') left 0 top -9rem / 11.5rem auto no-repeat,
-      url('/images/backgrounds/night-lighthouse.webp') right 0 top -3.5rem / 8rem auto no-repeat;
-    background-blend-mode: screen;
-    opacity: 0.7;
+    background: url('/images/backgrounds/abstract-impasto-mobile.webp') center 66% / cover no-repeat;
+    opacity: 0.18;
   }
 
   body:has(#reading-theme) footer {

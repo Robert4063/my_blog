@@ -1,33 +1,32 @@
 ---
-import type { JourneyArtwork } from '@/data/journey-theme'
+import { sharedJourneyArtwork, type JourneyCategory } from '@/data/journey-theme'
 
 interface Props {
-  artwork: JourneyArtwork
+  category: JourneyCategory
 }
 
-const { artwork } = Astro.props
-const isShared = artwork.category === 'shared'
+const { category } = Astro.props
 ---
 
 <div
-  class:list={[
-    'journey-backdrop',
-    `journey-backdrop--${artwork.category}`,
-    { 'journey-backdrop--flip': artwork.flip }
-  ]}
-  data-journey-artwork={artwork.id}
+  class:list={['journey-backdrop', `journey-backdrop--${category}`]}
+  data-journey-artwork={sharedJourneyArtwork.id}
   aria-hidden='true'
 >
-  <img
-    src={artwork.src}
-    alt=''
-    width='1600'
-    height='900'
-    decoding='async'
-    fetchpriority={isShared ? 'low' : 'high'}
-    class='journey-backdrop__img'
-    style={`object-position: ${artwork.backdropPosition};`}
-  />
+  <picture>
+    <source media='(max-width: 639px)' srcset='/images/backgrounds/abstract-impasto-mobile.webp' />
+    <img
+      src={sharedJourneyArtwork.src}
+      alt=''
+      width='2405'
+      height='1363'
+      loading='eager'
+      decoding='async'
+      fetchpriority='high'
+      class='journey-backdrop__img'
+      style={`object-position: ${sharedJourneyArtwork.backdropPosition};`}
+    />
+  </picture>
   <div class='journey-backdrop__halo'></div>
   <div class='journey-backdrop__mist'></div>
 </div>
@@ -40,18 +39,12 @@ const isShared = artwork.category === 'shared'
 
   const updateScrollMist = () => {
     rafId = 0
-    if (reducedMotion.matches) {
-      if (lastProgress !== 0.35) {
-        lastProgress = 0.35
-        root.style.setProperty('--journey-scroll', '0.35')
-      }
-      return
-    }
     const range = Math.max(300, Math.min(540, window.innerHeight * 0.62))
     const raw = Math.min(1, Math.max(0, window.scrollY / range))
-    // Smooth ease-out curve so mist begins gently right as reading starts
-    const eased = 1 - Math.pow(1 - raw, 1.85)
-    const rounded = Math.round(eased * 1000) / 1000
+    // Swiping up moves into the page: soften the painting as reading begins.
+    // A steady, lightly blurred backdrop respects reduced-motion preferences.
+    const progress = reducedMotion.matches ? 0.35 : 1 - Math.pow(1 - raw, 1.85)
+    const rounded = Math.round(progress * 1000) / 1000
     if (rounded !== lastProgress) {
       lastProgress = rounded
       root.style.setProperty('--journey-scroll', String(rounded))
@@ -65,11 +58,16 @@ const isShared = artwork.category === 'shared'
   updateScrollMist()
   window.addEventListener('scroll', scheduleUpdate, { passive: true })
   window.addEventListener('resize', scheduleUpdate, { passive: true })
-  document.addEventListener('astro:page-load', updateScrollMist)
+  window.addEventListener('pageshow', scheduleUpdate)
+  reducedMotion.addEventListener('change', scheduleUpdate)
+  document.addEventListener('prerenderingchange', scheduleUpdate)
+  document.addEventListener('astro:page-load', scheduleUpdate)
 </script>
 
 <style>
   .journey-backdrop {
+    --reading-paper: 0.86;
+    --halo-width: 64%;
     position: fixed;
     inset: 0;
     z-index: -2;
@@ -81,226 +79,68 @@ const isShared = artwork.category === 'shared'
 
   .journey-backdrop__img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    /* Extend beyond the viewport so blur never exposes a pale frame. */
+    inset: -48px;
+    width: calc(100% + 96px);
+    height: calc(100% + 96px);
+    max-width: none;
     object-fit: cover;
-    transform: scale(calc(1.01 + var(--journey-scroll, 0) * 0.045));
-    filter: blur(calc(var(--journey-scroll, 0) * 5px))
-      saturate(calc(1 - var(--journey-scroll, 0) * 0.14));
-    will-change: transform, filter;
+    filter: blur(calc(var(--journey-scroll, 0) * 14px))
+      saturate(calc(1 - var(--journey-scroll, 0) * 0.12));
+    will-change: filter;
   }
 
-  .journey-backdrop--flip .journey-backdrop__img {
-    transform: scaleX(calc(-1.01 - var(--journey-scroll, 0) * 0.045))
-      scaleY(calc(1.01 + var(--journey-scroll, 0) * 0.045));
+  .journey-backdrop--paper,
+  .journey-backdrop--sii,
+  .journey-backdrop--emily {
+    --reading-paper: 0.92;
   }
 
-  /* Crisp, gentle atmospheric visibility at top of page (scrollY = 0) */
-  .journey-backdrop--shared .journey-backdrop__img {
-    opacity: 0.88;
-  }
-
-  .journey-backdrop--paper .journey-backdrop__img,
-  .journey-backdrop--sii .journey-backdrop__img {
-    opacity: 0.9;
-  }
-
-  .journey-backdrop--emily .journey-backdrop__img {
-    opacity: 0.84;
-  }
-
-  /* Subtle opposite-corner pale-blue watercolor balance on wide Category 4 pages */
-  .journey-backdrop--shared::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        ellipse 36% 46% at 6% 16%,
-        hsl(208 48% 86% / 0.46) 0%,
-        hsl(208 42% 90% / 0.1) 55%,
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 40% 42% at 12% 88%,
-        hsl(206 44% 87% / 0.36) 0%,
-        transparent 72%
-      );
-  }
-
-  /* Layer 1: Seamless feathered center halo (NO box borders!) keeping text razor-sharp at scrollY = 0 */
+  /* Feather the paper behind the text while keeping the painted edges visible. */
   .journey-backdrop__halo {
     position: absolute;
     inset: 0;
-    z-index: 1;
-  }
-
-  .journey-backdrop--shared .journey-backdrop__halo {
     background:
       radial-gradient(
-        ellipse 62% 74% at 50% 46%,
-        hsl(var(--background) / 0.52) 0%,
-        hsl(var(--background) / 0.2) 64%,
-        hsl(var(--background) / 0.02) 100%
+        ellipse var(--halo-width) 100% at 50% 42%,
+        hsl(var(--background) / var(--reading-paper)) 0%,
+        hsl(var(--background) / var(--reading-paper)) 42%,
+        hsl(var(--background) / 0.5) 76%,
+        hsl(var(--background) / 0.12) 100%
       ),
       linear-gradient(
         to bottom,
-        hsl(var(--background) / 0.14) 0%,
-        hsl(var(--background) / 0.22) 55%,
-        hsl(var(--background) / 0.48) 100%
+        hsl(var(--background) / 0.08),
+        hsl(var(--background) / 0.14) 55%,
+        hsl(var(--background) / 0.3)
       );
   }
 
-  .journey-backdrop--paper .journey-backdrop__halo,
-  .journey-backdrop--sii .journey-backdrop__halo {
-    background:
-      radial-gradient(
-        ellipse 56% 84% at 45% 48%,
-        hsl(var(--background) / 0.86) 0%,
-        hsl(var(--background) / 0.62) 58%,
-        hsl(var(--background) / 0.1) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--background) / 0.22) 0%,
-        hsl(var(--background) / 0.32) 48%,
-        hsl(var(--background) / 0.56) 100%
-      );
-  }
-
-  .journey-backdrop--emily .journey-backdrop__halo {
-    background:
-      radial-gradient(
-        ellipse max(32rem, 50%) 110% at 50% 50%,
-        hsl(var(--background) / 0.88) 0%,
-        hsl(var(--background) / 0.82) 54%,
-        hsl(var(--background) / 0.08) 100%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--background) / 0.24) 0%,
-        hsl(var(--background) / 0.34) 50%,
-        hsl(var(--background) / 0.26) 100%
-      );
-  }
-
-  /* Layer 2: Scroll-driven dreamy haze ("往下滑变朦胧") smoothly rising as the user scrolls down */
   .journey-backdrop__mist {
     position: absolute;
     inset: 0;
-    z-index: 2;
     background-color: hsl(var(--background));
-    opacity: calc(var(--journey-scroll, 0) * 0.4);
+    opacity: calc(var(--journey-scroll, 0) * 0.48);
   }
 
-  .journey-backdrop--shared .journey-backdrop__mist {
-    opacity: calc(var(--journey-scroll, 0) * 0.36);
-  }
-
-  .journey-backdrop--emily .journey-backdrop__mist {
-    opacity: calc(var(--journey-scroll, 0) * 0.36);
-  }
-
-  /* Anchor each part of the coast to its own edge so the subjects never crop. */
+  /* Keep the original pigments in night mode, shaded with the reading surface. */
   :global(html.dark) .journey-backdrop {
-    --coast-width: min(50vw, 80vh);
-    --moon-size: clamp(7rem, 11vw, 13rem);
-    --sand-light: 0.88;
-    background: #000;
+    --reading-paper: 0.9;
   }
 
-  :global(html.dark) .journey-backdrop::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      url('/images/backgrounds/night-sailboat.webp') left bottom / var(--coast-width) auto no-repeat,
-      url('/images/backgrounds/night-lighthouse.webp') right bottom / var(--coast-width) auto no-repeat;
-    background-blend-mode: screen;
-    mix-blend-mode: screen;
-    opacity: var(--sand-light);
-  }
-
-  :global(html.dark) .journey-backdrop::before {
-    content: '';
-    position: absolute;
-    width: var(--moon-size);
-    aspect-ratio: 1;
-    top: calc(23% - var(--moon-size) / 2);
-    left: calc(var(--coast-width) * 0.18 - var(--moon-size) / 2);
-    background: url('/images/backgrounds/sand-moon.webp') center / contain no-repeat;
-    opacity: 0.54;
-  }
-
-  /* Retain a faint imprint of the individual article's illustration in the sky. */
-  :global(html.dark) .journey-backdrop--shared .journey-backdrop__img {
-    display: none;
-  }
-
-  :global(html.dark) .journey-backdrop__img {
-    mix-blend-mode: screen;
-    filter: grayscale(1) invert(1) sepia(0.6);
-    mask-image: linear-gradient(black 4%, transparent 63%);
-    opacity: 0.23;
-  }
-
-  :global(html.dark) .journey-backdrop--emily .journey-backdrop__img {
-    filter: grayscale(1) contrast(1.45) sepia(0.65);
-    opacity: 0.16;
-  }
-
-  :global(html.dark) .journey-backdrop .journey-backdrop__halo {
-    background: linear-gradient(90deg, transparent, #0009 23%, #000b 50%, #0009 77%, transparent);
-  }
-
-  :global(html.dark) .journey-backdrop .journey-backdrop__mist {
-    opacity: calc(var(--journey-scroll, 0) * 0.52);
-  }
-
-  /* The docs index extends into the right margin on wide screens. */
-  @media (min-width: 1300px) and (max-width: 1600px) {
-    :global(html.dark [data-section='docs']) .journey-backdrop::after {
-      mask-image: linear-gradient(90deg, black 65%, #0005 80%);
-    }
-  }
-
-  @media (max-width: 1320px) {
-    :global(html.dark) .journey-backdrop {
-      --sand-light: 0.59;
-    }
-    :global(html.dark body:not([data-section='home'])) .journey-backdrop::before {
-      top: calc(6.75rem - var(--moon-size) / 2);
-      left: auto;
-      right: calc(10% - var(--moon-size) / 2);
-    }
-    :global(html.dark) .journey-backdrop .journey-backdrop__halo {
-      background: linear-gradient(90deg, transparent, #000a 13%, #000a 87%, transparent);
-    }
+  :global(html.dark) .journey-backdrop__mist {
+    opacity: calc(var(--journey-scroll, 0) * 0.58);
   }
 
   @media (max-width: 639px) {
-    :global(html.dark) .journey-backdrop {
-      --coast-width: min(78vw, 70vh);
-      --moon-size: 6.5rem;
-      --sand-light: 0.64;
+    .journey-backdrop {
+      --halo-width: 120%;
     }
-    :global(html.dark) .journey-backdrop .journey-backdrop__halo {
-      background: linear-gradient(90deg, #0002, #0008 28%, #0008 72%, #0002);
-    }
-    /* Frame the portrait on narrow screens, clear of the article list. */
-    :global(html.dark [data-section='home']) .journey-backdrop {
-      --coast-width: min(74vw, 21rem);
-      --sand-light: 0.78;
-    }
-    :global(html.dark [data-section='home']) .journey-backdrop::before {
-      top: calc(7rem - var(--moon-size) / 2);
-    }
-    :global(html.dark [data-section='home']) .journey-backdrop::after {
-      background-position-y: calc(15rem - var(--coast-width) * 0.96);
-      mask-image: linear-gradient(black 14rem, transparent 19rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey-backdrop__img {
+      will-change: auto;
     }
   }
 </style>

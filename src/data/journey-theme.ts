@@ -11,14 +11,14 @@ export interface JourneyArtwork {
 }
 
 /**
- * Category 4: Shared pale-blue freehand watercolor wash for all remaining pages
- * (Home, Blog index, Series indexes, Projects, About, Docs, Links, Archives, Tags, Search, Terms, 404, opening note).
+ * The uploaded impasto painting is the shared backdrop on every page.
+ * Article artwork metadata below still supplies page identities and category accents.
  */
 export const sharedJourneyArtwork: JourneyArtwork = {
-  id: 'shared-blue-wash',
+  id: 'shared-impasto',
   category: 'shared',
-  src: '/images/backgrounds/notebook.webp',
-  backdropPosition: 'right top'
+  src: '/images/backgrounds/abstract-impasto.webp',
+  backdropPosition: 'center center'
 }
 
 /**
