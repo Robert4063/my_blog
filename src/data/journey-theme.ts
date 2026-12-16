@@ -113,7 +113,7 @@ export const articleJourneyArtworks: Record<string, JourneyArtwork> = {
     backdropPosition: 'right top'
   },
 
-  // Category 3: Letters to Emily (5 bespoke story paintings)
+  // Category 3: Letters to Emily (6 bespoke story paintings)
   'to-emily/first-letter': {
     id: 'emily-01-first-letter',
     category: 'emily',
@@ -142,6 +142,12 @@ export const articleJourneyArtworks: Record<string, JourneyArtwork> = {
     id: 'emily-05-fifth-letter',
     category: 'emily',
     src: '/images/backgrounds/mountain-painting.webp',
+    backdropPosition: 'center center'
+  },
+  'to-emily/sixth-letter': {
+    id: 'emily-06-sixth-letter',
+    category: 'emily',
+    src: '/images/backgrounds/snow-inn.webp',
     backdropPosition: 'center center'
   }
 }
