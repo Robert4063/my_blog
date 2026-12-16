@@ -26,7 +26,7 @@ export const sharedJourneyArtwork: JourneyArtwork = {
  * strictly built on the curated watercolor originals in `public/images/backgrounds/`.
  */
 export const articleJourneyArtworks: Record<string, JourneyArtwork> = {
-  // Category 1: Time Series Papers (9 articles)
+  // Category 1: Time Series Papers (10 articles)
   'time-series-papers/01-attention-is-all-you-need': {
     id: 'paper-01-attention',
     category: 'paper',
@@ -82,6 +82,13 @@ export const articleJourneyArtworks: Record<string, JourneyArtwork> = {
     category: 'paper',
     src: '/images/backgrounds/coast.webp',
     backdropPosition: 'center center'
+  },
+  'time-series-papers/10-crossformer': {
+    id: 'paper-10-crossformer',
+    category: 'paper',
+    src: '/images/backgrounds/ts-attention.webp',
+    backdropPosition: 'left center',
+    flip: true
   },
 
   // Category 2: SII AI Systems Reviews (2 published + 1 draft pre-configured)
