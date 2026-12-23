@@ -9,7 +9,6 @@ import { cn, isAbsoluteUrl } from 'astro-pure/utils'
 interface Project {
   id?: string
   image?: string
-  album?: { thumbnail: string; width: number; height: number }[]
   name: string
   description: string
   links: {
@@ -40,45 +39,6 @@ const projectLinks: Record<string, { icon: IconsType; label: string }> = {
     {
       projects.map((project) => {
         const primaryLink = project.links[0].href
-        if (project.album) {
-          return (
-            <a
-              href={primaryLink}
-              class='journey-card group flex flex-col-reverse gap-3 p-3.5 no-underline hover:border-primary/35 sm:col-span-2 sm:flex-row sm:items-center sm:gap-5 sm:px-4'
-            >
-              <span class='flex flex-1 flex-col gap-2'>
-                <span class='font-medium text-foreground'>{project.name}</span>
-                <span class='leading-snug text-muted-foreground'>{project.description}</span>
-                <span class='mt-0.5 inline-flex items-center gap-1 text-sm text-primary group-hover:underline'>
-                  {project.links[0].label} · {project.album.length} 张
-                  <svg
-                    viewBox='0 0 24 24'
-                    width='16'
-                    height='16'
-                    fill='none'
-                    stroke='currentColor'
-                    stroke-width='2'
-                    aria-hidden='true'
-                  >
-                    <path d='m9 5 7 7-7 7' />
-                  </svg>
-                </span>
-              </span>
-              <span class='grid grid-cols-[9fr_4fr_9fr] gap-1.5 sm:w-1/2'>
-                {project.album.slice(0, 3).map(({ thumbnail, width, height }) => (
-                  <img
-                    src={thumbnail}
-                    {width}
-                    {height}
-                    loading='lazy'
-                    alt=''
-                    class='h-auto w-full rounded'
-                  />
-                ))}
-              </span>
-            </a>
-          )
-        }
         let imagePath = null
         if (project.image) {
           imagePath = '/src/assets/projects/' + project.image

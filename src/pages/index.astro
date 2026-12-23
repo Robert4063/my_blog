@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { albumTitle } from '@/data/food'
 import { getSeriesCategory } from '@/data/journey-theme'
 
 import { PostPreview } from 'astro-pure/components/pages'
@@ -7,6 +8,7 @@ import { getBlogCollection } from 'astro-pure/server'
 import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
+import AlbumCard from '@/components/projects/AlbumCard.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
 import ProjectVideo from '@/components/projects/ProjectVideo.astro'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
@@ -117,6 +119,10 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
           href='/projects'
           variant='ahead'
         />
+      </Section>
+
+      <Section title={albumTitle}>
+        <AlbumCard />
       </Section>
     </div>
   </main>

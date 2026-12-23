@@ -1,0 +1,44 @@
+---
+import { foodPhotos } from '@/data/food'
+---
+
+<a
+  href='/projects/food'
+  class='not-prose journey-card group flex flex-col-reverse gap-3 p-3.5 no-underline hover:border-primary/35 sm:flex-row sm:items-center sm:gap-5 sm:px-4'
+>
+  <span class='flex flex-1 flex-col gap-2'>
+    <span class='leading-snug text-muted-foreground'>
+      我拍的三餐和小吃。同一道菜，有时会换个角度再拍一张。
+    </span>
+    <span class='mt-0.5 inline-flex items-center gap-1 text-sm text-primary group-hover:underline'>
+      查看相册 · {foodPhotos.length} 张
+      <svg
+        viewBox='0 0 24 24'
+        width='16'
+        height='16'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='2'
+        aria-hidden='true'
+      >
+        <path d='m9 5 7 7-7 7'></path>
+      </svg>
+    </span>
+  </span>
+  <span class='grid grid-cols-[9fr_4fr_9fr] gap-1.5 sm:w-1/2'>
+    {
+      foodPhotos
+        .slice(0, 3)
+        .map(({ thumbnail, width, height }) => (
+          <img
+            src={thumbnail}
+            {width}
+            {height}
+            loading='lazy'
+            alt=''
+            class='h-auto w-full rounded'
+          />
+        ))
+    }
+  </span>
+</a>

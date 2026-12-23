@@ -1,7 +1,5 @@
 import { profile } from '@/site-config'
 
-import { albumTitle, foodPhotos } from './food'
-
 export const campusReportUrl = 'https://www.ecnu.edu.cn/info/1426/72603.htm'
 export const travelingRepoUrl = 'https://github.com/LuYuan-Zjyy/Traveling-v2'
 
@@ -60,12 +58,6 @@ export const featuredProjects = [
     name: 'OpenPulse',
     description: '开源社区健康评估与可视化，结合 OpenDigger 数据呈现项目的活跃度与发展趋势。',
     links: [{ type: 'github', href: `${profile.githubUrl}/OpenPulse` }]
-  },
-  {
-    name: albumTitle,
-    description: '我拍的三餐和小吃。同一道菜，有时会换个角度再拍一张。',
-    album: foodPhotos,
-    links: [{ type: 'album', href: '/projects/food', label: '查看相册' }]
   }
 ]
 

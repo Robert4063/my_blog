@@ -1,5 +1,8 @@
 ---
+import { albumTitle } from '@/data/food'
+
 import PageLayout from '@/layouts/CommonPage.astro'
+import AlbumCard from '@/components/projects/AlbumCard.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
 import { repositoryUrl } from '@/site-config'
 
@@ -7,7 +10,8 @@ import { coursework, featuredProjects } from '../../data/projects'
 
 const headings = [
   { depth: 2, slug: 'projects', text: '项目实践' },
-  { depth: 2, slug: 'coursework', text: '课程实践' }
+  { depth: 2, slug: 'coursework', text: '课程实践' },
+  { depth: 2, slug: 'album', text: albumTitle }
 ]
 ---
 
@@ -18,4 +22,7 @@ const headings = [
 
   <h2 id='coursework'>课程实践</h2>
   <ProjectSection class='not-prose' projects={coursework} />
+
+  <h2 id='album'>{albumTitle}</h2>
+  <AlbumCard />
 </PageLayout>
