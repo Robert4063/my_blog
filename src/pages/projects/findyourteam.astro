@@ -1,0 +1,34 @@
+---
+import { campusReportUrl } from '@/data/projects'
+
+import PageLayout from '@/layouts/CommonPage.astro'
+import HuashiquanVideo from '@/components/projects/HuashiquanVideo.astro'
+---
+
+<PageLayout title='花狮圈 · FindYourTeam' back='/projects'>
+  <p>
+    想报名一场比赛，还缺一位会做设计的队友，该去哪里找？我们做了「花狮圈」这个微信小程序，让同学们可以在校内发布招募、申请加入，也能在组队后继续交流。
+  </p>
+
+  <HuashiquanVideo showChapters />
+
+  <h2>一次组队是怎么完成的</h2>
+  <p>
+    发起人把已有的招募文案贴进表单，AI
+    会提取项目简介和招募要求。发起人核对内容，补充截止时间，再决定谁可以查看联系方式。
+  </p>
+  <p>
+    感兴趣的同学可以先看项目详情，写下自己想参与的原因和能做的事。发起人同意后，申请人就能查看联系方式。组队后，大家还可以在小组里发动态、分享活动。
+  </p>
+
+  <h2>从比赛到校园</h2>
+  <p>
+    除了比赛组队，我们也把花狮圈用在新生找室友和社团招新上。华东师范大学的报道
+    <a href={campusReportUrl}>《大学生的AI创意如何从参赛作品变“校园伙伴”？》</a>
+    记录了花狮圈从参赛作品走进校园的过程。
+  </p>
+  <p>
+    这段视频用 Remotion
+    制作。我们把小程序录屏和局部放大的操作画面并排放置，让观众既能看到按钮在页面上的位置，也能看清点击之后表单发生的变化。
+  </p>
+</PageLayout>

@@ -6,6 +6,7 @@ import { getBlogCollection } from 'astro-pure/server'
 import { Button, Icon, Label } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
+import HuashiquanVideo from '@/components/projects/HuashiquanVideo.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
 import { getSeriesCategory } from '@/data/journey-theme'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
@@ -101,6 +102,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       </Section>
 
       <Section title='项目'>
+        <HuashiquanVideo />
         <ProjectSection projects={featuredProjects} />
         <Button
           title='全部项目与课程实践'

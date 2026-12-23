@@ -4,7 +4,7 @@ import { Image } from 'astro:assets'
 
 import type { IconsType } from 'astro-pure/types'
 import { Icon } from 'astro-pure/user'
-import { cn } from 'astro-pure/utils'
+import { cn, isAbsoluteUrl } from 'astro-pure/utils'
 
 interface Project {
   image?: string
@@ -13,6 +13,7 @@ interface Project {
   links: {
     type: string
     href: string
+    label?: string
   }[]
 }
 
@@ -24,11 +25,11 @@ const { class: className, projects, ...props } = Astro.props
 const images = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/projects/*.{jpeg,jpg,png,gif,avif.webp,webp}'
 )
-const projectIconSet: Record<string, IconsType> = {
-  github: 'github-circle',
-  site: 'earth',
-  doc: 'document',
-  release: 'package'
+const projectLinks: Record<string, { icon: IconsType; label: string }> = {
+  github: { icon: 'github-circle', label: 'GitHub' },
+  site: { icon: 'earth', label: '网站' },
+  doc: { icon: 'document', label: '项目介绍' },
+  release: { icon: 'package', label: '版本发布' }
 }
 ---
 
@@ -36,7 +37,8 @@ const projectIconSet: Record<string, IconsType> = {
   <div class='grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-4'>
     {
       projects.map((project) => {
-        var imagePath = null
+        const primaryLink = project.links[0].href
+        let imagePath = null
         if (project.image) {
           imagePath = '/src/assets/projects/' + project.image
           if (!images[imagePath])
@@ -70,25 +72,27 @@ const projectIconSet: Record<string, IconsType> = {
             >
               <a
                 class='line-clamp-1 font-medium text-foreground no-underline transition-colors'
-                href={project.links[0].href}
-                target='_blank'
+                href={primaryLink}
+                target={isAbsoluteUrl(primaryLink) ? '_blank' : undefined}
               >
                 {project.name}
               </a>
               <div class='flex-1 leading-snug text-muted-foreground sm:min-h-12'>
                 {project.description}
               </div>
-              <div class='mt-0.5 flex flex-row items-center gap-x-2 sm:gap-x-3'>
+              <div class='mt-0.5 flex flex-wrap items-center gap-x-4 gap-y-1'>
                 {project.links.map((link) => {
-                  const icon = projectIconSet[link.type]
+                  const { icon, label } = projectLinks[link.type]
+                  const title = link.label ?? label
                   return (
                     <a
                       href={link.href}
-                      class='rounded-full bg-muted p-1 text-muted-foreground transition-colors sm:p-1.5'
-                      aria-label={link.type}
-                      target='_blank'
+                      class='inline-flex items-center gap-1 py-1 text-sm text-primary no-underline hover:underline'
+                      aria-label={`${project.name} · ${title}`}
+                      target={isAbsoluteUrl(link.href) ? '_blank' : undefined}
                     >
-                      <Icon class='size-5' name={icon} />
+                      <Icon class='size-4' name={icon} />
+                      {title}
                     </a>
                   )
                 })}

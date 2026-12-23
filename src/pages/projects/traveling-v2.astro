@@ -1,0 +1,29 @@
+---
+import { travelingRepoUrl } from '@/data/projects'
+
+import PageLayout from '@/layouts/CommonPage.astro'
+---
+
+<PageLayout title='Traveling-v2' back='/projects'>
+  <p>
+    列出一座城市值得去的地方很容易。把它们排进三天的行程，就得知道两站之间要走多久，吃住和交通又要花多少钱。我们把
+    DeepSeek 和高德地图接在一起，让每天的安排都能在地图上核对。
+  </p>
+
+  <h2>从一句话开始规划</h2>
+  <blockquote>想去安庆玩三天，预算两千元，喜欢当地文化和美食。</blockquote>
+  <p>
+    Traveling-v2
+    先从这句话里提取目的地、天数、预算和偏好，再向高德地图查询景点、餐馆和酒店的位置。规划时，系统根据地点之间的距离和预计通行时间安排游览顺序，并分别估算每天的开销。
+  </p>
+
+  <h2>把行程放到地图上</h2>
+  <p>
+    我们用 Flask 处理规划请求，用 Leaflet
+    展示地点和路线。对照每天的行程看地图，就能发现上午和下午的两个景点是否相距太远，或是为了吃一顿饭要绕多远的路。
+  </p>
+  <p>
+    <a href={travelingRepoUrl}>查看 GitHub 源码</a> ·
+    <a href={`${travelingRepoUrl}/blob/main/README.zh-CN.md`}>阅读中文使用说明</a>
+  </p>
+</PageLayout>
