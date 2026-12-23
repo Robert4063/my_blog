@@ -109,6 +109,8 @@ const resolvedHighlightColor = highlightColor ?? categoryHighlightColors[activeC
     </style>
 
     <script>
+      import '@/utils/site-visits'
+
       // Pure handles the first paint and saves the user's choice on this page.
       // Tabs restored from history or changed elsewhere must read that same choice.
       const system = matchMedia('(prefers-color-scheme: dark)')
