@@ -64,11 +64,11 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
           aria-live='polite'
           aria-atomic='true'
           data-pagefind-ignore
-          title='同一浏览器连续访问只计一次，间隔 30 分钟后再次访问重新计数'
+          title='每次打开或刷新页面计 1 次，不记录访客身份'
         >
           <Icon name='earth' class='size-4' />
           <span
-            >全站累计访问 <strong class='font-medium tabular-nums text-primary'>—</strong> 人次</span
+            >全站累计访问 <strong class='font-medium tabular-nums text-primary'>—</strong> 次</span
           >
         </p>
       </div>

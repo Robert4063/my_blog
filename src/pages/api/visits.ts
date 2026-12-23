@@ -6,7 +6,6 @@ export const prerender = false
 
 const headers = { 'Cache-Control': 'no-store' }
 const site = new URL(siteUrl)
-const marker = 'blog-visit'
 
 async function getTotal(action: 'hit' | 'get') {
   try {
@@ -30,27 +29,10 @@ async function getTotal(action: 'hit' | 'get') {
 
 export const GET: APIRoute = () => getTotal('get')
 
-export const POST: APIRoute = async ({ cookies, request, url }) => {
+export const POST: APIRoute = ({ request, url }) => {
   if (url.origin !== site.origin || request.headers.get('origin') !== site.origin) {
     return new Response(null, { status: 403, headers })
   }
 
-  const returning = cookies.get(marker)?.value === '1'
-  const response = !returning
-    ? await getTotal('hit')
-    : url.searchParams.has('total')
-      ? await getTotal('get')
-      : new Response(null, { status: 204, headers })
-
-  if (returning || response.ok) {
-    // The same flag for everyone, refreshed on each visible page.
-    cookies.set(marker, '1', {
-      httpOnly: true,
-      secure: true,
-      sameSite: 'lax',
-      path: '/api/visits',
-      maxAge: 30 * 60
-    })
-  }
-  return response
+  return getTotal('hit')
 }

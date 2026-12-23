@@ -1,34 +1,34 @@
 const counter = document.querySelector<HTMLElement>('#site-visits')
 const total = counter?.querySelector('strong')
-const readOnly = navigator.webdriver || !navigator.cookieEnabled
 
 async function recordVisit() {
-  if (readOnly && !total) return
-  const response = await fetch(total ? '/api/visits?total' : '/api/visits', {
-    method: readOnly ? 'GET' : 'POST',
-    cache: 'no-store',
-    referrerPolicy: 'origin',
-    keepalive: true
-  })
-  if (!total) return
-  if (!response.ok) throw new Error('Visit count unavailable')
-  const { visits } = await response.json()
-  total.textContent = visits.toLocaleString('zh-CN')
-}
+  // Wait for a real view, then ignore tab switches for the rest of this visit.
+  if (document.visibilityState !== 'visible') {
+    document.addEventListener('visibilitychange', recordVisit, { once: true })
+    return
+  }
 
-async function onVisible() {
-  if (document.visibilityState !== 'visible') return
   try {
-    // Serialize tabs opening together until the first response sets the session cookie.
-    if (navigator.locks) await navigator.locks.request('blog-visit', recordVisit)
-    else await recordVisit()
+    const response = await fetch('/api/visits', {
+      method: 'POST',
+      credentials: 'omit',
+      cache: 'no-store',
+      referrerPolicy: 'origin',
+      keepalive: true
+    })
+    if (!total) return
+    if (!response.ok) throw new Error('Visit count unavailable')
+    const { visits } = await response.json()
+    total.textContent = String(visits)
   } catch {
-    if (counter) counter.title = '暂时无法读取访问人次'
+    if (total) total.textContent = '—'
   }
 }
 
-// Prefetched pages only become visits when a reader actually opens them.
 if (location.origin === new URL(import.meta.env.SITE).origin && window.top === window) {
-  document.addEventListener('visibilitychange', onVisible)
-  void onVisible()
+  void recordVisit()
+  // History navigation can restore the page without running its scripts again.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) void recordVisit()
+  })
 }
