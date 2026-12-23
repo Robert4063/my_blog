@@ -1,0 +1,140 @@
+---
+import { projectVideos } from '@/data/projects'
+
+interface Props {
+  project: keyof typeof projectVideos
+  showChapters?: boolean
+}
+
+const { project, showChapters = false } = Astro.props
+const { name, caption, duration, chapters } = projectVideos[project]
+const base = `/videos/${project}`
+const src = `${base}.mp4`
+const formatTime = (seconds: number) => new Date(seconds * 1000).toISOString().slice(14, 19)
+---
+
+<figure id={project} data-project-video class='not-prose m-0 min-w-0'>
+  <div class='relative overflow-hidden rounded-xl shadow-sm'>
+    <video
+      class='block aspect-video h-auto w-full bg-black'
+      aria-label={`${name} 项目演示`}
+      controls
+      playsinline
+      preload='none'
+      width='1280'
+      height='720'
+      poster={`${base}.jpg`}
+      src={src}
+    >
+      <track kind='captions' src={`${base}.zh-CN.vtt`} srclang='zh-CN' label='中文' />
+      <a href={src}>打开{name}演示视频</a>
+    </video>
+    <button type='button' hidden aria-label={`播放演示，${name}，时长 ${formatTime(duration)}`}>
+      <span class='flex items-center gap-2 text-sm sm:text-base'>
+        <svg viewBox='0 0 24 24' width='24' height='24' fill='currentColor' aria-hidden='true'>
+          <path d='M6 4a1 1 0 0 1 1.5-.87l13 8a1 1 0 0 1 0 1.74l-13 8A1 1 0 0 1 6 20Z'></path>
+        </svg>
+        播放演示
+        <span class='ml-auto tabular-nums'>{formatTime(duration)}</span>
+      </span>
+    </button>
+  </div>
+  <figcaption
+    class:list={[
+      'mt-1 items-center justify-between gap-x-2 text-sm',
+      showChapters ? 'grid grid-cols-2 lg:flex' : 'summary flex flex-wrap',
+      showChapters && (chapters.length === 6 ? 'sm:grid-cols-3' : 'sm:flex')
+    ]}
+  >
+    {!showChapters && <span class='text-muted-foreground'>{caption}</span>}
+    {
+      (showChapters ? chapters : [chapters[1]]).map(({ start, label }) => (
+        <a
+          href={`${src}#t=${start}`}
+          data-start={start}
+          data-astro-prefetch='false'
+          class='inline-flex items-center gap-1.5 py-2 text-primary no-underline hover:underline'
+        >
+          <span class='tabular-nums'>{formatTime(start)}</span>
+          {label}
+        </a>
+      ))
+    }
+  </figcaption>
+  <p hidden role='status' class='text-sm'>视频加载失败，<a href={src}>直接打开 MP4</a></p>
+</figure>
+
+<script>
+  const players = document.querySelectorAll('[data-project-video]')
+  for (const figure of players) {
+    const video = figure.querySelector('video')!
+    const playButton = figure.querySelector('button')!
+    const error = figure.querySelector<HTMLElement>('[role="status"]')!
+
+    // Keep native playback available even if the script never loads.
+    video.controls = false
+    playButton.hidden = false
+    function playFrom(start: number) {
+      playButton.hidden = true
+      video.controls = true
+      video.currentTime = start
+      video.focus({ preventScroll: true })
+      video.play().catch(() => {
+        if (video.error) error.hidden = false
+      })
+    }
+
+    playButton.addEventListener('click', () => playFrom(0))
+    video.addEventListener('play', () => {
+      for (const other of players) {
+        if (other !== figure) other.querySelector('video')?.pause()
+      }
+    })
+    video.addEventListener('error', () => (error.hidden = false))
+    for (const link of figure.querySelectorAll<HTMLAnchorElement>('[data-start]')) {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+        event.preventDefault()
+        playFrom(Number(link.dataset.start))
+      })
+    }
+  }
+</script>
+
+<style>
+  figure {
+    scroll-margin-top: 5rem;
+    container-type: inline-size;
+  }
+
+  @container (max-width: 17.5rem) {
+    .summary {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  button {
+    position: absolute;
+    inset: 0;
+    color: white;
+    cursor: pointer;
+    outline-offset: -4px;
+  }
+
+  button > span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 7% 4% 3%;
+    background: linear-gradient(transparent, rgb(15 17 22 / 0.86) 52%, #0f1116 80%);
+    text-shadow: 0 1px 3px #0008;
+  }
+
+  button:hover {
+    background-color: rgb(15 17 22 / 0.08);
+  }
+
+  :global(.dark) video:not([controls]) {
+    filter: brightness(0.72);
+  }
+</style>
