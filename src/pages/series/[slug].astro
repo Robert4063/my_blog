@@ -1,11 +1,11 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro'
+import { getSeriesCategory } from '@/data/journey-theme'
 
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection } from 'astro-pure/server'
 import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import { getSeriesCategory } from '@/data/journey-theme'
 import { compareSeriesPosts } from '@/utils/blog-order'
 
 import { blogSeries } from '../../data/series'
@@ -29,14 +29,14 @@ const seriesCategory = getSeriesCategory(slug)
 ---
 
 <PageLayout
-  meta={{ title, description: `阅读《${title}》系列文章。` }}
+  meta={{ title, description: `《${title}》系列文章，共 ${posts.length} 篇。` }}
   journeyCategory={seriesCategory}
 >
   <Button title='返回博客' href='/blog' variant='back' />
   <main class='mx-auto mt-6 max-w-[54rem] lg:mt-10' data-pagefind-body>
     <header id='content-header' class='animate mb-6'>
       <div class='flex items-center gap-3'>
-        <span class={`journey-dot journey-dot--${seriesCategory}`} aria-hidden='true' />
+        <span class={`journey-dot journey-dot--${seriesCategory}`} aria-hidden='true'></span>
         <h1 class='text-3xl font-medium'>{title}</h1>
       </div>
       <hr class='journey-rule mt-4' />
@@ -45,7 +45,9 @@ const seriesCategory = getSeriesCategory(slug)
       {
         posts.length ? (
           <ol class='flex flex-col gap-y-3 text-start'>
-            {posts.map((post) => <PostPreview {post} />)}
+            {posts.map((post) => (
+              <PostPreview {post} />
+            ))}
           </ol>
         ) : (
           <p class='text-muted-foreground'>第一篇文章发布后会收录在这里。</p>

@@ -21,6 +21,7 @@
   --journey-paper: 202 48% 34%;
   --journey-sii: 87 24% 32%;
   --journey-emily: 15 47% 38%;
+  --journey-reading: 281 23% 39%;
 }
 
 /* Sand on black. Keep the brightest tones for body text and small marks. */
@@ -36,6 +37,7 @@ html.dark {
   --journey-paper: 43 30% 72%;
   --journey-sii: 54 23% 66%;
   --journey-emily: 29 39% 70%;
+  --journey-reading: 320 21% 74%;
   --primary: var(--journey-shared);
   --ring: var(--primary);
   background-color: black;
@@ -54,6 +56,11 @@ body[data-journey-category='sii'] {
 
 body[data-journey-category='emily'] {
   --primary: var(--journey-emily);
+  --ring: var(--primary);
+}
+
+body[data-journey-category='reading'] {
+  --primary: var(--journey-reading);
   --ring: var(--primary);
 }
 
@@ -386,6 +393,10 @@ html.dark body:not([data-section='archives']) .post-preview > a:hover {
 
 .journey-dot--emily {
   background-color: hsl(var(--journey-emily));
+}
+
+.journey-dot--reading {
+  background-color: hsl(var(--journey-reading));
 }
 
 .journey-dot--shared {

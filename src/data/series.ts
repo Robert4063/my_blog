@@ -6,6 +6,12 @@ export const blogSeries = [
     background: 'sun-town'
   },
   {
+    slug: 'reading',
+    title: '阅读',
+    topic: '读书笔记',
+    background: 'notebook'
+  },
+  {
     slug: 'time-series-papers',
     title: '时序论文阅读',
     topic: '技术',
