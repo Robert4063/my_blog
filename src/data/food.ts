@@ -1,3 +1,5 @@
+export const albumTitle = '相册'
+
 export const foodPhotos = [
   { id: 'char-siu-rice', alt: '阳光下的叉烧饭', width: 1440, height: 960 },
   { id: 'hotpot', alt: '从滚开的火锅里夹起一片肉', width: 720, height: 1080 },

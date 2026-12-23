@@ -1,5 +1,5 @@
 ---
-import { foodPhotos } from '@/data/food'
+import { foodPhotos, albumTitle as title } from '@/data/food'
 
 import { Button } from 'astro-pure/user'
 import PageLayout from '@/layouts/BaseLayout.astro'
@@ -7,7 +7,6 @@ import { profile } from '@/site-config'
 
 export const prerender = true
 
-const title = '食物'
 const description = `${profile.name}拍下的日常三餐，共 ${foodPhotos.length} 张照片。`
 ---
 
@@ -55,7 +54,7 @@ const description = `${profile.name}拍下的日常三餐，共 ${foodPhotos.len
     </div>
   </main>
 
-  <dialog id='food-viewer' aria-label='食物摄影相册'>
+  <dialog id='food-viewer' aria-label={title}>
     <div class='flex items-center justify-between'>
       <span class='flex items-center gap-4 ps-3 text-sm'>
         {title}
