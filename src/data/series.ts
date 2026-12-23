@@ -12,6 +12,12 @@ export const blogSeries = [
     background: 'notebook'
   },
   {
+    slug: 'novel',
+    title: 'novel',
+    topic: '小说',
+    background: 'notebook'
+  },
+  {
     slug: 'time-series-papers',
     title: '时序论文阅读',
     topic: '技术',

@@ -1,4 +1,4 @@
-export type JourneyCategory = 'shared' | 'paper' | 'sii' | 'emily' | 'reading'
+export type JourneyCategory = 'shared' | 'paper' | 'sii' | 'emily' | 'reading' | 'novel'
 
 export interface JourneyArtwork {
   id: string
@@ -173,6 +173,7 @@ export function getSeriesCategory(slug?: string): JourneyCategory {
   if (slug === 'sii-ai') return 'sii'
   if (slug === 'to-emily') return 'emily'
   if (slug === 'reading') return 'reading'
+  if (slug === 'novel') return 'novel'
   return 'shared'
 }
 
@@ -181,5 +182,6 @@ export const categoryHighlightColors: Record<JourneyCategory, string> = {
   paper: 'hsl(var(--journey-paper))',
   sii: 'hsl(var(--journey-sii))',
   emily: 'hsl(var(--journey-emily))',
-  reading: 'hsl(var(--journey-reading))'
+  reading: 'hsl(var(--journey-reading))',
+  novel: 'hsl(var(--journey-novel))'
 }

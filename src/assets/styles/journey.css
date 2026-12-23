@@ -22,6 +22,7 @@
   --journey-sii: 87 24% 32%;
   --journey-emily: 15 47% 38%;
   --journey-reading: 281 23% 39%;
+  --journey-novel: 175 39% 28%;
 }
 
 /* Sand on black. Keep the brightest tones for body text and small marks. */
@@ -38,6 +39,7 @@ html.dark {
   --journey-sii: 54 23% 66%;
   --journey-emily: 29 39% 70%;
   --journey-reading: 320 21% 74%;
+  --journey-novel: 154 20% 70%;
   --primary: var(--journey-shared);
   --ring: var(--primary);
   background-color: black;
@@ -61,6 +63,11 @@ body[data-journey-category='emily'] {
 
 body[data-journey-category='reading'] {
   --primary: var(--journey-reading);
+  --ring: var(--primary);
+}
+
+body[data-journey-category='novel'] {
+  --primary: var(--journey-novel);
   --ring: var(--primary);
 }
 
@@ -399,6 +406,10 @@ html.dark body:not([data-section='archives']) .post-preview > a:hover {
   background-color: hsl(var(--journey-reading));
 }
 
+.journey-dot--novel {
+  background-color: hsl(var(--journey-novel));
+}
+
 .journey-dot--shared {
   background-color: hsl(var(--journey-shared));
 }
@@ -454,7 +465,7 @@ html.dark [data-journey-page='paper-09-vot'] #content img:is([alt='图示 4'], [
   }
 }
 
-[data-journey-category='emily'] .journey-open-prose {
+:is([data-journey-category='emily'], [data-journey-category='novel']) .journey-open-prose {
   margin-inline: clamp(0rem, 4vw, 2.5rem);
 }
 
@@ -492,7 +503,7 @@ html.dark [data-journey-page='paper-09-vot'] #content img:is([alt='图示 4'], [
 
 @media (max-width: 639px) {
 
-  [data-journey-category='emily'] .journey-open-prose {
+  :is([data-journey-category='emily'], [data-journey-category='novel']) .journey-open-prose {
     margin-inline: 0;
   }
 }
