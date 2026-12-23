@@ -1,5 +1,5 @@
 ---
-title: '《霍乱时期的爱情》阅读笔记'
+title: '《霍乱时期的爱情》'
 description: '年轻的弗洛伦蒂诺写的是思念，而年老的弗洛伦蒂诺写的是时间。'
 publishDate: '2026-12-24'
 series: reading

@@ -4,19 +4,21 @@ import type { CollectionEntry } from 'astro:content'
 
 // Plugin styles
 import 'katex/dist/katex.min.css'
+import '@/assets/styles/novel.css'
 
-import { MediumZoom } from 'astro-pure/advanced'
-import { ArticleBottom, Hero, TOC } from 'astro-pure/components/pages'
-import { Button } from 'astro-pure/user'
-import PageLayout from '@/layouts/ContentLayout.astro'
-import ArticleInfo from '@/components/blog/ArticleInfo.astro'
-import { Comment, PageInfo } from '@/components/waline'
-import { compareSeriesPosts } from '@/utils/blog-order'
 import {
   categoryHighlightColors,
   getArticleJourneyArtwork,
   getSeriesCategory
 } from '@/data/journey-theme'
+
+import { MediumZoom } from 'astro-pure/advanced'
+import { ArticleBottom, Hero, TOC } from 'astro-pure/components/pages'
+import { Button, FormattedDate } from 'astro-pure/user'
+import PageLayout from '@/layouts/ContentLayout.astro'
+import ArticleInfo from '@/components/blog/ArticleInfo.astro'
+import { Comment, PageInfo } from '@/components/waline'
+import { compareSeriesPosts } from '@/utils/blog-order'
 import config from 'virtual:config'
 
 import { blogSeries } from '../data/series'
@@ -71,27 +73,47 @@ const relatedPosts = series
 >
   {!!headings.length && <TOC {headings} slot='sidebar' />}
 
-  <Hero {data} {remarkPluginFrontmatter} slot='header'>
-    <Fragment slot='description'>
-      {showComments && <PageInfo comment class='mt-1' />}
-      {
-        series && (
-          <Button
-            title={series.title}
-            href={`/series/${series.slug}`}
-            variant='ahead'
-            class='mt-2 not-italic'
-          >
-            <span
-              slot='before'
-              class={`journey-dot journey-dot--${journeyCategory}`}
-              aria-hidden='true'
-            />
-          </Button>
-        )
-      }
-    </Fragment>
-  </Hero>
+  <Fragment slot='header'>
+    {
+      series?.slug === 'novel' ? (
+        <header class='novel-heading text-center'>
+          <h1>{title}</h1>
+          <div class='mt-4 flex items-center justify-center gap-3 text-sm text-muted-foreground'>
+            <a
+              href={`/series/${series.slug}`}
+              class='text-primary hover:underline underline-offset-4'
+              data-pagefind-filter='tag'
+            >
+              {series.title}
+            </a>
+            <span aria-hidden='true'>·</span>
+            <FormattedDate date={publishDate} class='font-sans' />
+            {showComments && <PageInfo comment />}
+          </div>
+        </header>
+      ) : (
+        <Hero {data} {remarkPluginFrontmatter}>
+          <Fragment slot='description'>
+            {showComments && <PageInfo comment class='mt-1' />}
+            {series && (
+              <Button
+                title={series.title}
+                href={`/series/${series.slug}`}
+                variant='ahead'
+                class='mt-2 not-italic'
+              >
+                <span
+                  slot='before'
+                  class={`journey-dot journey-dot--${journeyCategory}`}
+                  aria-hidden='true'
+                />
+              </Button>
+            )}
+          </Fragment>
+        </Hero>
+      )
+    }
+  </Fragment>
 
   <slot />
 

@@ -465,7 +465,7 @@ html.dark [data-journey-page='paper-09-vot'] #content img:is([alt='图示 4'], [
   }
 }
 
-:is([data-journey-category='emily'], [data-journey-category='novel']) .journey-open-prose {
+[data-journey-category='emily'] .journey-open-prose {
   margin-inline: clamp(0rem, 4vw, 2.5rem);
 }
 
@@ -503,7 +503,7 @@ html.dark [data-journey-page='paper-09-vot'] #content img:is([alt='图示 4'], [
 
 @media (max-width: 639px) {
 
-  :is([data-journey-category='emily'], [data-journey-category='novel']) .journey-open-prose {
+  [data-journey-category='emily'] .journey-open-prose {
     margin-inline: 0;
   }
 }
