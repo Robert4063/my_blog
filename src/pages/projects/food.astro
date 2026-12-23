@@ -1,0 +1,225 @@
+---
+import { foodPhotos } from '@/data/food'
+
+import { Button } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import { profile } from '@/site-config'
+
+export const prerender = true
+
+const title = '食物'
+const description = `${profile.name}拍下的日常三餐，共 ${foodPhotos.length} 张照片。`
+---
+
+<PageLayout meta={{ title, description, ogImage: foodPhotos[0].thumbnail }}>
+  <Button title='返回项目' href='/projects' variant='back' />
+  <main data-pagefind-body>
+    <div id='content-header' class='animate flex items-baseline justify-between gap-3'>
+      <h1 class='text-3xl font-medium sm:text-4xl'>{title}</h1>
+      <p class='flex items-center gap-3 text-sm text-muted-foreground'>
+        {profile.name} 摄
+        <span class='border-s ps-3'>{foodPhotos.length} 张照片</span>
+      </p>
+    </div>
+
+    <div id='food-photos' class='animate mt-4 grid gap-2 sm:gap-4'>
+      {
+        [foodPhotos.slice(0, 2), foodPhotos.slice(2)].map((photos, row) => (
+          <div
+            class:list={[
+              'grid gap-2 sm:gap-4',
+              row === 0 ? 'grid-cols-[9fr_4fr]' : 'grid-cols-2 sm:grid-cols-3'
+            ]}
+          >
+            {photos.map(({ thumbnail, src, alt, width, height }) => (
+              <a
+                href={src}
+                data-astro-prefetch='false'
+                aria-haspopup='dialog'
+                class='cursor-zoom-in overflow-hidden rounded-md bg-muted focus-visible:outline-offset-4'
+              >
+                <img
+                  src={thumbnail}
+                  {alt}
+                  {width}
+                  {height}
+                  loading={row === 0 ? 'eager' : 'lazy'}
+                  decoding='async'
+                  class='block h-auto w-full'
+                />
+              </a>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </main>
+
+  <dialog id='food-viewer' aria-label='食物摄影相册'>
+    <div class='flex items-center justify-between'>
+      <span class='flex items-center gap-4 ps-3 text-sm'>
+        {title}
+        <span class='tabular-nums text-white/75' data-position></span>
+      </span>
+      <button type='button' aria-label='关闭大图' data-close>
+        <svg viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6 6 18'></path></svg>
+      </button>
+    </div>
+    <div class='stage' data-stage></div>
+    <div class='mx-auto flex w-full max-w-xl items-center justify-between gap-3'>
+      <button type='button' aria-label='上一张' data-prev>
+        <svg viewBox='0 0 24 24' aria-hidden='true'><path d='m15 5-7 7 7 7'></path></svg>
+      </button>
+      <span class='text-center text-sm' aria-live='polite' data-caption></span>
+      <button type='button' aria-label='下一张' data-next>
+        <svg viewBox='0 0 24 24' aria-hidden='true'><path d='m9 5 7 7-7 7'></path></svg>
+      </button>
+    </div>
+  </dialog>
+</PageLayout>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>('#food-photos a')
+  const viewer = document.querySelector<HTMLDialogElement>('#food-viewer')!
+  const stage = viewer.querySelector<HTMLElement>('[data-stage]')!
+  const caption = viewer.querySelector('[data-caption]')!
+  const position = viewer.querySelector('[data-position]')!
+  let current = 0
+
+  function showPhoto(index: number) {
+    current = (index + links.length) % links.length
+    const link = links[current]
+    const thumb = link.querySelector('img')!
+    position.textContent = `${String(current + 1).padStart(2, '0')} / ${links.length}`
+    caption.textContent = thumb.alt
+
+    // Keep the thumbnail visible until its larger copy is ready, even on a slow connection.
+    const preview = new Image()
+    preview.alt = ''
+    preview.src = thumb.src
+    stage.replaceChildren(preview)
+    const full = new Image()
+    full.alt = ''
+    full.onload = () => preview.replaceWith(full)
+    full.src = link.href
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', (event) => {
+      if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+        return
+      event.preventDefault()
+      showPhoto(index)
+      viewer.showModal()
+    })
+  })
+
+  viewer.querySelector('[data-close]')!.addEventListener('click', () => viewer.close())
+  viewer.querySelector('[data-prev]')!.addEventListener('click', () => showPhoto(current - 1))
+  viewer.querySelector('[data-next]')!.addEventListener('click', () => showPhoto(current + 1))
+  viewer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') showPhoto(current - 1)
+    if (event.key === 'ArrowRight') showPhoto(current + 1)
+  })
+  stage.addEventListener('click', () => viewer.close())
+
+  let start: Touch | undefined
+  stage.addEventListener(
+    'touchstart',
+    (event) => {
+      const zoomed = (window.visualViewport?.scale ?? 1) > 1
+      start = !zoomed && event.touches.length === 1 ? event.touches[0] : undefined
+    },
+    { passive: true }
+  )
+  // A native fling can swallow the first tap on a control after a swipe.
+  stage.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!start || !event.cancelable || event.touches.length !== 1) return
+      const { clientX, clientY } = event.touches[0]
+      if (Math.abs(clientX - start.clientX) > Math.abs(clientY - start.clientY))
+        event.preventDefault()
+    },
+    { passive: false }
+  )
+  stage.addEventListener('touchend', (event) => {
+    if (!start) return
+    const end = event.changedTouches[0]
+    const dx = end.clientX - start.clientX
+    const dy = end.clientY - start.clientY
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      showPhoto(current - Math.sign(dx))
+    }
+    start = undefined
+  })
+</script>
+
+<style>
+  @media (max-width: 639px) {
+    #food-photos > div:last-child > a:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #food-photos img {
+      transition: transform 0.3s;
+    }
+    #food-photos a:hover img {
+      transform: scale(1.025);
+    }
+  }
+
+  :global(html:has(#food-viewer[open])) {
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background: #0d0b09;
+  }
+  dialog[open] {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right))
+      max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+    border: none;
+    background: transparent;
+    color: white;
+  }
+  .stage {
+    min-height: 0;
+    cursor: zoom-out;
+    touch-action: pan-y pinch-zoom;
+  }
+  .stage :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  dialog button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  dialog button:is(:hover, :focus-visible) {
+    background: rgb(255 255 255 / 0.12);
+  }
+  dialog svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

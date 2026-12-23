@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets'
+import { getSeriesCategory } from '@/data/journey-theme'
 
 import { PostPreview } from 'astro-pure/components/pages'
 import { getBlogCollection } from 'astro-pure/server'
@@ -8,7 +9,6 @@ import PageLayout from '@/layouts/BaseLayout.astro'
 import Section from '@/components/home/Section.astro'
 import ProjectSection from '@/components/projects/ProjectSection.astro'
 import ProjectVideo from '@/components/projects/ProjectVideo.astro'
-import { getSeriesCategory } from '@/data/journey-theme'
 import { sortBlogPostsByDate } from '@/utils/blog-order'
 import config, { profile } from '@/site-config'
 
@@ -32,7 +32,9 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       id='content-header'
       class='animate mb-12 flex flex-col items-center gap-y-6 text-center sm:mb-14'
     >
-      <div class='rounded-full border border-border/90 bg-background/85 p-1.5 shadow-sm backdrop-blur-xs'>
+      <div
+        class='rounded-full border border-border/90 bg-background/85 p-1.5 shadow-sm backdrop-blur-xs'
+      >
         <Image
           src={loadImage()}
           alt={config.logo.alt || '博客头像'}
@@ -59,16 +61,21 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
 
     <div id='content' class='animate w-full flex flex-col gap-y-12 md:w-11/12 lg:w-[92%]'>
       <Section title='关于'>
-        <p class='text-muted-foreground'>
-          我在这里记下学习人工智能、软件系统和数据管理时弄懂的东西，也分享做过的项目和实现过程。
-        </p>
+        <div class='flex flex-col gap-2 leading-relaxed'>
+          <p class='text-balance text-muted-foreground'>
+            我在华东师范大学读书，对时间序列、因果关系和世界模型感兴趣。平时也读文学、写故事、拍照。
+          </p>
+          <p class='font-medium'>获得知识和体验，是我对喜欢的定义。</p>
+        </div>
         <Button title='关于我' class='w-fit self-end' href='/about' variant='ahead' />
       </Section>
       {
         latestPosts.length > 0 && (
           <Section title='最新文章'>
             <ul class='flex flex-col gap-y-2 sm:gap-y-2.5'>
-              {latestPosts.map((post) => <PostPreview {post} />)}
+              {latestPosts.map((post) => (
+                <PostPreview {post} />
+              ))}
             </ul>
             <Button title='阅读博客' class='w-fit self-end' href='/blog' variant='ahead' />
           </Section>
@@ -102,10 +109,7 @@ if (!loadImage) throw new Error(`Missing site image: "${imagePath}"`)
       </Section>
 
       <Section title='项目'>
-        <div class='grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2'>
-          <ProjectVideo project='huashiquan' />
-          <ProjectVideo project='travel' />
-        </div>
+        <ProjectVideo project='huashiquan' />
         <ProjectSection projects={featuredProjects} />
         <Button
           title='全部项目与课程实践'
