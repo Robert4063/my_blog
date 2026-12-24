@@ -7,7 +7,8 @@
 [![Thick strokes of deep blue, crimson, and gold surround a patch of warm white light.](./public/images/backgrounds/abstract-impasto.webp)](https://jhyang.net/images/backgrounds/abstract-impasto.webp)
 
 <p align="center">
-  On my blog, this painting fades as you scroll. I love it, so I wanted you to see it <a href="https://jhyang.net/images/backgrounds/abstract-impasto.webp">in full</a> first.
+  I created <a href="https://jhyang.net/images/backgrounds/abstract-impasto.webp">this painting</a> with banana 3. I liked it so much that I made it the background of my blog.<br>
+  Can you see a knight charging into battle, lance raised?
 </p>
 
 I’m a student at East China Normal University. Lately I’ve been studying artificial intelligence, with a particular interest in time series, causality, and world models. I also read fiction and philosophy, write stories, and take photographs.

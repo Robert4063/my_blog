@@ -7,7 +7,8 @@
 [![博客的背景画，深蓝、绛红和金色的厚重笔触围着一片明亮的暖白色](./public/images/backgrounds/abstract-impasto.webp)](https://jhyang.net/images/backgrounds/abstract-impasto.webp)
 
 <p align="center">
-  这是我给博客选的背景画。我很喜欢它，想让你先看看它<a href="https://jhyang.net/images/backgrounds/abstract-impasto.webp">完整的样子</a>。
+  <a href="https://jhyang.net/images/backgrounds/abstract-impasto.webp">这幅画</a>是我用 banana 3 创作的。我很喜欢它，就用它做了博客的背景。<br>
+  你看，像不像一位骑士挑枪奋战的样子？
 </p>
 
 我在华东师范大学读书，最近在学人工智能，对时间序列、因果关系和世界模型尤其感兴趣。平时我喜欢读文学和哲学，也写故事、拍照。
