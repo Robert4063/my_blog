@@ -1,7 +1,7 @@
 <h1 align="center">你好，我是杨家辉</h1>
 
 <p align="center">
-  Jiahui Yang · <a href="https://jhyang.net/">jhyang.net</a>
+  Jiahui Yang · <a href="https://jhyang.net/">jhyang.net</a> · <a href="./README-en.md" lang="en">English</a>
 </p>
 
 [![博客的背景画，深蓝、绛红和金色的厚重笔触围着一片明亮的暖白色](./public/images/backgrounds/abstract-impasto.webp)](https://jhyang.net/images/backgrounds/abstract-impasto.webp)
